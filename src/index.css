@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper-base: #e8e8e3;
+    --paper-light: #edeee9;
+    --paper-shadow: #e3e3de;
+    --ink-primary: #11110f;
+    --ink-muted: #4b4b47;
+    --font-display: "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-typewriter: "Courier Prime", "Courier New", Courier, monospace;
+  }
+
+  html {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--paper-base);
+    color: var(--ink-primary);
+  }
+
+  body,
+  #root {
+    min-height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--paper-base);
+    color: var(--ink-primary);
+    overflow-x: clip;
+  }
+}
+
+.font-portfolio-display {
+  font-family: var(--font-display);
+}
+
+.font-typewriter {
+  font-family: var(--font-typewriter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
