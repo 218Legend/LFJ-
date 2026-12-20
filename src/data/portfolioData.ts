@@ -194,7 +194,7 @@ export const DISCIPLINES: DisciplineSection[] = [
 ];
 
 export const ARTIST_PROFILE = {
-  name: 'SAACHI SADHWANI',
+  name: 'LFJ MARKETING',
   role: 'Multidisciplinary Designer & Art Director',
   location: 'Mumbai / London',
   bio: 'Working across art direction, photography, editorial layout, and fashion design, Saachi Sadhwani builds tactile visual worlds defined by stark negative space, optical subtlety, and quiet permanence.',

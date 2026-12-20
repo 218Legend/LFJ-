@@ -33,12 +33,12 @@ export const FOLDER_PLATES: FolderPlateSpec[] = [
     slipPrefix: 'const',
     slipHighlight: 'social_01',
     slipSuffix: '= feed.open()',
-    frontBg: '#dfddd6',
+    frontBg: '#2c2620',
     backBg: '#cbc8be',
     borderColor: 'rgba(18, 18, 16, 0.16)',
-    stackTab1Bg: '#cfc9be',
+    stackTab1Bg: '#3a322a',
     stackTab2Bg: '#bdb7aa',
-    inkColor: '#191917',
+    inkColor: '#efe8dc',
     mutedInkColor: 'rgba(18, 18, 16, 0.56)',
     embossStroke: 'rgba(18, 18, 16, 0.24)',
     embossHighlight: 'rgba(255, 255, 255, 0.55)',
@@ -54,7 +54,7 @@ export const FOLDER_PLATES: FolderPlateSpec[] = [
     slipPrefix: 'const',
     slipHighlight: 'web_02',
     slipSuffix: '= site.build()',
-    frontBg: '#1b1b19',
+    frontBg: '#ebe3d6',
     backBg: '#10100e',
     borderColor: 'rgba(255, 255, 255, 0.14)',
     stackTab1Bg: '#3a3935',
@@ -75,12 +75,12 @@ export const FOLDER_PLATES: FolderPlateSpec[] = [
     slipPrefix: 'const',
     slipHighlight: 'ads_03',
     slipSuffix: '= ads.scale()',
-    frontBg: '#cfc9be',
+    frontBg: '#3a322a',
     backBg: '#bab3a5',
     borderColor: 'rgba(18, 18, 16, 0.16)',
-    stackTab1Bg: '#dfddd6',
+    stackTab1Bg: '#2c2620',
     stackTab2Bg: '#a9a295',
-    inkColor: '#181816',
+    inkColor: '#efe8dc',
     mutedInkColor: 'rgba(18, 18, 16, 0.56)',
     embossStroke: 'rgba(18, 18, 16, 0.24)',
     embossHighlight: 'rgba(255, 255, 255, 0.48)',
@@ -96,7 +96,7 @@ export const FOLDER_PLATES: FolderPlateSpec[] = [
     slipPrefix: 'const',
     slipHighlight: 'plate_04',
     slipSuffix: '= clay.specimen()',
-    frontBg: '#c7bab0',
+    frontBg: '#3a3029',
     backBg: '#b0a195',
     borderColor: 'rgba(18, 18, 16, 0.16)',
     stackTab1Bg: '#dcd6ce',
@@ -136,12 +136,12 @@ export const FOLDER_PLATES: FolderPlateSpec[] = [
     slipPrefix: 'const',
     slipHighlight: 'plate_06',
     slipSuffix: '= paper.archive()',
-    frontBg: '#d8d6ce',
+    frontBg: '#302922',
     backBg: '#c2bfb5',
     borderColor: 'rgba(18, 18, 16, 0.15)',
-    stackTab1Bg: '#c7bab0',
+    stackTab1Bg: '#3a3029',
     stackTab2Bg: '#aaa59b',
-    inkColor: '#161614',
+    inkColor: '#efe8dc',
     mutedInkColor: 'rgba(18, 18, 16, 0.52)',
     embossStroke: 'rgba(18, 18, 16, 0.22)',
     embossHighlight: 'rgba(255, 255, 255, 0.52)',
@@ -273,7 +273,7 @@ export const FolderPlateAsset: React.FC<FolderPlateAssetProps> = ({
         <div className="absolute inset-x-[4%] bottom-0 top-[14%] z-10 overflow-hidden">
           <div
             data-testid={`${plate.id}-slip`}
-            className="flex h-[94%] w-full items-center justify-between gap-2 bg-[#f4f3ef] px-2.5 text-[#191917] shadow-[0_-2px_10px_rgba(18,18,16,0.14)] md:px-3"
+            className="flex h-[94%] w-full items-center justify-between gap-2 bg-[#241f1a] px-2.5 text-[#efe8dc] shadow-[0_-2px_10px_rgba(18,18,16,0.14)] md:px-3"
             style={{
               borderTopLeftRadius: '5px',
               clipPath:
@@ -284,15 +284,15 @@ export const FolderPlateAsset: React.FC<FolderPlateAssetProps> = ({
           >
             {/* Monospace file contents line matching Image 4's typographic rhythm */}
             <div className="font-typewriter min-w-0 truncate text-[8.5px] leading-none tracking-[-0.01em] md:text-[10px]">
-              <span className="text-[#8a8880]">{plate.slipPrefix} </span>
-              <span className="font-bold text-[#151513]">{plate.slipHighlight}</span>
+              <span className="text-[#7d7467]">{plate.slipPrefix} </span>
+              <span className="font-bold text-[#efe8dc]">{plate.slipHighlight}</span>
               <span className="text-[#6d6b64]"> {plate.slipSuffix}</span>
             </div>
 
             {/* Three compact muted monochrome glyphs tucked next to the 45° chamfer (matching Image 4) */}
             <div
               aria-hidden="true"
-              className="mr-1.5 flex shrink-0 items-center gap-1.5 text-[#8a8880]"
+              className="mr-1.5 flex shrink-0 items-center gap-1.5 text-[#7d7467]"
             >
               {/* Glyph 1: Aperture knot */}
               <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
@@ -311,7 +311,7 @@ export const FolderPlateAsset: React.FC<FolderPlateAssetProps> = ({
               {/* Glyph 3: Solid lens dot */}
               <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
                 <circle cx="6" cy="6" r="4.2" fill="currentColor" />
-                <circle cx="7.4" cy="4.6" r="1" fill="#f4f3ef" />
+                <circle cx="7.4" cy="4.6" r="1" fill="#241f1a" />
               </svg>
             </div>
           </div>

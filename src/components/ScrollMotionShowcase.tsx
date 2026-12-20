@@ -133,16 +133,16 @@ export const ScrollMotionShowcase: React.FC<ScrollMotionShowcaseProps> = ({
       data-testid="scroll-motion-track"
       data-progress={progress.toFixed(3)}
       data-phase={activePhase.id}
-      className="relative z-10 h-[360vh] w-full border-t border-[#121210]/10"
+      className="relative z-10 h-[360vh] w-full border-t border-[#f6f1e8]/10"
     >
       {/* Sticky full-viewport 3D stage scrubbed directly by scroll */}
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* Quiet top editorial header inside the motion stage */}
-        <div className="pointer-events-none absolute inset-x-0 top-6 z-40 flex items-center justify-between px-5 md:top-[4.5%] md:px-[2.2%]">
-          <span className="font-typewriter text-[10px] font-bold tracking-[0.04em] text-[#121210]/70 uppercase md:text-[clamp(10px,0.78vw,12px)]">
+        <div className="pointer-events-none absolute inset-x-0 top-[84px] z-40 flex items-center justify-between px-5 md:top-[88px] md:px-[2.2%]">
+          <span className="font-typewriter text-[10px] font-bold tracking-[0.04em] text-[#f6f1e8]/70 uppercase md:text-[clamp(10px,0.78vw,12px)]">
             Motion Study · Placeholder Sequence
           </span>
-          <span className="font-typewriter text-[10px] font-bold tabular-nums tracking-[0.04em] text-[#121210]/70 md:text-[clamp(10px,0.78vw,12px)]">
+          <span className="font-typewriter text-[10px] font-bold tabular-nums tracking-[0.04em] text-[#f6f1e8]/70 md:text-[clamp(10px,0.78vw,12px)]">
             {activePhase.number} / {percentLabel}
           </span>
         </div>
@@ -154,7 +154,7 @@ export const ScrollMotionShowcase: React.FC<ScrollMotionShowcaseProps> = ({
           style={{ opacity: splitText.opacity }}
         >
           <div
-            className="font-portfolio-display absolute whitespace-nowrap text-[clamp(2.4rem,6.8vw,6.4rem)] font-normal tracking-[-0.035em] text-[#121210] uppercase will-change-transform"
+            className="font-portfolio-display absolute whitespace-nowrap text-[clamp(2.4rem,6.8vw,6.4rem)] font-normal tracking-[-0.035em] text-[#f6f1e8] uppercase will-change-transform"
             style={{
               transform: `translate3d(${splitText.leftX.toFixed(1)}px, ${splitText.leftY.toFixed(1)}px, 0)`,
             }}
@@ -163,7 +163,7 @@ export const ScrollMotionShowcase: React.FC<ScrollMotionShowcaseProps> = ({
           </div>
 
           <div
-            className="font-typewriter absolute max-w-[22ch] text-center text-[10px] leading-relaxed tracking-[0.04em] text-[#4b4b47] uppercase md:text-[11px]"
+            className="font-typewriter absolute max-w-[22ch] text-center text-[10px] leading-relaxed tracking-[0.04em] text-[#b3aa9c] uppercase md:text-[11px]"
             style={{ opacity: splitText.captionOpacity }}
           >
             Scroll-scrubbed choreography
@@ -172,7 +172,7 @@ export const ScrollMotionShowcase: React.FC<ScrollMotionShowcaseProps> = ({
           </div>
 
           <div
-            className="font-portfolio-display absolute whitespace-nowrap text-[clamp(2.4rem,6.8vw,6.4rem)] font-normal tracking-[-0.035em] text-[#121210] uppercase will-change-transform"
+            className="font-portfolio-display absolute whitespace-nowrap text-[clamp(2.4rem,6.8vw,6.4rem)] font-normal tracking-[-0.035em] text-[#f6f1e8] uppercase will-change-transform"
             style={{
               transform: `translate3d(${splitText.rightX.toFixed(1)}px, ${splitText.rightY.toFixed(1)}px, 0)`,
             }}
@@ -242,7 +242,7 @@ export const ScrollMotionShowcase: React.FC<ScrollMotionShowcaseProps> = ({
                           onOpenAds?.(snapshot);
                         }
                       }}
-                      className="block h-full w-full cursor-pointer rounded-[10px] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121210]"
+                      className="block h-full w-full cursor-pointer rounded-[10px] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f6f1e8]"
                     >
                       <FolderPlateAsset plate={plate} peekProgress={peek} />
                     </button>
@@ -268,10 +268,10 @@ export const ScrollMotionShowcase: React.FC<ScrollMotionShowcaseProps> = ({
                 key={phase.id}
                 type="button"
                 onClick={() => jumpToProgress(phase.targetProgress)}
-                className={`font-typewriter min-h-[40px] cursor-pointer whitespace-nowrap text-left text-[11px] tracking-[0.01em] transition-colors even:text-right focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121210] md:min-h-0 md:py-1.5 md:text-left md:text-[clamp(10px,0.8vw,13px)] md:even:text-left ${
+                className={`font-typewriter min-h-[40px] cursor-pointer whitespace-nowrap text-left text-[11px] tracking-[0.01em] transition-colors even:text-right focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f6f1e8] md:min-h-0 md:py-1.5 md:text-left md:text-[clamp(10px,0.8vw,13px)] md:even:text-left ${
                   isCurrent
-                    ? 'font-bold text-[#121210] underline decoration-[#121210]/60 underline-offset-4'
-                    : 'font-normal text-[#4b4b47] hover:text-[#121210]'
+                    ? 'font-bold text-[#f6f1e8] underline decoration-[#f6f1e8]/60 underline-offset-4'
+                    : 'font-normal text-[#b3aa9c] hover:text-[#f6f1e8]'
                 }`}
               >
                 {phase.number} · {phase.label}
@@ -282,7 +282,7 @@ export const ScrollMotionShowcase: React.FC<ScrollMotionShowcaseProps> = ({
 
         {/* Closing dark editorial footer strip rising at the end of the scroll track (00:12 -> 00:13) */}
         <div
-          className="absolute inset-x-0 bottom-0 z-40 flex h-16 items-center justify-between bg-[#121210] px-5 text-[#e8e8e4] will-change-transform md:h-20 md:px-[2.2%]"
+          className="absolute inset-x-0 bottom-0 z-40 flex h-16 items-center justify-between bg-[#0e0b09] px-5 text-[#e6e1d8] will-change-transform md:h-20 md:px-[2.2%]"
           style={{
             transform: `translate3d(0, ${((1 - footerProgress) * 100).toFixed(1)}%, 0)`,
             pointerEvents: footerProgress > 0.35 ? 'auto' : 'none',
@@ -294,7 +294,7 @@ export const ScrollMotionShowcase: React.FC<ScrollMotionShowcaseProps> = ({
           <div className="flex items-center gap-4">
             <a
               href="#vsl-briefing"
-              className="font-typewriter inline-flex min-h-[40px] items-center gap-1.5 px-2 py-1.5 text-[11px] font-bold tracking-[0.02em] text-[#c7bab0] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8e8e4]"
+              className="font-typewriter inline-flex min-h-[40px] items-center gap-1.5 px-2 py-1.5 text-[11px] font-bold tracking-[0.02em] text-[#cac6be] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e6e1d8]"
             >
               <span>Studio Briefing</span>
               <span aria-hidden="true">↓</span>
@@ -302,7 +302,7 @@ export const ScrollMotionShowcase: React.FC<ScrollMotionShowcaseProps> = ({
             <button
               type="button"
               onClick={scrollToTop}
-              className="font-typewriter inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 px-2 py-1.5 text-[11px] font-bold tracking-[0.02em] text-[#e8e8e4] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8e8e4]"
+              className="font-typewriter inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 px-2 py-1.5 text-[11px] font-bold tracking-[0.02em] text-[#e6e1d8] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e6e1d8]"
             >
               <span>Back to top</span>
               <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />

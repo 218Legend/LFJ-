@@ -2,17 +2,18 @@
 
 @layer base {
   :root {
-    --paper-base: #e8e8e3;
-    --paper-light: #edeee9;
-    --paper-shadow: #e3e3de;
-    --ink-primary: #11110f;
-    --ink-muted: #4b4b47;
+    --paper-base: #15120f;
+    --paper-light: #1a1612;
+    --paper-shadow: #1a1612;
+    --ink-primary: #f6f1e8;
+    --ink-muted: #b3aa9c;
     --font-display: "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
     --font-typewriter: "Courier Prime", "Courier New", Courier, monospace;
     --font-editorial-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   }
 
   html {
+    scroll-padding-top: 72px;
     min-height: 100%;
     margin: 0;
     padding: 0;
@@ -34,6 +35,10 @@
 
 .font-portfolio-display {
   font-family: var(--font-display);
+}
+
+.font-lfj {
+  font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 .font-typewriter {

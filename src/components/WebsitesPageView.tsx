@@ -139,7 +139,7 @@ const WebsitePlateCard: React.FC<{
         {/* Micro site nav row */}
         <div
           className={`flex items-center justify-between text-[5.5px] font-bold tracking-[0.08em] uppercase sm:text-[6.5px] ${
-            isLightPoster ? 'text-[#141412]/80' : 'text-[#efefe9]/80'
+            isLightPoster ? 'text-[#efe8dc]/80' : 'text-[#1d1915]/80'
           }`}
         >
           <span className="font-typewriter truncate">{plate.domain}</span>
@@ -154,7 +154,7 @@ const WebsitePlateCard: React.FC<{
         <div className="flex items-end justify-between gap-1.5">
           <div className="min-w-0">
             <p
-              className={`truncate leading-[0.94] text-[#f5f5f0] drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)] ${
+              className={`truncate leading-[0.94] text-[#26211c] drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)] ${
                 plate.layoutVariant === 'editorial' || plate.layoutVariant === 'minimal'
                   ? 'font-editorial-serif text-[16px] tracking-[-0.01em] sm:text-[23px]'
                   : 'font-portfolio-display text-[12px] font-semibold tracking-[-0.04em] uppercase sm:text-[17px]'
@@ -163,13 +163,13 @@ const WebsitePlateCard: React.FC<{
               {plate.posterMark}
             </p>
             {!isCompact && (
-              <p className="font-typewriter mt-0.5 truncate text-[5.5px] tracking-[0.09em] text-[#efefe9]/85 uppercase drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)] sm:text-[6px]">
+              <p className="font-typewriter mt-0.5 truncate text-[5.5px] tracking-[0.09em] text-[#1d1915]/85 uppercase drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)] sm:text-[6px]">
                 {plate.posterSubtitle}
               </p>
             )}
           </div>
           {!isCompact && (
-            <span className="font-typewriter shrink-0 text-[5.5px] tracking-[0.06em] text-[#efefe9]/80 uppercase">
+            <span className="font-typewriter shrink-0 text-[5.5px] tracking-[0.06em] text-[#1d1915]/80 uppercase">
               {plate.categoryLabel}
             </span>
           )}
@@ -479,15 +479,17 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
     [progress, viewport.width, stageHeight, pulledCardSlotMap, ambientTimeSec]
   );
 
-  // Smoothly interpolate paper (#e8e8e4) -> deep obsidian (#0e0e0d) entering Act 4, and restore paper in Archive
+  // Smoothly interpolate paper (#15120f) -> deep obsidian (#0e0e0d) entering Act 4, and restore paper in Archive
   const stageDarkMix = vis.darkModeMix;
-  const headerDarkMix = computeHeaderThemeMix(stageDarkMix, isInLightArchive);
+  // LFJ brand: the whole page stays dark (paper look removed), header always dark.
+  void computeHeaderThemeMix; void isInLightArchive;
+  const headerDarkMix = 1;
 
-  const stageBgRgb = `rgb(${lerpChannel(232, 14, stageDarkMix)}, ${lerpChannel(232, 14, stageDarkMix)}, ${lerpChannel(228, 13, stageDarkMix)})`;
-  const headerInkRgb = `rgb(${lerpChannel(18, 239, headerDarkMix)}, ${lerpChannel(18, 239, headerDarkMix)}, ${lerpChannel(16, 233, headerDarkMix)})`;
+  const stageBgRgb = `rgb(${lerpChannel(21, 14, stageDarkMix)}, ${lerpChannel(18, 11, stageDarkMix)}, ${lerpChannel(15, 9, stageDarkMix)})`;
+  const headerInkRgb = 'rgb(246, 241, 232)';
   const headerBorderColor =
-    headerDarkMix > 0.5 ? 'rgba(239,239,233,0.12)' : 'rgba(18,18,16,0.10)';
-  const headerBgRgba = `rgba(${lerpChannel(232, 14, headerDarkMix)}, ${lerpChannel(232, 14, headerDarkMix)}, ${lerpChannel(228, 13, headerDarkMix)}, 0.90)`;
+    'rgba(246,241,232,0.12)';
+  const headerBgRgba = 'rgba(21, 18, 15, 0.90)';
 
   const vw = viewport.width;
   const vh = viewport.height;
@@ -543,7 +545,7 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
           ? { duration: 0.15 }
           : { duration: 0.48, ease: [0.22, 1, 0.36, 1] }
       }
-      className="fixed inset-0 z-50 overflow-hidden bg-[#e8e8e4] text-[#121210] shadow-[0_32px_90px_rgba(18,18,16,0.28)]"
+      className="fixed inset-0 z-50 overflow-hidden bg-[#15120f] text-[#f6f1e8] shadow-[0_32px_90px_rgba(18,18,16,0.28)]"
     >
       {/* Hidden SVG Filter providing authentic horizontal-only directional motion blur (stdDeviation="X 0") */}
       <svg
@@ -645,8 +647,8 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                   onClick={() => scrollToSection(briefSectionRef)}
                   className="font-typewriter inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-[11px] font-bold tracking-[0.03em] transition-opacity hover:opacity-85"
                   style={{
-                    backgroundColor: headerDarkMix > 0.5 ? '#efefe9' : '#121210',
-                    color: headerDarkMix > 0.5 ? '#121210' : '#efefe9',
+                    backgroundColor: '#ff7a1a',
+                    color: '#1f1b16',
                   }}
                 >
                   <span>Start Brief</span>
@@ -720,7 +722,7 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
               >
                 <h1
                   data-testid="websites-hero-top"
-                  className="font-editorial-serif whitespace-nowrap text-[clamp(3.1rem,9.2vw,8.6rem)] leading-[0.88] font-normal tracking-[-0.025em] text-[#121210] will-change-transform"
+                  className="font-editorial-serif whitespace-nowrap text-[clamp(3.1rem,9.2vw,8.6rem)] leading-[0.88] font-normal tracking-[-0.025em] text-[#f6f1e8] will-change-transform"
                   style={{
                     transform: `translate3d(${vis.hero.topLineX.toFixed(1)}px, -28%, 0) scaleX(${vis.hero.scaleXStretch})`,
                     filter: heroHorizontalBlurFilter,
@@ -730,7 +732,7 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                 </h1>
 
                 <p
-                  className="font-portfolio-display -mt-3 mb-7 max-w-[34ch] text-[11px] leading-[1.45] text-[#4b4b47] sm:-mt-4 sm:mb-9 sm:text-[13px]"
+                  className="font-portfolio-display -mt-3 mb-7 max-w-[34ch] text-[11px] leading-[1.45] text-[#b3aa9c] sm:-mt-4 sm:mb-9 sm:text-[13px]"
                   style={{ opacity: vis.hero.subtitleOpacity }}
                 >
                   Independent visual director &amp; developer.
@@ -740,7 +742,7 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
 
                 <div
                   data-testid="websites-hero-bottom"
-                  className="font-editorial-serif whitespace-nowrap text-[clamp(3.1rem,9.2vw,8.6rem)] leading-[0.88] font-normal tracking-[-0.025em] text-[#121210] will-change-transform"
+                  className="font-editorial-serif whitespace-nowrap text-[clamp(3.1rem,9.2vw,8.6rem)] leading-[0.88] font-normal tracking-[-0.025em] text-[#f6f1e8] will-change-transform"
                   style={{
                     transform: `translate3d(${vis.hero.bottomLineX.toFixed(1)}px, 14%, 0) scaleX(${vis.hero.scaleXStretch})`,
                     filter: heroHorizontalBlurFilter,
@@ -754,13 +756,13 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                   className="pointer-events-auto absolute bottom-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 px-4"
                   style={{ opacity: Math.max(0, 1 - progress * 9) }}
                 >
-                  <span className="font-typewriter text-[10px] font-bold tracking-[0.07em] text-[#4b4b47] uppercase">
+                  <span className="font-typewriter text-[10px] font-bold tracking-[0.07em] text-[#b3aa9c] uppercase">
                     Scroll to explore ↓
                   </span>
                   <button
                     type="button"
                     onClick={() => scrollToSection(featuredSectionRef)}
-                    className="font-typewriter cursor-pointer text-[10px] font-bold tracking-[0.06em] text-[#121210] uppercase underline decoration-[#121210]/45 underline-offset-4 transition-opacity hover:opacity-65"
+                    className="font-typewriter cursor-pointer text-[10px] font-bold tracking-[0.06em] text-[#f6f1e8] uppercase underline decoration-[#f6f1e8]/45 underline-offset-4 transition-opacity hover:opacity-65"
                   >
                     Inspect live sites ↓
                   </button>
@@ -828,7 +830,7 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                               ? `Inspect live preview of ${plate.title}`
                               : `Pull out ${plate.categoryLabel} websites`
                           }
-                          className="block h-full w-full cursor-pointer rounded-[6px] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121210]"
+                          className="block h-full w-full cursor-pointer rounded-[6px] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f6f1e8]"
                         >
                           <WebsitePlateCard
                             plate={plate}
@@ -857,16 +859,16 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                 style={{ opacity: vis.decksOpacity }}
               >
                 <div className="absolute left-5 top-5 max-w-[300px] sm:left-8 sm:top-8 sm:max-w-[360px] md:left-12 md:top-10 md:max-w-[400px]">
-                  <div className="font-typewriter flex items-center gap-3 text-[10px] font-bold tracking-[0.06em] text-[#4b4b47] uppercase sm:text-[11px]">
+                  <div className="font-typewriter flex items-center gap-3 text-[10px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase sm:text-[11px]">
                     <span>INDEX · 02</span>
                     <span aria-hidden="true">·</span>
-                    <span className="tabular-nums text-[#121210]">
+                    <span className="tabular-nums text-[#f6f1e8]">
                       Projects shipped{' '}
                       {String(displayedShippedCount).padStart(3, '0')}
                     </span>
                   </div>
 
-                  <h2 className="font-editorial-serif mt-4 text-[clamp(1.9rem,3.4vw,3.3rem)] leading-[1.04] font-normal tracking-[-0.02em] text-[#121210]">
+                  <h2 className="font-editorial-serif mt-4 text-[clamp(1.9rem,3.4vw,3.3rem)] leading-[1.04] font-normal tracking-[-0.02em] text-[#f6f1e8]">
                     {DECK_HEADLINE_TOKENS.map((token, i) => {
                       const threshold = i / DECK_HEADLINE_TOKENS.length;
                       const lit = reducedMotion
@@ -884,9 +886,9 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                                 : ''
                             }`}
                             style={{
-                              color: `rgba(18, 18, 16, ${(0.22 + lit * 0.78).toFixed(2)})`,
+                              color: `rgba(246, 241, 232, ${(0.22 + lit * 0.78).toFixed(2)})`,
                               backgroundColor: token.highlight
-                                ? `rgba(196, 202, 218, ${(lit * 0.68).toFixed(2)})`
+                                ? `rgba(255, 122, 26, ${(lit * 0.3).toFixed(2)})`
                                 : 'transparent',
                             }}
                           >
@@ -902,9 +904,9 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                 {/* Right-Aligned Minimal Sector Filter Column (matching video right margin) */}
                 <aside
                   aria-label="Filter website plates by category"
-                  className="pointer-events-auto absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-xl border border-[#121210]/12 bg-[#e8e8e4]/88 px-3 py-2.5 backdrop-blur-sm md:inset-x-auto md:bottom-12 md:right-12 md:flex-col md:items-end md:gap-1.5 md:border-none md:bg-transparent md:p-0 md:backdrop-blur-none"
+                  className="pointer-events-auto absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-xl border border-[#f6f1e8]/12 bg-[#15120f]/88 px-3 py-2.5 backdrop-blur-sm md:inset-x-auto md:bottom-12 md:right-12 md:flex-col md:items-end md:gap-1.5 md:border-none md:bg-transparent md:p-0 md:backdrop-blur-none"
                 >
-                  <span className="font-typewriter hidden text-[9.5px] font-bold tracking-[0.07em] text-[#68675f] uppercase md:mb-1 md:inline">
+                  <span className="font-typewriter hidden text-[9.5px] font-bold tracking-[0.07em] text-[#9e9585] uppercase md:mb-1 md:inline">
                     Pull out by sector
                   </span>
                   {WEBSITE_CATEGORIES.map((cat) => {
@@ -916,10 +918,10 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                         data-testid={`websites-filter-${cat.id}`}
                         aria-pressed={isSelected}
                         onClick={() => handleSelectCategory(cat.id)}
-                        className={`font-portfolio-display inline-flex min-h-[34px] cursor-pointer items-baseline gap-1 text-xs transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121210] md:min-h-0 md:text-[13px] ${
+                        className={`font-portfolio-display inline-flex min-h-[34px] cursor-pointer items-baseline gap-1 text-xs transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f6f1e8] md:min-h-0 md:text-[13px] ${
                           isSelected
-                            ? 'font-semibold text-[#121210] underline decoration-[#121210] decoration-[1.5px] underline-offset-4'
-                            : 'font-normal text-[#68675f] hover:text-[#121210]'
+                            ? 'font-semibold text-[#f6f1e8] underline decoration-[#f6f1e8] decoration-[1.5px] underline-offset-4'
+                            : 'font-normal text-[#9e9585] hover:text-[#f6f1e8]'
                         }`}
                       >
                         <span>{cat.label}</span>
@@ -934,15 +936,15 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                 {selectedCategory !== 'all' && (
                   <div
                     data-testid="websites-pulled-banner"
-                    className="pointer-events-auto absolute bottom-[106px] left-1/2 flex max-w-[calc(100%-24px)] -translate-x-1/2 items-center gap-2.5 rounded-lg border border-[#121210]/14 bg-[#efefe9]/96 px-3 py-1.5 backdrop-blur-sm md:bottom-8 md:gap-3 md:px-3.5"
+                    className="pointer-events-auto absolute bottom-[106px] left-1/2 flex max-w-[calc(100%-24px)] -translate-x-1/2 items-center gap-2.5 rounded-lg border border-[#f6f1e8]/14 bg-[#1d1915]/96 px-3 py-1.5 backdrop-blur-sm md:bottom-8 md:gap-3 md:px-3.5"
                   >
-                    <span className="font-typewriter truncate text-[9.5px] font-bold tracking-[0.03em] text-[#121210] uppercase md:text-[10px]">
+                    <span className="font-typewriter truncate text-[9.5px] font-bold tracking-[0.03em] text-[#f6f1e8] uppercase md:text-[10px]">
                       {categoryCounts[selectedCategory]} {activeCategoryLabel} · Tap card to preview
                     </span>
                     <button
                       type="button"
                       onClick={() => handleSelectCategory('all')}
-                      className="font-typewriter shrink-0 cursor-pointer whitespace-nowrap text-[9.5px] font-bold text-[#4b4b47] underline underline-offset-2 hover:text-[#121210] md:text-[10px]"
+                      className="font-typewriter shrink-0 cursor-pointer whitespace-nowrap text-[9.5px] font-bold text-[#b3aa9c] underline underline-offset-2 hover:text-[#f6f1e8] md:text-[10px]"
                     >
                       Reset
                     </button>
@@ -959,7 +961,7 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                 style={{ opacity: vis.briefOpacity }}
               >
                 <div className="max-w-[700px] text-center">
-                  <h2 className="font-editorial-serif text-[clamp(2.4rem,5.4vw,4.8rem)] leading-[0.96] font-normal tracking-[-0.025em] text-[#121210]">
+                  <h2 className="font-editorial-serif text-[clamp(2.4rem,5.4vw,4.8rem)] leading-[0.96] font-normal tracking-[-0.025em] text-[#f6f1e8]">
                     Built for the brief.
                     <br />
                     <span className="italic">Tuned</span> for the click.
@@ -967,7 +969,7 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                 </div>
 
                 <div className="pointer-events-auto flex w-full max-w-[500px] flex-col items-center gap-3.5 text-center">
-                  <p className="font-portfolio-display max-w-[44ch] text-xs leading-relaxed text-[#4b4b47] sm:text-[13px]">
+                  <p className="font-portfolio-display max-w-[44ch] text-xs leading-relaxed text-[#b3aa9c] sm:text-[13px]">
                     You bring the brief. We bring the structure, the copy and the
                     code — steering every page until it lands where your customer clicks.
                   </p>
@@ -975,17 +977,17 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                   {briefSubmitted ? (
                     <div
                       data-testid="websites-brief-confirmation"
-                      className="flex w-full items-center justify-between gap-3 rounded-full border border-[#121210]/15 bg-[#161614] px-5 py-2.5 text-left text-[#efefe9] shadow-[0_20px_50px_rgba(18,18,16,0.22)]"
+                      className="flex w-full items-center justify-between gap-3 rounded-full border border-[#f6f1e8]/15 bg-[#efe8dc] px-5 py-2.5 text-left text-[#1d1915] shadow-[0_20px_50px_rgba(18,18,16,0.22)]"
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#efefe9] text-[#121210]">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1d1915] text-[#f6f1e8]">
                           <Check className="h-3.5 w-3.5" aria-hidden="true" />
                         </span>
                         <div className="min-w-0">
-                          <p className="font-typewriter text-[9.5px] font-bold tracking-[0.05em] text-[#c7bab0] uppercase">
+                          <p className="font-typewriter text-[9.5px] font-bold tracking-[0.05em] text-[#3a3029] uppercase">
                             Brief synced to scope form
                           </p>
-                          <p className="font-portfolio-display truncate text-xs text-[#efefe9] sm:text-sm">
+                          <p className="font-portfolio-display truncate text-xs text-[#1d1915] sm:text-sm">
                             “{briefSubmitted}”
                           </p>
                         </div>
@@ -994,14 +996,14 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                         <button
                           type="button"
                           onClick={() => scrollToSection(briefSectionRef)}
-                          className="font-typewriter cursor-pointer text-[10px] font-bold tracking-[0.04em] text-[#efefe9] uppercase underline underline-offset-4 hover:opacity-75"
+                          className="font-typewriter cursor-pointer text-[10px] font-bold tracking-[0.04em] text-[#1d1915] uppercase underline underline-offset-4 hover:opacity-75"
                         >
                           Finish ↓
                         </button>
                         <button
                           type="button"
                           onClick={() => setBriefSubmitted(null)}
-                          className="font-typewriter cursor-pointer text-[10px] font-bold tracking-[0.04em] text-[#a5a49b] uppercase hover:text-[#efefe9]"
+                          className="font-typewriter cursor-pointer text-[10px] font-bold tracking-[0.04em] text-[#564e45] uppercase hover:text-[#1d1915]"
                         >
                           Edit
                         </button>
@@ -1010,7 +1012,7 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                   ) : (
                     <form
                       onSubmit={handleBriefSubmit}
-                      className="flex w-full items-center gap-2 rounded-full border border-white/10 bg-[#161614] py-1.5 pr-2 pl-5 text-[#efefe9] shadow-[0_22px_54px_rgba(18,18,16,0.24)]"
+                      className="flex w-full items-center gap-2 rounded-full border border-white/10 bg-[#efe8dc] py-1.5 pr-2 pl-5 text-[#1d1915] shadow-[0_22px_54px_rgba(18,18,16,0.24)]"
                     >
                       <label htmlFor="websites-brief-field" className="sr-only">
                         Describe your website brief
@@ -1022,13 +1024,13 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                         value={briefInput}
                         onChange={(e) => setBriefInput(e.target.value)}
                         placeholder={BRIEF_PLACEHOLDERS[placeholderIdx]}
-                        className="font-portfolio-display min-w-0 flex-1 bg-transparent py-2 text-xs text-[#efefe9] placeholder-[#9c9b92] outline-none sm:text-sm"
+                        className="font-portfolio-display min-w-0 flex-1 bg-transparent py-2 text-xs text-[#1d1915] placeholder-[#9c9b92] outline-none sm:text-sm"
                       />
                       <button
                         type="submit"
                         data-testid="websites-brief-submit"
                         aria-label="Submit website brief"
-                        className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#efefe9] text-[#121210] transition-colors hover:bg-[#d7c8b8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efefe9]"
+                        className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#1d1915] text-[#f6f1e8] transition-colors hover:bg-[#3f352c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1915]"
                       >
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -1057,8 +1059,8 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                               Math.max(0, (vis.orbitWordReveal - threshold * 0.72) / 0.28)
                             );
                         const color = token.accent
-                          ? `rgba(148, 174, 240, ${(0.45 + lit * 0.55).toFixed(2)})`
-                          : `rgba(239, 239, 233, ${(0.28 + lit * 0.72).toFixed(2)})`;
+                          ? `rgba(255, 122, 26, ${(0.45 + lit * 0.55).toFixed(2)})`
+                          : `rgba(246, 241, 232, ${(0.28 + lit * 0.72).toFixed(2)})`;
                         return (
                           <React.Fragment key={`${token.text}-${idx}`}>
                             <span style={{ color }}>{token.text}</span>{' '}
@@ -1070,26 +1072,26 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
 
                   <dl className="mb-3 grid grid-cols-3 gap-4 border-t border-white/10 pt-3 md:mb-0 md:flex md:flex-col md:gap-5 md:border-t-0 md:pt-0 md:text-right">
                     <div>
-                      <dd className="font-portfolio-display text-xl font-medium tabular-nums tracking-[-0.03em] text-[#efefe9] sm:text-3xl">
-                        4<span className="ml-0.5 text-sm font-normal text-[#a5a49b]">wks</span>
+                      <dd className="font-portfolio-display text-xl font-medium tabular-nums tracking-[-0.03em] text-[#1d1915] sm:text-3xl">
+                        4<span className="ml-0.5 text-sm font-normal text-[#564e45]">wks</span>
                       </dd>
-                      <dt className="font-typewriter mt-0.5 text-[9px] font-bold tracking-[0.06em] text-[#a5a49b] uppercase">
+                      <dt className="font-typewriter mt-0.5 text-[9px] font-bold tracking-[0.06em] text-[#564e45] uppercase">
                         Avg. Launch
                       </dt>
                     </div>
                     <div>
-                      <dd className="font-portfolio-display text-xl font-medium tabular-nums tracking-[-0.03em] text-[#efefe9] sm:text-3xl">
-                        14<span className="text-sm font-normal text-[#a5a49b]">+</span>
+                      <dd className="font-portfolio-display text-xl font-medium tabular-nums tracking-[-0.03em] text-[#1d1915] sm:text-3xl">
+                        14<span className="text-sm font-normal text-[#564e45]">+</span>
                       </dd>
-                      <dt className="font-typewriter mt-0.5 text-[9px] font-bold tracking-[0.06em] text-[#a5a49b] uppercase">
+                      <dt className="font-typewriter mt-0.5 text-[9px] font-bold tracking-[0.06em] text-[#564e45] uppercase">
                         Sites Shipped
                       </dt>
                     </div>
                     <div>
-                      <dd className="font-portfolio-display text-xl font-medium tabular-nums tracking-[-0.03em] text-[#efefe9] sm:text-3xl">
-                        4.9<span className="text-sm font-normal text-[#a5a49b]">/5</span>
+                      <dd className="font-portfolio-display text-xl font-medium tabular-nums tracking-[-0.03em] text-[#1d1915] sm:text-3xl">
+                        4.9<span className="text-sm font-normal text-[#564e45]">/5</span>
                       </dd>
-                      <dt className="font-typewriter mt-0.5 text-[9px] font-bold tracking-[0.06em] text-[#a5a49b] uppercase">
+                      <dt className="font-typewriter mt-0.5 text-[9px] font-bold tracking-[0.06em] text-[#564e45] uppercase">
                         Client Rating
                       </dt>
                     </div>
@@ -1097,15 +1099,15 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                 </div>
 
                 {/* Natural Bridge Prompt Inviting Visitors Into the Actual Product Below */}
-                <div className="pointer-events-auto flex items-center justify-between gap-4 border-t border-white/12 pt-4 text-[#efefe9]">
-                  <span className="font-typewriter hidden text-[10px] tracking-[0.05em] text-[#a5a49b] uppercase sm:inline">
+                <div className="pointer-events-auto flex items-center justify-between gap-4 border-t border-white/12 pt-4 text-[#1d1915]">
+                  <span className="font-typewriter hidden text-[10px] tracking-[0.05em] text-[#564e45] uppercase sm:inline">
                     End of motion intro · Real builds below
                   </span>
                   <button
                     type="button"
                     data-testid="orbit-scroll-to-product"
                     onClick={() => scrollToSection(featuredSectionRef)}
-                    className="font-typewriter mx-auto inline-flex min-h-[38px] cursor-pointer items-center gap-2 text-xs font-bold tracking-[0.04em] text-[#efefe9] transition-opacity hover:opacity-75 sm:mx-0"
+                    className="font-typewriter mx-auto inline-flex min-h-[38px] cursor-pointer items-center gap-2 text-xs font-bold tracking-[0.04em] text-[#1d1915] transition-opacity hover:opacity-75 sm:mx-0"
                   >
                     <span>Inspect Shipped Websites</span>
                     <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />

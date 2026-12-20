@@ -6,6 +6,8 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence } from 'motion/react';
 import { PaperCanvas } from './components/PaperCanvas';
 import { PortfolioWordmark } from './components/PortfolioWordmark';
+import { SiteHeader } from './components/SiteHeader';
+import { HeroVideo } from './components/HeroVideo';
 import { EditorialDrawer } from './components/EditorialDrawer';
 import { ScrollMotionShowcase } from './components/ScrollMotionShowcase';
 import {
@@ -60,13 +62,6 @@ export default function App() {
     setOpticalShift(ZERO_SHIFT);
   }, []);
 
-  const jumpToVsl = useCallback(() => {
-    const el = document.getElementById('vsl-briefing');
-    if (el) {
-      el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-    }
-  }, [reducedMotion]);
-
   const handleOpenSocialMedia = useCallback((rect: OriginRectSnapshot) => {
     setSocialOriginRect(rect);
     setIsSocialOpen(true);
@@ -95,9 +90,11 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-clip bg-[#e8e8e4] text-[#121210]">
+    <div className="relative min-h-screen w-full overflow-x-clip bg-[#15120f] text-[#f6f1e8]">
       {/* Uncoated warm paper base texture across the entire scroll experience */}
       <PaperCanvas variant="base" />
+
+      <SiteHeader reducedMotion={reducedMotion} />
 
       {/* Section 1: Exact full-viewport hero matching the original reference */}
       <main
@@ -105,16 +102,11 @@ export default function App() {
         onPointerLeave={handlePointerLeave}
         className="relative z-10 h-screen w-full overflow-hidden"
       >
-        <h1 className="sr-only">Saachi Sadhwani Portfolio</h1>
+        <h1 className="sr-only">LFJ Marketing Portfolio</h1>
 
-        {/* Quiet 1-click jump to the Studio VSL Briefing */}
-        <button
-          type="button"
-          onClick={jumpToVsl}
-          className="font-typewriter absolute right-5 top-6 z-20 min-h-[40px] cursor-pointer px-1 py-2 text-[11px] font-bold tracking-[0.03em] text-[#121210]/75 uppercase transition-opacity duration-150 hover:text-[#121210] hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121210] md:right-[2.2%] md:top-[4.5%] md:min-h-0 md:px-0 md:text-[clamp(10px,0.82vw,13px)]"
-        >
-          Briefing (04:18) →
-        </button>
+        {/* LFJ hero video (same as lfjmarketing.com) behind the portfolio title */}
+        <HeroVideo reducedMotion={reducedMotion} />
+
 
         {/* Single responsive wordmark locked to the 60.1% baseline on desktop */}
         <div className="absolute left-[11%] top-[33%] w-[78vw] sm:left-[24%] sm:w-[62vw] md:left-[52%] md:top-[calc(60.1%-14.8vw)] md:w-[40vw]">
@@ -125,7 +117,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => setActiveView('artist')}
-          className="font-typewriter absolute right-5 top-[63%] cursor-pointer px-1 py-2 text-[11px] font-bold tracking-[0.03em] text-[#121210] uppercase transition-opacity duration-150 hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121210] md:right-[2.2%] md:top-[60.1%] md:-translate-y-1/2 md:px-0 md:text-[clamp(10px,0.84vw,14px)]"
+          className="font-typewriter absolute right-5 top-[63%] cursor-pointer px-1 py-2 text-[11px] font-bold tracking-[0.03em] text-[#f6f1e8] uppercase transition-opacity duration-150 hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f6f1e8] md:right-[2.2%] md:top-[60.1%] md:-translate-y-1/2 md:px-0 md:text-[clamp(10px,0.84vw,14px)]"
         >
           {ARTIST_PROFILE.name}
         </button>
@@ -140,7 +132,7 @@ export default function App() {
               key={discipline.id}
               type="button"
               onClick={() => setActiveView(discipline.id)}
-              className={`font-typewriter min-h-[44px] cursor-pointer text-left text-xs font-bold tracking-[0.01em] text-[#121210] transition-opacity duration-150 hover:opacity-65 hover:underline hover:decoration-[#121210]/45 hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121210] even:text-right md:absolute md:top-1/2 md:min-h-0 md:-translate-y-1/2 md:whitespace-nowrap md:py-2 md:text-left md:text-[clamp(10px,0.84vw,14px)] md:even:text-left ${discipline.desktopAlignClass}`}
+              className={`font-typewriter min-h-[44px] cursor-pointer text-left text-xs font-bold tracking-[0.01em] text-[#f6f1e8] transition-opacity duration-150 hover:opacity-65 hover:underline hover:decoration-[#f6f1e8]/45 hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f6f1e8] even:text-right md:absolute md:top-1/2 md:min-h-0 md:-translate-y-1/2 md:whitespace-nowrap md:py-2 md:text-left md:text-[clamp(10px,0.84vw,14px)] md:even:text-left ${discipline.desktopAlignClass}`}
             >
               {discipline.label}
             </button>

@@ -89,19 +89,19 @@ export const VslVideoTheater: React.FC<VslVideoTheaterProps> = ({
       className="mx-auto w-full max-w-[920px]"
     >
       {/* 16:9 Cinema Screening Frame */}
-      <div className="overflow-hidden rounded-xl border border-[#121210]/18 bg-[#121210] text-[#efefe9] shadow-[0_28px_72px_rgba(18,18,16,0.18)]">
+      <div className="overflow-hidden rounded-xl border border-[#211e1b]/18 bg-[#0e0b09] text-[#dfdbd2] shadow-[0_28px_72px_rgba(18,18,16,0.18)]">
         {/* Top Film-Plate Header Strip */}
-        <div className="flex items-center justify-between gap-4 border-b border-white/10 bg-[#181816] px-4 py-2.5 sm:px-5">
-          <span className="font-typewriter truncate text-[10px] font-bold tracking-[0.06em] text-[#c7bab0] uppercase sm:text-[11px]">
+        <div className="flex items-center justify-between gap-4 border-b border-white/10 bg-[#292622] px-4 py-2.5 sm:px-5">
+          <span className="font-typewriter truncate text-[10px] font-bold tracking-[0.06em] text-[#cac6be] uppercase sm:text-[11px]">
             {activeChapter.sceneLabel}
           </span>
-          <span className="font-typewriter shrink-0 text-[10px] font-bold tabular-nums tracking-[0.06em] text-[#a8a69e] sm:text-[11px]">
+          <span className="font-typewriter shrink-0 text-[10px] font-bold tabular-nums tracking-[0.06em] text-[#b6b1aa] sm:text-[11px]">
             {formatVslClock(currentSec)} / {formatVslClock(VSL_TOTAL_DURATION_SEC)}
           </span>
         </div>
 
         {/* Visual Frame & Overlay Play Surface */}
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#121210]">
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#211e1b]">
           <img
             key={activeChapter.id}
             src={activeChapter.stillImage}
@@ -126,16 +126,16 @@ export const VslVideoTheater: React.FC<VslVideoTheaterProps> = ({
               aria-label={
                 isFinished ? 'Replay studio briefing video' : 'Play studio briefing video'
               }
-              className="group absolute inset-0 z-10 flex cursor-pointer flex-col items-center justify-center gap-3 bg-black/25 px-4 transition-colors hover:bg-black/15 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#efefe9]"
+              className="group absolute inset-0 z-10 flex cursor-pointer flex-col items-center justify-center gap-3 bg-black/25 px-4 transition-colors hover:bg-black/15 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#dfdbd2]"
             >
-              <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-[#efefe9] text-[#121210] shadow-[0_14px_34px_rgba(0,0,0,0.45)] transition-transform duration-200 group-hover:scale-105 sm:h-18 sm:w-18">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-[#dfdbd2] text-[#211e1b] shadow-[0_14px_34px_rgba(0,0,0,0.45)] transition-transform duration-200 group-hover:scale-105 sm:h-18 sm:w-18">
                 {isFinished ? (
                   <RotateCcw className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
                 ) : (
                   <Play className="ml-0.5 h-6 w-6 fill-current sm:ml-1 sm:h-7 sm:w-7" aria-hidden="true" />
                 )}
               </span>
-              <span className="font-typewriter text-center text-[10px] font-bold tracking-[0.08em] text-[#efefe9] uppercase drop-shadow sm:text-[11px]">
+              <span className="font-typewriter text-center text-[10px] font-bold tracking-[0.08em] text-[#dfdbd2] uppercase drop-shadow sm:text-[11px]">
                 {isFinished
                   ? 'Replay 4-Minute Briefing'
                   : currentSec > 0
@@ -151,7 +151,7 @@ export const VslVideoTheater: React.FC<VslVideoTheaterProps> = ({
               type="button"
               onClick={togglePlay}
               aria-label="Pause studio briefing video"
-              className="absolute inset-0 z-10 cursor-pointer bg-transparent focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#efefe9]"
+              className="absolute inset-0 z-10 cursor-pointer bg-transparent focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#dfdbd2]"
             />
           )}
 
@@ -161,7 +161,7 @@ export const VslVideoTheater: React.FC<VslVideoTheaterProps> = ({
               data-testid="vsl-live-caption"
               className="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-center px-4 sm:bottom-6 sm:px-10"
             >
-              <p className="font-portfolio-display max-w-[58ch] rounded bg-black/55 px-3 py-1.5 text-center text-xs leading-snug font-normal text-[#f4f3ef] backdrop-blur-[2px] sm:bg-transparent sm:px-0 sm:py-0 sm:text-base sm:leading-relaxed sm:drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] md:text-lg">
+              <p className="font-portfolio-display max-w-[58ch] rounded bg-black/55 px-3 py-1.5 text-center text-xs leading-snug font-normal text-[#dad5cd] backdrop-blur-[2px] sm:bg-transparent sm:px-0 sm:py-0 sm:text-base sm:leading-relaxed sm:drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] md:text-lg">
                 {activeChapter.captionLine}
               </p>
             </div>
@@ -169,7 +169,7 @@ export const VslVideoTheater: React.FC<VslVideoTheaterProps> = ({
         </div>
 
         {/* Transport & Timeline Controls */}
-        <div className="border-t border-white/10 bg-[#181816] px-4 py-3 sm:px-5">
+        <div className="border-t border-white/10 bg-[#292622] px-4 py-3 sm:px-5">
           {/* Interactive Range Scrubber */}
           <div className="relative mb-3 flex items-center">
             <label htmlFor="vsl-timeline-scrubber" className="sr-only">
@@ -177,7 +177,7 @@ export const VslVideoTheater: React.FC<VslVideoTheaterProps> = ({
             </label>
             <div className="pointer-events-none relative h-1.5 w-full overflow-hidden rounded-full bg-white/15">
               <div
-                className="h-full bg-[#c7bab0] transition-[width] duration-150"
+                className="h-full bg-[#cac6be] transition-[width] duration-150"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
@@ -200,7 +200,7 @@ export const VslVideoTheater: React.FC<VslVideoTheaterProps> = ({
                 type="button"
                 onClick={togglePlay}
                 aria-label={isPlaying ? 'Pause briefing' : 'Play briefing'}
-                className="font-typewriter inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-md bg-[#efefe9] px-3 py-1.5 text-[11px] font-bold tracking-[0.04em] text-[#121210] transition-colors hover:bg-[#c7bab0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efefe9]"
+                className="font-typewriter inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-md bg-[#dfdbd2] px-3 py-1.5 text-[11px] font-bold tracking-[0.04em] text-[#211e1b] transition-colors hover:bg-[#cac6be] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfdbd2]"
               >
                 {isPlaying ? (
                   <>
@@ -220,7 +220,7 @@ export const VslVideoTheater: React.FC<VslVideoTheaterProps> = ({
                 onClick={() => setIsMuted((m) => !m)}
                 aria-label={isMuted ? 'Unmute briefing audio' : 'Mute briefing audio'}
                 aria-pressed={isMuted}
-                className="inline-flex min-h-[38px] min-w-[38px] cursor-pointer items-center justify-center rounded-md border border-white/15 bg-white/5 text-[#efefe9] transition-colors hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efefe9]"
+                className="inline-flex min-h-[38px] min-w-[38px] cursor-pointer items-center justify-center rounded-md border border-white/15 bg-white/5 text-[#dfdbd2] transition-colors hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfdbd2]"
               >
                 {isMuted ? (
                   <VolumeX className="h-4 w-4" aria-hidden="true" />
@@ -229,7 +229,7 @@ export const VslVideoTheater: React.FC<VslVideoTheaterProps> = ({
                 )}
               </button>
 
-              <span className="font-typewriter ml-1 hidden text-[11px] text-[#a8a69e] sm:inline">
+              <span className="font-typewriter ml-1 hidden text-[11px] text-[#b6b1aa] sm:inline">
                 {activeChapter.title}
               </span>
             </div>
@@ -239,7 +239,7 @@ export const VslVideoTheater: React.FC<VslVideoTheaterProps> = ({
                 type="button"
                 onClick={cycleSpeed}
                 aria-label={`Change playback speed, currently ${playbackRate}x`}
-                className="font-typewriter min-h-[38px] cursor-pointer rounded-md border border-white/15 bg-white/5 px-2.5 py-1.5 text-[11px] font-bold tabular-nums text-[#efefe9] transition-colors hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efefe9]"
+                className="font-typewriter min-h-[38px] cursor-pointer rounded-md border border-white/15 bg-white/5 px-2.5 py-1.5 text-[11px] font-bold tabular-nums text-[#dfdbd2] transition-colors hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfdbd2]"
               >
                 {playbackRate}x
               </button>
@@ -248,10 +248,10 @@ export const VslVideoTheater: React.FC<VslVideoTheaterProps> = ({
                 onClick={() => setCaptionsOn((on) => !on)}
                 aria-label={captionsOn ? 'Hide subtitles' : 'Show subtitles'}
                 aria-pressed={captionsOn}
-                className={`font-typewriter inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[11px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efefe9] ${
+                className={`font-typewriter inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[11px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfdbd2] ${
                   captionsOn
-                    ? 'border-[#c7bab0] bg-[#c7bab0] text-[#121210]'
-                    : 'border-white/15 bg-white/5 text-[#efefe9] hover:bg-white/12'
+                    ? 'border-[#cac6be] bg-[#cac6be] text-[#211e1b]'
+                    : 'border-white/15 bg-white/5 text-[#dfdbd2] hover:bg-white/12'
                 }`}
               >
                 <Captions className="h-3.5 w-3.5" aria-hidden="true" />
@@ -277,10 +277,10 @@ export const VslVideoTheater: React.FC<VslVideoTheaterProps> = ({
               role="tab"
               aria-selected={isActive}
               onClick={() => jumpToChapter(chapter.startSec)}
-              className={`flex min-h-[58px] cursor-pointer flex-col justify-between rounded-lg border px-3.5 py-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121210] ${
+              className={`flex min-h-[58px] cursor-pointer flex-col justify-between rounded-lg border px-3.5 py-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dbd6ce] ${
                 isActive
-                  ? 'border-[#121210] bg-[#191917] text-[#efefe9]'
-                  : 'border-[#121210]/14 bg-[#efefe9] text-[#121210] hover:bg-[#dfddd6]'
+                  ? 'border-[#dbd6ce] bg-[#d4cfc7] text-[#35312d]'
+                  : 'border-[#dbd6ce]/14 bg-[#35312d] text-[#dbd6ce] hover:bg-[#3f3c37]'
               }`}
             >
               <div className="font-typewriter flex w-full items-center justify-between text-[10px] font-bold tabular-nums opacity-70">

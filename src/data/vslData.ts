@@ -1,8 +1,3 @@
-import imgMonsoonNocturne from '../assets/images/film_monsoon_nocturne_1797462604051.jpg';
-import imgSaltHorizon from '../assets/images/film_salt_horizon_1797462603743.jpg';
-import imgGlassHouse from '../assets/images/film_glass_house_1797462603788.jpg';
-import imgSculptedLoom from '../assets/images/film_sculpted_loom_1797462606538.jpg';
-import imgArchiveLight from '../assets/images/film_archive_light_1797462606527.jpg';
 
 export interface VslChapter {
   id: string;
@@ -64,7 +59,7 @@ export const VSL_CHAPTERS: VslChapter[] = [
     captionLine:
       '“Most campaign budgets evaporate on rushed shoot days because visual architecture was never locked before production began.”',
     sceneLabel: 'Chapter 01 · Monsoon Arch Study · 35mm',
-    stillImage: imgMonsoonNocturne,
+    stillImage: '/videos/hero-poster.jpg', // LFJ asset from lfjmarketing.com
     stillAlt: '35mm anamorphic still beneath rain-slicked concrete arches at dusk',
   },
   {
@@ -78,7 +73,7 @@ export const VSL_CHAPTERS: VslChapter[] = [
     captionLine:
       '“Before we hire a single grip truck, we build a tactile visual monograph locking light direction, linen tones, and every frame’s pacing.”',
     sceneLabel: 'Chapter 02 · Sunlit Plaster Room · Natural Light',
-    stillImage: imgGlassHouse,
+    stillImage: '/videos/case-longhorn-poster.jpg', // LFJ asset from lfjmarketing.com
     stillAlt: 'Sheer linen drapery billowing in morning light inside a warm plaster room',
   },
   {
@@ -92,7 +87,7 @@ export const VSL_CHAPTERS: VslChapter[] = [
     captionLine:
       '“A six-person director-and-DP unit shooting 35mm film and still plates together delivers theatrical authority without agency bloat.”',
     sceneLabel: 'Chapter 03 · Atelier Drapery · Super 16mm / 35mm',
-    stillImage: imgSculptedLoom,
+    stillImage: '/images/lfj/behind-the-scenes.jpg', // LFJ asset from lfjmarketing.com
     stillAlt: 'Sculptural wool garment framed under raw khadi drapery in skylight',
   },
   {
@@ -106,7 +101,7 @@ export const VSL_CHAPTERS: VslChapter[] = [
     captionLine:
       '“Four weeks from initial briefing to final 4K theatrical master, vertical social cuts, and 40 archival print plates—ready for launch.”',
     sceneLabel: 'Chapter 04 · Salt Meridian · 2.39:1 Final Grade',
-    stillImage: imgSaltHorizon,
+    stillImage: '/images/lfj/about.jpg', // LFJ asset from lfjmarketing.com
     stillAlt: 'Minimalist silhouette mirrored across coastal salt pans at first light',
   },
 ];
@@ -198,7 +193,7 @@ export const VSL_CASE_PROOFS: VslCaseProof[] = [
       '“Previous agencies delivered slick edits that felt indistinguishable from every other label. Saachi locked our entire visual language in week one and delivered both the 16mm film and 44 lookbook plates in 26 days—doubling our private appointment bookings.”',
     author: 'Arundhati Varma',
     role: 'Creative Director, Atelier Varma',
-    stillImage: imgSculptedLoom,
+    stillImage: '/images/lfj/case-longhorn-site.jpg', // LFJ asset from lfjmarketing.com
     stillAlt: 'Atelier Varma campaign frame with raw silk drapery and tailored coat',
   },
   {
@@ -210,7 +205,7 @@ export const VSL_CASE_PROOFS: VslCaseProof[] = [
       '“Having one director-cinematographer own treatment, camera package, and final 2383 grade removed every translation loss. We came in under budget and secured international distribution within six weeks of premiering.”',
     author: 'Vikramaditya Sen',
     role: 'Executive Producer, Kala Pictures',
-    stillImage: imgArchiveLight,
+    stillImage: '/images/lfj/behind-the-scenes.jpg', // LFJ asset from lfjmarketing.com
     stillAlt: 'Cinema camera and 35mm film reels resting on travertine studio bench',
   },
 ];

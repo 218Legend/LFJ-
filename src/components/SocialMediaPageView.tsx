@@ -33,32 +33,32 @@ const STREAM_CARDS: CarouselCardSpec[] = [
     index: '01',
     format: '9:16 REEL',
     label: 'Placeholder Frame A',
-    bg: '#efefe9',
-    accentBg: '#dfddd6',
-    ink: '#161614',
-    mutedInk: '#68675f',
-    border: 'rgba(18,18,16,0.14)',
+    bg: '#1d1915',
+    accentBg: '#2c2620',
+    ink: '#efe8dc',
+    mutedInk: '#9e9585',
+    border: 'rgba(246,241,232,0.14)',
   },
   {
     id: 'stream-02',
     index: '02',
     format: '4:5 FEED',
     label: 'Placeholder Frame B',
-    bg: '#cfc9be',
+    bg: '#3a322a',
     accentBg: '#bfb8aa',
     ink: '#171614',
     mutedInk: '#555249',
-    border: 'rgba(18,18,16,0.15)',
+    border: 'rgba(246,241,232,0.15)',
   },
   {
     id: 'stream-03',
     index: '03',
     format: 'STORY CUT',
     label: 'Placeholder Frame C',
-    bg: '#1c1c1a',
-    accentBg: '#2b2b28',
-    ink: '#efefe9',
-    mutedInk: '#a5a49b',
+    bg: '#ebe3d6',
+    accentBg: '#d6ccbe',
+    ink: '#1d1915',
+    mutedInk: '#564e45',
     border: 'rgba(255,255,255,0.14)',
   },
   {
@@ -66,22 +66,22 @@ const STREAM_CARDS: CarouselCardSpec[] = [
     index: '04',
     format: '9:16 REEL',
     label: 'Placeholder Frame D',
-    bg: '#c7bab0',
+    bg: '#3a3029',
     accentBg: '#b7a89d',
     ink: '#181614',
     mutedInk: '#574e47',
-    border: 'rgba(18,18,16,0.15)',
+    border: 'rgba(246,241,232,0.15)',
   },
   {
     id: 'stream-05',
     index: '05',
     format: 'CAROUSEL',
     label: 'Placeholder Frame E',
-    bg: '#dfe2d8',
+    bg: '#2c2620',
     accentBg: '#cfd3c6',
     ink: '#171914',
     mutedInk: '#54584b',
-    border: 'rgba(18,18,16,0.14)',
+    border: 'rgba(246,241,232,0.14)',
   },
   {
     id: 'stream-06',
@@ -90,7 +90,7 @@ const STREAM_CARDS: CarouselCardSpec[] = [
     label: 'Placeholder Frame F',
     bg: '#3f4247',
     accentBg: '#4f535a',
-    ink: '#efefe9',
+    ink: '#1d1915',
     mutedInk: '#b7bbc2',
     border: 'rgba(255,255,255,0.15)',
   },
@@ -103,7 +103,7 @@ const STREAM_CARDS: CarouselCardSpec[] = [
     accentBg: '#d0c0be',
     ink: '#1b1616',
     mutedInk: '#5e504f',
-    border: 'rgba(18,18,16,0.14)',
+    border: 'rgba(246,241,232,0.14)',
   },
   {
     id: 'stream-08',
@@ -114,7 +114,7 @@ const STREAM_CARDS: CarouselCardSpec[] = [
     accentBg: '#c1ccc9',
     ink: '#151a19',
     mutedInk: '#4d5957',
-    border: 'rgba(18,18,16,0.14)',
+    border: 'rgba(246,241,232,0.14)',
   },
 ];
 
@@ -554,7 +554,7 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
           ? { duration: 0.15 }
           : { duration: 0.48, ease: [0.22, 1, 0.36, 1] }
       }
-      className="fixed inset-0 z-50 overflow-hidden bg-[#e8e8e4] text-[#121210] shadow-[0_32px_90px_rgba(18,18,16,0.28)]"
+      className="fixed inset-0 z-50 overflow-hidden bg-[#15120f] text-[#f6f1e8] shadow-[0_32px_90px_rgba(18,18,16,0.28)]"
     >
       {/* Internal Scroll Container for Top Phone Pass-Through & Bottom About Us */}
       <div
@@ -563,18 +563,18 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
         className="h-full w-full overflow-x-clip overflow-y-auto"
       >
         {/* Minimal Sticky Top Navigation Bar */}
-        <header className="sticky top-0 z-40 border-b border-[#121210]/10 bg-[#e8e8e4]/88 backdrop-blur-md">
+        <header className="sticky top-0 z-40 border-b border-[#f6f1e8]/10 bg-[#15120f]/88 backdrop-blur-md">
           <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-5 py-3.5 md:px-8">
             <button
               type="button"
               onClick={onClose}
-              className="font-typewriter inline-flex min-h-[40px] cursor-pointer items-center gap-2 text-xs font-bold tracking-[0.03em] text-[#121210] transition-opacity hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121210]"
+              className="font-typewriter inline-flex min-h-[40px] cursor-pointer items-center gap-2 text-xs font-bold tracking-[0.03em] text-[#f6f1e8] transition-opacity hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f6f1e8]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Back to Folders</span>
             </button>
 
-            <span className="font-typewriter hidden text-[11px] font-bold tracking-[0.06em] text-[#4b4b47] uppercase sm:inline">
+            <span className="font-typewriter hidden text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase sm:inline">
               01 · Social Media · Expanded View
             </span>
 
@@ -583,7 +583,7 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
                 type="button"
                 onClick={() => stepCarouselByCard(1)}
                 aria-label="Previous card"
-                className="font-typewriter inline-flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-lg border border-[#121210]/16 bg-[#efefe9] text-[#121210] transition-colors hover:bg-[#dfddd6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121210]"
+                className="font-typewriter inline-flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-lg border border-[#f6f1e8]/16 bg-[#1d1915] text-[#f6f1e8] transition-colors hover:bg-[#2c2620] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f6f1e8]"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -591,7 +591,7 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
                 type="button"
                 onClick={() => stepCarouselByCard(-1)}
                 aria-label="Next card"
-                className="font-typewriter inline-flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-lg border border-[#121210]/16 bg-[#efefe9] text-[#121210] transition-colors hover:bg-[#dfddd6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121210]"
+                className="font-typewriter inline-flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-lg border border-[#f6f1e8]/16 bg-[#1d1915] text-[#f6f1e8] transition-colors hover:bg-[#2c2620] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f6f1e8]"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -605,13 +605,13 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
           className="relative overflow-hidden pb-12 pt-7 md:pb-14 md:pt-8"
         >
           <div className="mx-auto max-w-[780px] px-5 text-center md:px-8">
-            <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#4b4b47] uppercase">
+            <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
               File 01 · Social Media · Curved Horizontal Pass-Through
             </p>
-            <h1 className="font-portfolio-display mt-2 text-[clamp(1.85rem,3.4vw,2.85rem)] leading-[1.06] font-medium tracking-[-0.035em] text-[#121210] [text-wrap:balance]">
+            <h1 className="font-portfolio-display mt-2 text-[clamp(1.85rem,3.4vw,2.85rem)] leading-[1.06] font-medium tracking-[-0.035em] text-[#f6f1e8] [text-wrap:balance]">
               Curved horizontal carousel through a minimalist frame.
             </h1>
-            <p className="font-portfolio-display mx-auto mt-2 max-w-[56ch] text-xs leading-relaxed text-[#4b4b47] sm:text-sm md:text-[15px]">
+            <p className="font-portfolio-display mx-auto mt-2 max-w-[56ch] text-xs leading-relaxed text-[#b3aa9c] sm:text-sm md:text-[15px]">
               Swipe horizontally or drag across the 3D convex arc to glide cards
               through the smartphone apex with damped inertia and velocity-driven
               bezel compression.
@@ -637,24 +637,24 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
               perspectiveOrigin: '50% 50%',
               touchAction: 'pan-y',
             }}
-            className={`relative mt-5 flex h-[456px] w-full select-none items-center justify-center overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-[#121210]/30 sm:h-[526px] md:mt-6 ${
+            className={`relative mt-5 flex h-[456px] w-full select-none items-center justify-center overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-[#f6f1e8]/30 sm:h-[526px] md:mt-6 ${
               isDragging ? 'cursor-grabbing' : 'cursor-grab'
             }`}
           >
             {/* Soft Edge Vignettes Framing the Curved Horizon */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 z-40 w-12 bg-gradient-to-r from-[#e8e8e4] via-[#e8e8e4]/70 to-transparent sm:w-28"
+              className="pointer-events-none absolute inset-y-0 left-0 z-40 w-12 bg-gradient-to-r from-[#15120f] via-[#15120f]/70 to-transparent sm:w-28"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 z-40 w-12 bg-gradient-to-l from-[#e8e8e4] via-[#e8e8e4]/70 to-transparent sm:w-28"
+              className="pointer-events-none absolute inset-y-0 right-0 z-40 w-12 bg-gradient-to-l from-[#15120f] via-[#15120f]/70 to-transparent sm:w-28"
             />
 
             {/* Soft Ground Reflection Shadow Anchoring the Convex Smartphone Apex */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-3 left-1/2 z-0 h-6 w-[206px] -translate-x-1/2 rounded-full bg-[#121210]/16 blur-xl sm:bottom-3.5 sm:w-[244px]"
+              className="pointer-events-none absolute bottom-3 left-1/2 z-0 h-6 w-[206px] -translate-x-1/2 rounded-full bg-[#f6f1e8]/16 blur-xl sm:bottom-3.5 sm:w-[244px]"
             />
 
             {/* 3-Layer Centered Smartphone + Continuous Curved Mesh Stage */}
@@ -662,10 +662,10 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
               {/* LAYER 1 (Backplane, z-10): Minimalist Smartphone Inner Display Surface */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute z-10 h-[424px] w-[222px] rounded-[40px] bg-[#161614] shadow-[0_30px_66px_-16px_rgba(18,18,16,0.34),0_8px_20px_rgba(18,18,16,0.14)] sm:h-[488px] sm:w-[258px] sm:rounded-[46px]"
+                className="pointer-events-none absolute z-10 h-[424px] w-[222px] rounded-[40px] bg-[#0e0b09] shadow-[0_30px_66px_-16px_rgba(18,18,16,0.34),0_8px_20px_rgba(18,18,16,0.14)] sm:h-[488px] sm:w-[258px] sm:rounded-[46px]"
               >
                 {/* Soft matte warm display backplane */}
-                <div className="absolute inset-[9px] rounded-[31px] bg-gradient-to-b from-[#232320] via-[#1c1c1a] to-[#151513] sm:inset-[10px] sm:rounded-[36px]" />
+                <div className="absolute inset-[9px] rounded-[31px] bg-gradient-to-b from-[#232320] via-[#141210] to-[#0e0b09] sm:inset-[10px] sm:rounded-[36px]" />
               </div>
 
               {/* LAYER 2 (Middle, z-20): High-DPI Continuous 28-Slice 3D Convex + Hourglass/Almond Warp Canvas */}
@@ -678,33 +678,33 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
               <div
                 data-testid="phone-bezel-frame"
                 aria-hidden="true"
-                className="pointer-events-none absolute z-30 h-[424px] w-[222px] rounded-[40px] border-[9px] border-[#161614] ring-1 ring-white/15 sm:h-[488px] sm:w-[258px] sm:rounded-[46px] sm:border-[10px]"
+                className="pointer-events-none absolute z-30 h-[424px] w-[222px] rounded-[40px] border-[9px] border-[#0e0b09] ring-1 ring-white/15 sm:h-[488px] sm:w-[258px] sm:rounded-[46px] sm:border-[10px]"
                 style={{
                   boxShadow:
                     'inset 0 0 0 1px rgba(255,255,255,0.12), 0 0 0 1px rgba(18,18,16,0.28)',
                 }}
               >
                 {/* Side Hardware Buttons */}
-                <div className="absolute -left-[12px] top-[88px] h-7 w-[3px] rounded-l bg-[#2b2b28] sm:-left-[13px]" />
-                <div className="absolute -left-[12px] top-[128px] h-10 w-[3px] rounded-l bg-[#2b2b28] sm:-left-[13px]" />
-                <div className="absolute -right-[12px] top-[112px] h-12 w-[3px] rounded-r bg-[#2b2b28] sm:-right-[13px]" />
+                <div className="absolute -left-[12px] top-[88px] h-7 w-[3px] rounded-l bg-[#d6ccbe] sm:-left-[13px]" />
+                <div className="absolute -left-[12px] top-[128px] h-10 w-[3px] rounded-l bg-[#d6ccbe] sm:-left-[13px]" />
+                <div className="absolute -right-[12px] top-[112px] h-12 w-[3px] rounded-r bg-[#d6ccbe] sm:-right-[13px]" />
 
                 {/* Left Bezel Dynamic Squeeze Slot Highlight */}
                 <div
                   ref={leftSlotGlowRef}
-                  className="absolute -left-[2px] top-[18%] bottom-[18%] w-[3px] rounded-full bg-gradient-to-b from-transparent via-[#efefe9] to-transparent transition-opacity duration-75"
+                  className="absolute -left-[2px] top-[18%] bottom-[18%] w-[3px] rounded-full bg-gradient-to-b from-transparent via-[#1d1915] to-transparent transition-opacity duration-75"
                   style={{ opacity: 0.12 }}
                 />
 
                 {/* Right Bezel Dynamic Squeeze Slot Highlight */}
                 <div
                   ref={rightSlotGlowRef}
-                  className="absolute -right-[2px] top-[18%] bottom-[18%] w-[3px] rounded-full bg-gradient-to-b from-transparent via-[#efefe9] to-transparent transition-opacity duration-75"
+                  className="absolute -right-[2px] top-[18%] bottom-[18%] w-[3px] rounded-full bg-gradient-to-b from-transparent via-[#1d1915] to-transparent transition-opacity duration-75"
                   style={{ opacity: 0.12 }}
                 />
 
                 {/* Minimalist Dynamic Island Pill */}
-                <div className="mx-auto mt-2.5 flex h-[20px] w-[72px] items-center justify-end rounded-full bg-[#121210] px-2 shadow-inner sm:mt-3 sm:h-[22px] sm:w-[82px]">
+                <div className="mx-auto mt-2.5 flex h-[20px] w-[72px] items-center justify-end rounded-full bg-[#f6f1e8] px-2 shadow-inner sm:mt-3 sm:h-[22px] sm:w-[82px]">
                   <span className="h-2 w-2 rounded-full bg-[#2b2d30] ring-1 ring-white/10" />
                 </div>
 
@@ -713,17 +713,17 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
 
                 {/* Bottom Minimalist Home Indicator */}
                 <div className="absolute inset-x-0 bottom-2.5 flex justify-center sm:bottom-3">
-                  <div className="h-[4px] w-24 rounded-full bg-[#efefe9]/65" />
+                  <div className="h-[4px] w-24 rounded-full bg-[#1d1915]/65" />
                 </div>
               </div>
             </div>
           </div>
 
           <div className="mt-2 flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5 px-5 text-center">
-            <span className="font-typewriter text-[10px] font-bold tracking-[0.06em] text-[#4b4b47] uppercase">
+            <span className="font-typewriter text-[10px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
               ← Drag or Horizontal Swipe to Glide Carousel →
             </span>
-            <span className="font-typewriter text-[10px] font-bold tracking-[0.06em] text-[#68675f] uppercase">
+            <span className="font-typewriter text-[10px] font-bold tracking-[0.06em] text-[#9e9585] uppercase">
               Scroll Down for About Us ↓
             </span>
           </div>
@@ -734,7 +734,7 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
           id="social-about-us"
           aria-label="About Us"
           data-testid="social-about-us-section"
-          className="mx-auto max-w-[1200px] border-t border-[#121210]/12 px-5 py-20 md:px-8 md:py-28"
+          className="mx-auto max-w-[1200px] border-t border-[#f6f1e8]/12 px-5 py-20 md:px-8 md:py-28"
         >
           {/* Editorial Lead Heading */}
           <RevealBlock
@@ -743,14 +743,14 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
             className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end"
           >
             <div className="md:col-span-7">
-              <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#4b4b47] uppercase">
+              <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
                 About Us · Editorial Placeholder
               </p>
-              <h2 className="font-portfolio-display mt-3 text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.07] font-medium tracking-[-0.035em] text-[#121210] [text-wrap:balance]">
+              <h2 className="font-portfolio-display mt-3 text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.07] font-medium tracking-[-0.035em] text-[#f6f1e8] [text-wrap:balance]">
                 Placeholder heading for our studio perspective and social craft.
               </h2>
             </div>
-            <p className="font-portfolio-display text-sm leading-relaxed text-[#4b4b47] md:col-span-5 md:text-base">
+            <p className="font-portfolio-display text-sm leading-relaxed text-[#b3aa9c] md:col-span-5 md:text-base">
               Placeholder introductory paragraph summarizing how our team shapes
               tactile digital stories, calm motion sequences, and recognizable
               editorial worlds built for modern feeds.
@@ -765,18 +765,18 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
               delayMs={60}
               className="lg:col-span-7"
             >
-              <div className="flex aspect-[16/10] w-full flex-col justify-between rounded-2xl border border-[#121210]/14 bg-[#dfddd6] p-6 md:p-8">
-                <div className="font-typewriter flex items-center justify-between text-[11px] font-bold text-[#4b4b47]">
+              <div className="flex aspect-[16/10] w-full flex-col justify-between rounded-2xl border border-[#f6f1e8]/14 bg-[#2c2620] p-6 md:p-8">
+                <div className="font-typewriter flex items-center justify-between text-[11px] font-bold text-[#b3aa9c]">
                   <span>MEDIA PLACEHOLDER 01</span>
                   <span>16:10 EDITORIAL PLATE</span>
                 </div>
                 <div className="my-auto flex flex-col items-center justify-center py-8 text-center">
-                  <div className="h-14 w-14 rounded-full border border-dashed border-[#121210]/30" />
-                  <span className="font-typewriter mt-3 text-[11px] tracking-[0.06em] text-[#4b4b47] uppercase">
+                  <div className="h-14 w-14 rounded-full border border-dashed border-[#f6f1e8]/30" />
+                  <span className="font-typewriter mt-3 text-[11px] tracking-[0.06em] text-[#b3aa9c] uppercase">
                     Blank Studio Visual Frame
                   </span>
                 </div>
-                <div className="font-typewriter flex items-center justify-between border-t border-[#121210]/10 pt-3 text-[10px] text-[#4b4b47]">
+                <div className="font-typewriter flex items-center justify-between border-t border-[#f6f1e8]/10 pt-3 text-[10px] text-[#b3aa9c]">
                   <span>CAPTION PLACEHOLDER · ARCHIVE 01</span>
                   <span>UNCOATED PAPER TONE</span>
                 </div>
@@ -789,44 +789,44 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
               delayMs={140}
               className="flex flex-col justify-between gap-6 lg:col-span-5"
             >
-              <div className="space-y-5 rounded-2xl border border-[#121210]/14 bg-[#efefe9] p-6 md:p-7">
+              <div className="space-y-5 rounded-2xl border border-[#f6f1e8]/14 bg-[#1d1915] p-6 md:p-7">
                 <div>
-                  <span className="font-typewriter text-[11px] font-bold text-[#4b4b47]">
+                  <span className="font-typewriter text-[11px] font-bold text-[#b3aa9c]">
                     01. Placeholder Philosophy
                   </span>
-                  <h3 className="font-portfolio-display mt-2 text-xl font-medium tracking-[-0.02em] text-[#121210]">
+                  <h3 className="font-portfolio-display mt-2 text-xl font-medium tracking-[-0.02em] text-[#f6f1e8]">
                     Placeholder Subheading One
                   </h3>
-                  <p className="font-portfolio-display mt-2 text-sm leading-relaxed text-[#4b4b47]">
+                  <p className="font-portfolio-display mt-2 text-sm leading-relaxed text-[#b3aa9c]">
                     Placeholder copy block describing editorial restraint,
                     deliberate framing, and how quiet visual systems outlast
                     fleeting feed trends.
                   </p>
                 </div>
 
-                <div className="border-t border-[#121210]/10 pt-5">
-                  <span className="font-typewriter text-[11px] font-bold text-[#4b4b47]">
+                <div className="border-t border-[#f6f1e8]/10 pt-5">
+                  <span className="font-typewriter text-[11px] font-bold text-[#b3aa9c]">
                     02. Placeholder Process
                   </span>
-                  <h3 className="font-portfolio-display mt-2 text-xl font-medium tracking-[-0.02em] text-[#121210]">
+                  <h3 className="font-portfolio-display mt-2 text-xl font-medium tracking-[-0.02em] text-[#f6f1e8]">
                     Placeholder Subheading Two
                   </h3>
-                  <p className="font-portfolio-display mt-2 text-sm leading-relaxed text-[#4b4b47]">
+                  <p className="font-portfolio-display mt-2 text-sm leading-relaxed text-[#b3aa9c]">
                     Placeholder copy block detailing concept sprints, mobile-first
                     storyboarding, and iterative sound-and-motion finishing.
                   </p>
                 </div>
               </div>
 
-              <div className="flex aspect-[16/9] w-full flex-col justify-between rounded-2xl border border-[#121210]/14 bg-[#cfc9be] p-5">
-                <div className="font-typewriter flex items-center justify-between text-[10px] font-bold text-[#4a4842]">
+              <div className="flex aspect-[16/9] w-full flex-col justify-between rounded-2xl border border-[#f6f1e8]/14 bg-[#3a322a] p-5">
+                <div className="font-typewriter flex items-center justify-between text-[10px] font-bold text-[#b3aa9c]">
                   <span>MEDIA PLACEHOLDER 02</span>
                   <span>16:9 STILL</span>
                 </div>
-                <span className="font-typewriter text-center text-[10px] tracking-[0.06em] text-[#4a4842] uppercase">
+                <span className="font-typewriter text-center text-[10px] tracking-[0.06em] text-[#b3aa9c] uppercase">
                   Blank Secondary Media Box
                 </span>
-                <div className="h-px w-full bg-[#121210]/12" />
+                <div className="h-px w-full bg-[#f6f1e8]/12" />
               </div>
             </RevealBlock>
           </div>
@@ -840,24 +840,24 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
                 reducedMotion={reducedMotion}
                 delayMs={idx * 90}
               >
-                <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#121210]/14 bg-[#efefe9]">
-                  <div className="flex aspect-[4/3] w-full flex-col justify-between border-b border-[#121210]/10 bg-[#d8d6ce] p-4">
-                    <div className="font-typewriter flex items-center justify-between text-[10px] font-bold text-[#4b4b47]">
+                <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#f6f1e8]/14 bg-[#1d1915]">
+                  <div className="flex aspect-[4/3] w-full flex-col justify-between border-b border-[#f6f1e8]/10 bg-[#302922] p-4">
+                    <div className="font-typewriter flex items-center justify-between text-[10px] font-bold text-[#b3aa9c]">
                       <span>{pillar.number}</span>
                       <span>{pillar.ratio}</span>
                     </div>
-                    <span className="font-typewriter text-center text-[10px] tracking-[0.06em] text-[#4b4b47] uppercase">
+                    <span className="font-typewriter text-center text-[10px] tracking-[0.06em] text-[#b3aa9c] uppercase">
                       Blank Media Box
                     </span>
-                    <div className="h-px w-10 bg-[#121210]/20" />
+                    <div className="h-px w-10 bg-[#f6f1e8]/20" />
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between p-5 md:p-6">
                     <div>
-                      <h3 className="font-portfolio-display text-lg font-semibold tracking-[-0.02em] text-[#121210]">
+                      <h3 className="font-portfolio-display text-lg font-semibold tracking-[-0.02em] text-[#f6f1e8]">
                         {pillar.heading}
                       </h3>
-                      <p className="font-portfolio-display mt-2.5 text-sm leading-relaxed text-[#4b4b47]">
+                      <p className="font-portfolio-display mt-2.5 text-sm leading-relaxed text-[#b3aa9c]">
                         {pillar.body}
                       </p>
                     </div>
@@ -869,12 +869,12 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
         </section>
 
         {/* Quiet Editorial Return Bar */}
-        <footer className="border-t border-[#121210]/12 bg-[#121210] text-[#efefe9]">
+        <footer className="border-t border-[#211e1b]/12 bg-[#0e0b09] text-[#dfdbd2]">
           <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-4 px-5 py-8 sm:flex-row sm:items-center md:px-8">
             <button
               type="button"
               onClick={onClose}
-              className="font-typewriter inline-flex min-h-[42px] cursor-pointer items-center gap-2 text-xs font-bold tracking-[0.03em] text-[#efefe9] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efefe9]"
+              className="font-typewriter inline-flex min-h-[42px] cursor-pointer items-center gap-2 text-xs font-bold tracking-[0.03em] text-[#dfdbd2] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfdbd2]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Return to 06 Folders</span>
@@ -883,7 +883,7 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
             <button
               type="button"
               onClick={scrollBackToTop}
-              className="font-typewriter inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 text-xs font-bold text-[#c7bab0] transition-colors hover:text-[#efefe9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efefe9]"
+              className="font-typewriter inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 text-xs font-bold text-[#cac6be] transition-colors hover:text-[#dfdbd2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfdbd2]"
             >
               <span>Back to Phone Showcase</span>
               <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
