@@ -1,13 +1,27 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 /**
  * The lfjmarketing.com hero video, full-bleed behind the "portfolio" title.
  * - Smaller HEVC file for Safari, MP4 for everyone else.
  * - Pauses when the hero is off screen (saves battery and keeps scrolling smooth).
  * - Shows the still poster only if the visitor prefers reduced motion.
+ * - The video file is attached only once the page has loaded, so the title and poster
+ *   (what you see first) get the bandwidth first. Reduced motion never downloads it.
  */
 export const HeroVideo: React.FC<{ reducedMotion: boolean }> = ({ reducedMotion }) => {
   const ref = useRef<HTMLVideoElement>(null);
+  const [loadVideo, setLoadVideo] = useState(false);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    if (document.readyState === 'complete') {
+      setLoadVideo(true);
+      return;
+    }
+    const onLoad = () => setLoadVideo(true);
+    window.addEventListener('load', onLoad, { once: true });
+    return () => window.removeEventListener('load', onLoad);
+  }, [reducedMotion]);
 
   useEffect(() => {
     const video = ref.current;
@@ -16,6 +30,7 @@ export const HeroVideo: React.FC<{ reducedMotion: boolean }> = ({ reducedMotion 
       video.pause();
       return;
     }
+    if (!loadVideo) return;
     // Safari only autoplays if the muted *attribute* is set; React only sets the
     // property, so set both, then start it ourselves.
     video.muted = true;
@@ -42,7 +57,7 @@ export const HeroVideo: React.FC<{ reducedMotion: boolean }> = ({ reducedMotion 
       window.removeEventListener('pointerdown', kick);
       window.removeEventListener('scroll', kick);
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, loadVideo]);
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-black">
@@ -54,13 +69,13 @@ export const HeroVideo: React.FC<{ reducedMotion: boolean }> = ({ reducedMotion 
         muted
         loop
         playsInline
-        autoPlay={!reducedMotion}
-        preload="auto"
+        autoPlay={loadVideo && !reducedMotion}
+        preload={loadVideo ? 'auto' : 'none'}
         tabIndex={-1}
         disablePictureInPicture
       >
-        <source src="/videos/hero-hevc.mp4" type='video/mp4; codecs="hvc1"' />
-        <source src="/videos/hero.mp4" type="video/mp4" />
+        {loadVideo && <source src="/videos/hero-hevc.mp4" type='video/mp4; codecs="hvc1"' />}
+        {loadVideo && <source src="/videos/hero.mp4" type="video/mp4" />}
       </video>
       {/* Same dim as lfjmarketing.com: dark at the top for the header, dark at the
           bottom so the page blends into the dark background below. */}

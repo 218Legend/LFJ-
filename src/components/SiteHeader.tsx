@@ -1,29 +1,24 @@
 import React, { useEffect, useState } from 'react';
+import { linkClick, useRoute } from '../utils/router';
 
 /**
- * Top header, copied from lfjmarketing.com: "LFJ. Marketing" wordmark, main
- * links, NL switch and the orange "Book a call" button. Transparent over the
- * hero, turns into dark glass once you scroll.
+ * Top header (same look as lfjmarketing.com): "LFJ. Marketing" wordmark, main
+ * links and the orange "Book a call" button. Transparent over the hero, dark
+ * glass once you scroll. Every link stays on this site.
  */
 
-const LIVE = 'https://www.lfjmarketing.com';
+type NavLink = { label: string; to: string };
 
-type NavLink = { label: string; href: string; scrollTo?: string };
-
+// Sections live on the home page ("/#id"); Pricing is its own page.
 const LINKS: NavLink[] = [
-  { label: 'Work', href: '#motion-sequence', scrollTo: 'motion-sequence' },
-  { label: 'Cases', href: '#vsl-system', scrollTo: 'vsl-system' },
-  { label: 'Services', href: '#motion-sequence', scrollTo: 'motion-sequence' },
-  { label: 'Process', href: '#vsl-briefing', scrollTo: 'vsl-briefing' },
-  { label: 'Pricing', href: `${LIVE}/pricing` },
-  { label: 'About', href: `${LIVE}/about` },
+  { label: 'Work', to: '/#motion-sequence' },
+  { label: 'Cases', to: '/#cases' },
+  { label: 'Process', to: '/#vsl-system' },
+  { label: 'Pricing', to: '/pricing' },
 ];
 
-interface SiteHeaderProps {
-  reducedMotion: boolean;
-}
-
-export const SiteHeader: React.FC<SiteHeaderProps> = ({ reducedMotion }) => {
+export const SiteHeader: React.FC = () => {
+  const route = useRoute();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -34,27 +29,17 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ reducedMotion }) => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const go = (event: React.MouseEvent, link: NavLink) => {
+  const go = (event: React.MouseEvent<HTMLAnchorElement>, to: string) => {
     setMenuOpen(false);
-    if (!link.scrollTo) return;
-    const el = document.getElementById(link.scrollTo);
-    if (!el) return;
-    event.preventDefault();
-    el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    linkClick(event, to);
   };
 
-  const bookCall = (event: React.MouseEvent) => {
-    setMenuOpen(false);
-    const el = document.getElementById('vsl-apply');
-    if (!el) return;
-    event.preventDefault();
-    el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-  };
+  const isActive = (to: string) => to === '/pricing' && route === '/pricing';
 
   return (
     <header
       className={`font-lfj fixed inset-x-0 top-0 z-[45] border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
-        scrolled || menuOpen
+        scrolled || menuOpen || route !== '/'
           ? 'border-white/10 bg-[rgba(21,18,15,0.72)] backdrop-blur-[14px]'
           : 'border-transparent bg-transparent'
       }`}
@@ -62,6 +47,15 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ reducedMotion }) => {
       <div className="mx-auto flex h-[72px] w-[min(1180px,calc(100%-40px))] items-center justify-between gap-6">
         <a
           href="/"
+          onClick={(e) => {
+            setMenuOpen(false);
+            if (route === '/') {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+              linkClick(e, '/');
+            }
+          }}
           aria-label="LFJ Marketing, home"
           className="whitespace-nowrap text-[18px] font-bold tracking-[-0.02em] text-[#f6f1e8] no-underline"
         >
@@ -73,9 +67,12 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ reducedMotion }) => {
           {LINKS.map((link) => (
             <a
               key={link.label}
-              href={link.href}
-              onClick={(e) => go(e, link)}
-              className="text-[15px] text-[#b3aa9c] no-underline transition-colors duration-150 hover:text-[#f6f1e8]"
+              href={link.to}
+              onClick={(e) => go(e, link.to)}
+              aria-current={isActive(link.to) ? 'page' : undefined}
+              className={`text-[15px] no-underline transition-colors duration-150 hover:text-[#f6f1e8] ${
+                isActive(link.to) ? 'text-[#f6f1e8]' : 'text-[#b3aa9c]'
+              }`}
             >
               {link.label}
             </a>
@@ -84,18 +81,9 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ reducedMotion }) => {
 
         <div className="flex items-center gap-3">
           <a
-            href={`${LIVE}/nl`}
-            hrefLang="nl"
-            lang="nl"
-            aria-label="Nederlands"
-            className="hidden px-1 py-2 text-[13px] font-semibold sm:inline tracking-[0.08em] text-[#b3aa9c] no-underline transition-colors duration-150 hover:text-[#f6f1e8]"
-          >
-            NL
-          </a>
-          <a
-            href="#vsl-apply"
-            onClick={bookCall}
-            className="whitespace-nowrap rounded-full bg-[#ff7a1a] px-4 py-[10px] sm:px-5 sm:py-[11px] text-[14px] font-semibold text-[#1f1b16] no-underline transition-colors duration-150 hover:bg-[#e8620b]"
+            href="/#vsl-apply"
+            onClick={(e) => go(e, '/#vsl-apply')}
+            className="whitespace-nowrap rounded-full bg-[#ff7a1a] px-4 py-[10px] text-[14px] font-semibold text-[#1f1b16] no-underline transition-colors duration-150 hover:bg-[#e8620b] sm:px-5 sm:py-[11px]"
           >
             Book a call
           </a>
@@ -125,8 +113,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ reducedMotion }) => {
           {LINKS.map((link) => (
             <a
               key={link.label}
-              href={link.href}
-              onClick={(e) => go(e, link)}
+              href={link.to}
+              onClick={(e) => go(e, link.to)}
               className="border-b border-white/10 py-3 text-[17px] text-[#f6f1e8] no-underline"
             >
               {link.label}

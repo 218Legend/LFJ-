@@ -13,6 +13,8 @@ import {
   type CarouselCardSpec,
   type CurvedCanvasRenderState,
 } from './CurvedPhoneCarouselCanvas';
+import { BackBrand, HEADER_SHELL, HEADER_INNER, HEADER_LINK, HEADER_LINK_ACTIVE, HEADER_CTA, HEADER_GHOST, HEADER_ICON_BTN } from './HeaderBits';
+import { SOCIAL_REELS } from '../data/socialReels';
 
 export interface OriginRectSnapshot {
   top: number;
@@ -27,7 +29,7 @@ interface SocialMediaPageViewProps {
   onClose: () => void;
 }
 
-const STREAM_CARDS: CarouselCardSpec[] = [
+const PLACEHOLDER_CARDS: CarouselCardSpec[] = [
   {
     id: 'stream-01',
     index: '01',
@@ -117,6 +119,20 @@ const STREAM_CARDS: CarouselCardSpec[] = [
     border: 'rgba(246,241,232,0.14)',
   },
 ];
+
+// Real client reels replace the placeholder cards (see src/data/socialReels.ts).
+// One card per reel, so no video ever shows twice. With no reels, the placeholders show.
+const STREAM_CARDS: CarouselCardSpec[] = SOCIAL_REELS.length
+  ? SOCIAL_REELS.map((reel, i) => ({
+      ...PLACEHOLDER_CARDS[i % PLACEHOLDER_CARDS.length],
+      id: `stream-${String(i + 1).padStart(2, '0')}`,
+      index: String(i + 1).padStart(2, '0'),
+      video: reel.video,
+      poster: reel.poster,
+      views: reel.views,
+      label: reel.views ? `${reel.client} · ${reel.views} views` : reel.client,
+    }))
+  : PLACEHOLDER_CARDS;
 
 const ABOUT_PILLARS = [
   {
@@ -244,9 +260,11 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
       perspective: 1200,
       ribbonHalfSpan: isCompact ? 210 : 460,
     };
-    const cardSpacing = isCompact ? 204 : 244;
-    const cardWidth = isCompact ? 180 : 208;
-    const cardHeight = isCompact ? 296 : 344;
+    // Cards are sized to fill the phone screen exactly (9:18 like a real phone),
+    // so the centred reel looks like it's playing on the phone.
+    const cardSpacing = isCompact ? 224 : 266;
+    const cardWidth = isCompact ? 198 : 230;
+    const cardHeight = isCompact ? 394 : 454;
     return { isCompact, config, cardSpacing, cardWidth, cardHeight };
   }, []);
 
@@ -562,37 +580,20 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
         data-testid="social-media-scroll-container"
         className="h-full w-full overflow-x-clip overflow-y-auto"
       >
-        {/* Minimal Sticky Top Navigation Bar */}
-        <header className="sticky top-0 z-40 border-b border-[#f6f1e8]/10 bg-[#15120f]/88 backdrop-blur-md">
-          <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-5 py-3.5 md:px-8">
-            <button
-              type="button"
-              onClick={onClose}
-              className="font-typewriter inline-flex min-h-[40px] cursor-pointer items-center gap-2 text-xs font-bold tracking-[0.03em] text-[#f6f1e8] transition-opacity hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f6f1e8]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Back to Folders</span>
-            </button>
+        {/* Shared LFJ header (same look as the home page) */}
+        <header className={HEADER_SHELL}>
+          <div className={HEADER_INNER}>
+            <BackBrand onClick={onClose} />
 
-            <span className="font-typewriter hidden text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase sm:inline">
-              01 · Social Media · Expanded View
+            <span className="hidden text-[14px] text-[#b3aa9c] sm:inline">
+              <span className="text-[#ff7a1a]">01</span> · Social Media
             </span>
 
-            <div className="flex items-center gap-1.5" role="group" aria-label="Horizontal carousel controls">
-              <button
-                type="button"
-                onClick={() => stepCarouselByCard(1)}
-                aria-label="Previous card"
-                className="font-typewriter inline-flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-lg border border-[#f6f1e8]/16 bg-[#1d1915] text-[#f6f1e8] transition-colors hover:bg-[#2c2620] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f6f1e8]"
-              >
+            <div className="flex items-center gap-2" role="group" aria-label="Horizontal carousel controls">
+              <button type="button" onClick={() => stepCarouselByCard(1)} aria-label="Previous card" className={HEADER_ICON_BTN}>
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
-              <button
-                type="button"
-                onClick={() => stepCarouselByCard(-1)}
-                aria-label="Next card"
-                className="font-typewriter inline-flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-lg border border-[#f6f1e8]/16 bg-[#1d1915] text-[#f6f1e8] transition-colors hover:bg-[#2c2620] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f6f1e8]"
-              >
+              <button type="button" onClick={() => stepCarouselByCard(-1)} aria-label="Next card" className={HEADER_ICON_BTN}>
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
@@ -606,15 +607,13 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
         >
           <div className="mx-auto max-w-[780px] px-5 text-center md:px-8">
             <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-              File 01 · Social Media · Curved Horizontal Pass-Through
+              File 01 · Social Media
             </p>
             <h1 className="font-portfolio-display mt-2 text-[clamp(1.85rem,3.4vw,2.85rem)] leading-[1.06] font-medium tracking-[-0.035em] text-[#f6f1e8] [text-wrap:balance]">
-              Curved horizontal carousel through a minimalist frame.
+              Content that stops the scroll.
             </h1>
             <p className="font-portfolio-display mx-auto mt-2 max-w-[56ch] text-xs leading-relaxed text-[#b3aa9c] sm:text-sm md:text-[15px]">
-              Swipe horizontally or drag across the 3D convex arc to glide cards
-              through the smartphone apex with damped inertia and velocity-driven
-              bezel compression.
+              Real reels we made for Wilson's Barbershop in Haarlem. Swipe or drag to scroll through them.
             </p>
           </div>
 
@@ -685,9 +684,9 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
                 }}
               >
                 {/* Side Hardware Buttons */}
-                <div className="absolute -left-[12px] top-[88px] h-7 w-[3px] rounded-l bg-[#d6ccbe] sm:-left-[13px]" />
-                <div className="absolute -left-[12px] top-[128px] h-10 w-[3px] rounded-l bg-[#d6ccbe] sm:-left-[13px]" />
-                <div className="absolute -right-[12px] top-[112px] h-12 w-[3px] rounded-r bg-[#d6ccbe] sm:-right-[13px]" />
+                <div className="absolute -left-[12px] top-[88px] h-7 w-[3px] rounded-l bg-[#3a332c] sm:-left-[13px]" />
+                <div className="absolute -left-[12px] top-[128px] h-10 w-[3px] rounded-l bg-[#3a332c] sm:-left-[13px]" />
+                <div className="absolute -right-[12px] top-[112px] h-12 w-[3px] rounded-r bg-[#3a332c] sm:-right-[13px]" />
 
                 {/* Left Bezel Dynamic Squeeze Slot Highlight */}
                 <div
@@ -704,7 +703,7 @@ export const SocialMediaPageView: React.FC<SocialMediaPageViewProps> = ({
                 />
 
                 {/* Minimalist Dynamic Island Pill */}
-                <div className="mx-auto mt-2.5 flex h-[20px] w-[72px] items-center justify-end rounded-full bg-[#f6f1e8] px-2 shadow-inner sm:mt-3 sm:h-[22px] sm:w-[82px]">
+                <div className="mx-auto mt-2.5 flex h-[20px] w-[72px] items-center justify-end rounded-full bg-[#050403] px-2 shadow-inner sm:mt-3 sm:h-[22px] sm:w-[82px]">
                   <span className="h-2 w-2 rounded-full bg-[#2b2d30] ring-1 ring-white/10" />
                 </div>
 

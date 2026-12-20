@@ -33,10 +33,16 @@ export interface VslCaseProof {
   id: string;
   client: string;
   project: string;
+  /** Headline line under the client name */
   metric: string;
-  quote: string;
-  author: string;
-  role: string;
+  /** Short description of the work */
+  body: string;
+  /** Real client quote (optional) */
+  quote?: string;
+  author?: string;
+  role?: string;
+  /** Optional link to the live result */
+  link?: { label: string; href: string };
   stillImage: string;
   stillAlt: string;
 }
@@ -106,154 +112,147 @@ export const VSL_CHAPTERS: VslChapter[] = [
   },
 ];
 
+// ---------------------------------------------------------------------------
+// LFJ Marketing content (taken from LFJ's own copy on lfjmarketing.com)
+// ---------------------------------------------------------------------------
+
+/** "How it works": the four steps. */
 export const VSL_SPRINT_STAGES: VslSprintStage[] = [
   {
     number: '01.',
-    days: 'Days 01–07',
-    title: 'Visual Monograph & Script Lock',
+    days: 'Free · 30 min',
+    title: 'Strategy call',
     summary:
-      'We strip away generic moodboards and author a physical-grade treatment book defining silhouette, light temperature, sound restraint, and frame geometry.',
-    deliverables: [
-      '40-page visual monograph PDF',
-      'Locked shotlist & pacing script',
-      'Casting & location light map',
-    ],
+      'Thirty minutes. We look at your channel, your offer and where the gap is. Free, and you leave with a plan either way.',
+    deliverables: ['Your channel and offer', 'Where the gap is', 'A plan, either way'],
     surface: 'paper',
     colSpanClass: 'lg:col-span-7',
   },
   {
     number: '02.',
-    days: 'Days 08–14',
-    title: 'Optical & Material Tests',
+    days: '90 days ahead',
+    title: 'Content roadmap',
     summary:
-      'Camera, vintage glass, and textile tests run prior to principal photography so every shadow roll-off and fabric texture is verified in advance.',
-    deliverables: [
-      'Cooke / Primo lens test reel',
-      'Custom Kodak 2383 show LUT',
-      'Wardrobe & set material lock',
-    ],
+      'We map your pillars, formats and hooks into a 90-day roadmap, so every shoot day has a reason to exist.',
+    deliverables: ['Content pillars', 'Formats and hooks', '90-day roadmap'],
     surface: 'charcoal',
     colSpanClass: 'lg:col-span-5',
   },
   {
     number: '03.',
-    days: 'Days 15–18',
-    title: 'Unified Film & Stills Production',
+    days: 'Within 72 hours',
+    title: 'Shoot & edit',
     summary:
-      'One focused crew led directly by Saachi captures the hero campaign film, vertical cutdowns, and editorial still photography in seamless continuity.',
-    deliverables: [
-      '35mm / ARRI Alexa 35 capture',
-      'Dedicated medium-format stills',
-      'Location binaural sound beds',
-    ],
+      'One shoot day a month feeds weeks of content. Edited, captioned and delivered within 72 hours.',
+    deliverables: ['One shoot day a month', 'Edit and captions', 'Delivered within 72 hours'],
     surface: 'stone',
     colSpanClass: 'lg:col-span-5',
   },
   {
     number: '04.',
-    days: 'Days 19–28',
-    title: 'Photochemical Grade & Launch Kit',
+    days: 'Every month',
+    title: 'Publish & refine',
     summary:
-      'Offline edit, bespoke film-print color grading, understated sound design, and complete multi-format exports delivered on schedule.',
-    deliverables: [
-      '4K DCI-P3 master + 9:16 cuts',
-      '40 color-matched print plates',
-      'Archival negative & project drive',
-    ],
+      'We publish, watch retention, and feed what worked straight back into next month’s scripts.',
+    deliverables: ['Publishing', 'Retention tracking', 'Learnings into next month'],
     surface: 'clay',
     colSpanClass: 'lg:col-span-7',
   },
 ];
 
+/** "Results": numbers from LFJ's own site. */
 export const VSL_OUTCOME_METRICS: VslOutcomeMetric[] = [
   {
-    value: '3.4×',
-    label: 'Longer collection page dwell time',
-    context: 'Atelier Varma autumn launch · measured over 90 days',
+    value: '101%',
+    label: 'Average follower growth in the first 6 months',
+    context: '',
   },
   {
-    value: '28 Days',
-    label: 'Briefing call to 4K master & stills',
-    context: 'Fixed production cadence across 18 studio sprints',
+    value: '9.9x',
+    label: 'Return on retainer for our top-performing account',
+    context: '',
   },
   {
-    value: '2.4M',
-    label: 'Organic screening views without paid ads',
-    context: 'Nocturne in Monsoon · MUBI & international festival run',
+    value: '24h',
+    label: 'From shoot day to published, edited and captioned',
+    context: '',
   },
 ];
 
+/** Real client work. */
 export const VSL_CASE_PROOFS: VslCaseProof[] = [
   {
-    id: 'proof-atelier-varma',
-    client: 'Atelier Varma',
-    project: 'Thread & Tension · Autumn Campaign',
-    metric: '+184% direct showroom inquiries in 60 days',
-    quote:
-      '“Previous agencies delivered slick edits that felt indistinguishable from every other label. Saachi locked our entire visual language in week one and delivered both the 16mm film and 44 lookbook plates in 26 days—doubling our private appointment bookings.”',
-    author: 'Arundhati Varma',
-    role: 'Creative Director, Atelier Varma',
-    stillImage: '/images/lfj/case-longhorn-site.jpg', // LFJ asset from lfjmarketing.com
-    stillAlt: 'Atelier Varma campaign frame with raw silk drapery and tailored coat',
+    id: 'proof-longhorn',
+    client: 'Longhorn Bar & Grill',
+    project: 'Website · Utrecht',
+    metric: 'A new website built around video of the bar',
+    body:
+      'A bar and grill with ribs, cold beer and live music. The site opens on video of the bar on a busy night, with menus, the weekly line-up and group bookings that work well on a phone.',
+    link: { label: 'See it live', href: 'https://longhorn-brown.vercel.app' },
+    stillImage: '/images/lfj/case-longhorn-site.jpg',
+    stillAlt: 'The Longhorn Bar & Grill website we built',
   },
   {
-    id: 'proof-kala-pictures',
-    client: 'Kala Pictures',
-    project: 'Nocturne in Monsoon · Festival Commission',
-    metric: 'Best Cinematography MAMI · 2.4M MUBI streams',
-    quote:
-      '“Having one director-cinematographer own treatment, camera package, and final 2383 grade removed every translation loss. We came in under budget and secured international distribution within six weeks of premiering.”',
-    author: 'Vikramaditya Sen',
-    role: 'Executive Producer, Kala Pictures',
-    stillImage: '/images/lfj/behind-the-scenes.jpg', // LFJ asset from lfjmarketing.com
-    stillAlt: 'Cinema camera and 35mm film reels resting on travertine studio bench',
+    id: 'proof-wilsons',
+    client: "Wilson's Barbershop",
+    project: 'Short-form video · Haarlem',
+    metric: '10.9K views on our top reel',
+    body:
+      'Regular reels filmed on location in the shop, with the barbers and their customers in front of the camera.',
+    quote: '“These guys are really amazing, it’s always fun to work with them.”',
+    author: 'Lloyd Wilson',
+    role: "Wilson's Barbershop",
+    stillImage: '/images/lfj/behind-the-scenes.jpg',
+    stillAlt: "Filming a reel inside Wilson's Barbershop",
   },
 ];
 
+/** "Good to know": questions from LFJ's own site. */
 export const VSL_FAQ_ITEMS: VslFaqItem[] = [
   {
-    id: 'faq-travel',
-    question: 'Do you produce campaigns outside Mumbai and London?',
+    id: 'faq-start',
+    question: 'How do we start?',
     answer:
-      'Yes. We regularly travel with a streamlined director + DP kit across Europe, India, Japan, and the UAE, partnering with vetted local gaffers and camera rental houses to keep travel overhead low.',
+      'With a short intake and a free 30-minute strategy call. We look at your channel, your offer and where the gap is, and you leave with a plan either way.',
   },
   {
-    id: 'faq-budget',
-    question: 'What is the typical investment for a 28-day sprint?',
-    answer:
-      'Most unified film + editorial stills sprints sit between $30k and $90k depending on shoot days, 35mm film stock volume, and location scope. Full-feature or multi-market global campaigns are scoped transparently after the 20-minute briefing call.',
+    id: 'faq-platforms',
+    question: 'Which platforms do you make content for?',
+    answer: 'TikTok, Instagram Reels and YouTube Shorts. Everything is made vertical, in 9:16.',
   },
   {
-    id: 'faq-combined',
-    question: 'Can we capture hero film and print lookbook stills on the same shoot?',
+    id: 'faq-contract',
+    question: 'Is there a long contract?',
     answer:
-      'Yes—that is the core advantage of our studio. Because lighting, art direction, and framing share one visual director, your moving image and print plates share identical tone and save 35–40% compared to hiring two separate teams.',
+      'No. Every package is monthly, without a long lock-in. You can cancel with 30 days’ notice.',
   },
   {
-    id: 'faq-capacity',
-    question: 'How many commissions do you take each quarter?',
-    answer:
-      'We cap intake at three full direction sprints per quarter so every project receives hands-on treatment authoring, on-set cinematography, and supervised color finishing directly from Saachi.',
+    id: 'faq-revisions',
+    question: 'How many revisions are included?',
+    answer: 'Two revision rounds per video. Extra revisions or rush work are billed separately.',
   },
 ];
 
+/** Preferred time for the strategy call (Dutch time). */
 export const VSL_CALL_SLOTS = [
-  'Tue · 11:00 GMT',
-  'Wed · 15:30 GMT',
-  'Thu · 10:00 GMT',
-  'Fri · 14:00 GMT',
+  'Weekday morning',
+  'Weekday afternoon',
+  'Weekday evening',
+  'Any time',
 ];
 
+/** What the visitor needs. */
 export const VSL_SCOPE_OPTIONS = [
-  'Campaign Film + Stills Sprint (28 Days)',
-  'Art Direction & Visual Monograph',
-  '35mm Narrative / Brand Documentary',
-  'Quarterly Creative Direction Retainer',
+  'Short-form video & social',
+  'A website',
+  'Ads',
+  'Not sure yet',
 ];
 
+/** Package / budget (from the Pricing page). */
 export const VSL_BUDGET_OPTIONS = [
-  '$15k – $30k',
-  '$30k – $60k',
-  '$60k – $120k',
-  '$120k+',
+  'Starter, from €1,200/month',
+  'Growth, from €2,200/month',
+  'Studio + AI, from €3,800/month',
+  'Not sure yet',
 ];

@@ -15,6 +15,12 @@ export interface CarouselCardSpec {
   ink: string;
   mutedInk: string;
   border: string;
+  /** Real reel (mp4 in /public). Plays when this card is in the phone. */
+  video?: string;
+  /** Still frame shown while the card is off-centre or loading. */
+  poster?: string;
+  /** View count, e.g. "10.9K" (shown in the side-card label) */
+  views?: string;
 }
 
 export interface CurvedCanvasRenderState {
@@ -56,6 +62,108 @@ function traceRoundedRect(
  * Pre-renders a razor-sharp 2x DPR editorial placeholder card texture matching
  * the studio's warm paper/stone/clay/charcoal social wireframe style.
  */
+/** Draws media (image or current video frame) into a box, cropped like object-fit: cover. */
+function drawCover(
+  ctx: CanvasRenderingContext2D,
+  media: CanvasImageSource,
+  mw: number,
+  mh: number,
+  x: number,
+  y: number,
+  w: number,
+  h: number
+) {
+  if (!mw || !mh) return;
+  const scale = Math.max(w / mw, h / mh);
+  const sw = w / scale;
+  const sh = h / scale;
+  ctx.drawImage(media, (mw - sw) / 2, (mh - sh) / 2, sw, sh, x, y, w, h);
+}
+
+function mediaSize(media: CanvasImageSource): [number, number] {
+  if (media instanceof HTMLVideoElement) return [media.videoWidth, media.videoHeight];
+  if (media instanceof HTMLImageElement) return [media.naturalWidth, media.naturalHeight];
+  return [0, 0];
+}
+
+/* ---------- Helpers ---------- */
+
+function fitText(ctx: CanvasRenderingContext2D, text: string, maxW: number): string {
+  if (ctx.measureText(text).width <= maxW) return text;
+  let t = text;
+  while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+  return t + '…';
+}
+
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+const smooth = (t: number) => t * t * (3 - 2 * t);
+
+/* ---------- Media card textures ---------- */
+
+const MEDIA_RADIUS = 30;
+
+/** The reel itself, full-bleed (no text, no icons). */
+function buildMediaCardTexture(
+  _card: CarouselCardSpec,
+  width: number,
+  height: number,
+  media: CanvasImageSource,
+  target?: HTMLCanvasElement
+): HTMLCanvasElement {
+  const canvas = target ?? document.createElement('canvas');
+  const tw = Math.round(width * TEXTURE_SCALE);
+  const th = Math.round(height * TEXTURE_SCALE);
+  if (canvas.width !== tw || canvas.height !== th) {
+    canvas.width = tw;
+    canvas.height = th;
+  }
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return canvas;
+  ctx.setTransform(TEXTURE_SCALE, 0, 0, TEXTURE_SCALE, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  ctx.save();
+  traceRoundedRect(ctx, 0, 0, width, height, MEDIA_RADIUS);
+  ctx.clip();
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, width, height);
+  const [mw, mh] = mediaSize(media);
+  drawCover(ctx, media, mw, mh, 0, 0, width, height);
+  ctx.restore();
+  return canvas;
+}
+
+/**
+ * Label layer for cards outside the phone: soft bottom shade + "Client · views".
+ * Kept separate so it can fade out as the card enters the phone.
+ */
+function buildLabelTexture(card: CarouselCardSpec, width: number, height: number): HTMLCanvasElement {
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(width * TEXTURE_SCALE);
+  canvas.height = Math.round(height * TEXTURE_SCALE);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return canvas;
+  ctx.setTransform(TEXTURE_SCALE, 0, 0, TEXTURE_SCALE, 0, 0);
+  ctx.save();
+  traceRoundedRect(ctx, 0, 0, width, height, MEDIA_RADIUS);
+  ctx.clip();
+  const g = ctx.createLinearGradient(0, height * 0.6, 0, height);
+  g.addColorStop(0, 'rgba(10,8,6,0)');
+  g.addColorStop(1, 'rgba(10,8,6,0.75)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, height * 0.6, width, height * 0.4);
+  ctx.restore();
+  ctx.save();
+  ctx.font = '600 12px "Space Grotesk", system-ui, sans-serif';
+  ctx.fillStyle = '#f6f1e8';
+  ctx.shadowColor = 'rgba(0,0,0,0.45)';
+  ctx.shadowBlur = 4;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'bottom';
+  ctx.fillText(fitText(ctx, card.label, width - 30), 15, height - 18);
+  ctx.restore();
+  return canvas;
+}
+
 function buildCardTexture(
   card: CarouselCardSpec,
   width: number,
@@ -195,12 +303,73 @@ export const CurvedPhoneCarouselCanvas: React.FC<CurvedPhoneCarouselCanvasProps>
     width: number;
     height: number;
     list: HTMLCanvasElement[];
+    labels: (HTMLCanvasElement | null)[];
   } | null>(null);
 
   useEffect(() => {
     const lastStateRef = { current: null as CurvedCanvasRenderState | null };
 
-    const drawFrame = (state: CurvedCanvasRenderState) => {
+    // ---- Real reels: posters (images) + videos, created once ----
+    const posters: (HTMLImageElement | null)[] = cards.map((card) => {
+      if (!card.poster) return null;
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = card.poster;
+      img.onload = () => {
+        texturesRef.current = null; // rebuild with the poster
+        if (lastStateRef.current) drawFrame(lastStateRef.current);
+      };
+      return img;
+    });
+    const videos: (HTMLVideoElement | null)[] = cards.map((card) => {
+      if (!card.video) return null;
+      const v = document.createElement('video');
+      v.muted = true;
+      v.defaultMuted = true;
+      v.setAttribute('muted', '');
+      v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.loop = true;
+      v.preload = 'none';
+      v.src = card.video;
+      return v;
+    });
+    let activeVideoIdx = -1;
+    let videoRaf = 0;
+    let lastVideoPaint = 0;
+
+    const setActiveVideo = (idx: number) => {
+      if (idx === activeVideoIdx) return;
+      if (activeVideoIdx >= 0) videos[activeVideoIdx]?.pause();
+      activeVideoIdx = videos[idx] ? idx : -1;
+      const v = activeVideoIdx >= 0 ? videos[activeVideoIdx] : null;
+      if (v) {
+        if (v.preload !== 'auto') v.preload = 'auto';
+        v.play().catch(() => {});
+      }
+    };
+
+    // While the centred reel plays, repaint its card ~30 times a second.
+    const pumpVideo = (now: number) => {
+      videoRaf = window.requestAnimationFrame(pumpVideo);
+      const v = activeVideoIdx >= 0 ? videos[activeVideoIdx] : null;
+      const st = lastStateRef.current;
+      if (!v || !st || v.paused || v.readyState < 2 || !texturesRef.current) return;
+      if (now - lastVideoPaint < 33) return;
+      lastVideoPaint = now;
+      const list = texturesRef.current.list;
+      list[activeVideoIdx] = buildMediaCardTexture(
+        cards[activeVideoIdx],
+        st.cardWidth,
+        st.cardHeight,
+        v,
+        list[activeVideoIdx]
+      );
+      drawFrame(st, true);
+    };
+    if (videos.some(Boolean)) videoRaf = window.requestAnimationFrame(pumpVideo);
+
+    function drawFrame(state: CurvedCanvasRenderState, fromVideo = false) {
       lastStateRef.current = state;
       const canvas = canvasRef.current;
       if (!canvas) return;
@@ -231,13 +400,26 @@ export const CurvedPhoneCarouselCanvas: React.FC<CurvedPhoneCarouselCanvasProps>
         texturesRef.current = {
           width: state.cardWidth,
           height: state.cardHeight,
-          list: cards.map((card) =>
-            buildCardTexture(card, state.cardWidth, state.cardHeight)
-          ),
+          list: cards.map((card, i) => {
+            const poster = posters[i];
+            return poster && poster.complete && poster.naturalWidth > 0
+              ? buildMediaCardTexture(card, state.cardWidth, state.cardHeight, poster)
+              : buildCardTexture(card, state.cardWidth, state.cardHeight);
+          }),
+          labels: cards.map((card, i) => {
+            const poster = posters[i];
+            return poster && poster.complete && poster.naturalWidth > 0
+              ? buildLabelTexture(card, state.cardWidth, state.cardHeight)
+              : null;
+          }),
         };
       }
 
       const textures = texturesRef.current.list;
+      const labelTextures = texturesRef.current.labels;
+      // How far "inside the phone" a card is: 1 = centred in the phone, 0 = outside.
+      const inPhoneOf = (absDist: number) =>
+        smooth(clamp01(1 - absDist / (state.cardSpacing * 0.42)));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cssW, cssH);
       ctx.imageSmoothingEnabled = true;
@@ -260,9 +442,17 @@ export const CurvedPhoneCarouselCanvas: React.FC<CurvedPhoneCarouselCanvasProps>
         .filter((item) => item.absDist < state.config.arcRadius * 1.38)
         .sort((a, b) => b.absDist - a.absDist);
 
+      if (!fromVideo && sortedIndices.length) {
+        const front = sortedIndices[sortedIndices.length - 1];
+        setActiveVideo(front.absDist < state.cardSpacing * 0.5 ? front.idx : -1);
+      }
+
       for (const item of sortedIndices) {
         const tex = textures[item.idx];
         if (!tex) continue;
+        const isMedia = Boolean(cards[item.idx].poster || cards[item.idx].video);
+        const labelTex = labelTextures[item.idx];
+        const labelAlpha = 1 - inPhoneOf(item.absDist);
 
         const srcSliceW = tex.width / SLICE_COUNT;
         const cardSliceTrackStep = state.cardWidth / SLICE_COUNT;
@@ -287,10 +477,13 @@ export const CurvedPhoneCarouselCanvas: React.FC<CurvedPhoneCarouselCanvasProps>
           const drawH = state.cardHeight * midGeom.heightScale;
           const drawY = stageCenterY - drawH / 2;
 
-          // Slight sub-pixel overlap (+0.75px) prevents hairline seams between curved slices
+          // Slight sub-pixel overlap (+0.75px) prevents hairline seams between curved slices.
+          // Slices are drawn fully opaque (overlapping semi-transparent slices caused
+          // visible vertical stripes); fading + depth shading is applied afterwards
+          // as one pixel-snapped, non-overlapping dark layer.
           const overlapW = drawW + 0.75;
 
-          ctx.globalAlpha = midGeom.opacity;
+          ctx.globalAlpha = 1;
           ctx.drawImage(
             tex,
             s * srcSliceW,
@@ -303,10 +496,23 @@ export const CurvedPhoneCarouselCanvas: React.FC<CurvedPhoneCarouselCanvasProps>
             drawH
           );
 
-          // Subtle 3D cylindrical depth shading respecting the card's rounded corner silhouette
-          if (midGeom.shadeAlpha > 0.015) {
+          // Side-card label ("Client · views"), fading out as the card enters the phone.
+          // Pixel-snapped and non-overlapping, so the semi-transparent layer has no stripes.
+          if (labelTex && labelAlpha > 0.01) {
+            const lx0 = Math.round(dxLeft * dpr) / dpr;
+            const lx1 = Math.round(dxRight * dpr) / dpr;
+            if (lx1 > lx0) {
+              ctx.globalAlpha = labelAlpha;
+              ctx.drawImage(labelTex, s * srcSliceW, 0, srcSliceW, labelTex.height, lx0, drawY, lx1 - lx0, drawH);
+              ctx.globalAlpha = 1;
+            }
+          }
+
+          // Fade (off-centre cards) + cylindrical depth shading, as one dark overlay.
+          const overlayA = 1 - midGeom.opacity * (1 - Math.max(0, midGeom.shadeAlpha));
+          if (overlayA > 0.01) {
             const sliceCenterX = ((s + 0.5) / SLICE_COUNT) * state.cardWidth;
-            const cornerR = 20;
+            const cornerR = isMedia ? MEDIA_RADIUS : 20;
             const edgeDist = Math.min(sliceCenterX, state.cardWidth - sliceCenterX);
             let cornerInsetPx = 0;
             if (edgeDist < cornerR) {
@@ -315,15 +521,19 @@ export const CurvedPhoneCarouselCanvas: React.FC<CurvedPhoneCarouselCanvasProps>
             }
             const shadeH = Math.max(0, drawH - cornerInsetPx * 2);
             if (shadeH > 1) {
-              ctx.fillStyle = `rgba(18, 18, 16, ${midGeom.shadeAlpha.toFixed(3)})`;
-              ctx.fillRect(dxLeft, drawY + cornerInsetPx, overlapW, shadeH);
+              const x0 = Math.round(dxLeft * dpr) / dpr;
+              const x1 = Math.round(dxRight * dpr) / dpr;
+              if (x1 > x0) {
+                ctx.fillStyle = `rgba(17, 14, 11, ${Math.min(1, overlayA).toFixed(3)})`;
+                ctx.fillRect(x0, drawY + cornerInsetPx, x1 - x0, shadeH);
+              }
             }
           }
         }
       }
 
       ctx.globalAlpha = 1;
-    };
+    }
 
     renderTriggerRef.current = drawFrame;
 
@@ -341,6 +551,13 @@ export const CurvedPhoneCarouselCanvas: React.FC<CurvedPhoneCarouselCanvasProps>
     return () => {
       observer?.disconnect();
       renderTriggerRef.current = null;
+      window.cancelAnimationFrame(videoRaf);
+      videos.forEach((v) => {
+        if (!v) return;
+        v.pause();
+        v.removeAttribute('src');
+        v.load();
+      });
     };
   }, [cards, renderTriggerRef]);
 

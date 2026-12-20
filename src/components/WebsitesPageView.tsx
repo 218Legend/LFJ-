@@ -19,6 +19,7 @@ import {
   WebsiteLightboxModal,
   WebsitesProductShowcase,
 } from './WebsitesProductShowcase';
+import { BackBrand, HEADER_SHELL, HEADER_INNER, HEADER_LINK, HEADER_LINK_ACTIVE, HEADER_CTA, HEADER_GHOST, HEADER_ICON_BTN } from './HeaderBits';
 
 interface WebsitesPageViewProps {
   originRect: OriginRectSnapshot | null;
@@ -577,33 +578,12 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
         className="h-full w-full overflow-x-clip overflow-y-auto"
         style={{ backgroundColor: stageBgRgb }}
       >
-        {/* Clean 3-Zone Adaptive Sticky Top Bar */}
-        <header
-          className="sticky top-0 z-40 h-[56px] border-b backdrop-blur-md transition-colors duration-200"
-          style={{
-            backgroundColor: headerBgRgba,
-            borderColor: headerBorderColor,
-            color: headerInkRgb,
-          }}
-        >
-          <div className="mx-auto flex h-full max-w-[1360px] items-center justify-between gap-4 px-4 md:gap-8 md:px-8">
-            {/* Zone 1: Back Action */}
-            <button
-              type="button"
-              data-testid="websites-back-btn"
-              onClick={onClose}
-              className="font-typewriter inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap text-xs font-bold tracking-[0.03em] transition-opacity hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-4"
-              style={{ color: headerInkRgb }}
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Back to Folders</span>
-            </button>
+        {/* Shared LFJ header (same look as the home page) */}
+        <header className={HEADER_SHELL}>
+          <div className={HEADER_INNER}>
+            <BackBrand onClick={onClose} testId="websites-back-btn" />
 
-            {/* Zone 2: Concise Single-Line Scrubber Navigation */}
-            <nav
-              aria-label="Websites page navigation"
-              className="hidden items-center gap-5 md:flex"
-            >
+            <nav aria-label="Websites page navigation" className="hidden items-center gap-6 md:flex">
               {WEBSITE_ACTS.map((act) => {
                 const isActive = !isPastTrack && vis.activeActId === act.id;
                 return (
@@ -612,14 +592,9 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                     type="button"
                     data-testid={`websites-act-btn-${act.number}`}
                     onClick={() => jumpToTrackProgress(act.targetProgress)}
-                    className={`font-typewriter shrink-0 cursor-pointer whitespace-nowrap py-1 text-[11px] tracking-[0.03em] transition-opacity ${
-                      isActive
-                        ? 'font-bold underline underline-offset-4 opacity-100'
-                        : 'opacity-60 hover:opacity-100'
-                    }`}
-                    style={{ color: headerInkRgb }}
+                    className={isActive ? HEADER_LINK_ACTIVE : HEADER_LINK}
                   >
-                    {act.number} · {act.label}
+                    {act.label}
                   </button>
                 );
               })}
@@ -627,44 +602,20 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                 type="button"
                 data-testid="websites-nav-product"
                 onClick={() => scrollToSection(featuredSectionRef)}
-                className={`font-typewriter shrink-0 cursor-pointer whitespace-nowrap py-1 text-[11px] tracking-[0.03em] transition-opacity ${
-                  isPastTrack
-                    ? 'font-bold underline underline-offset-4 opacity-100'
-                    : 'opacity-70 hover:opacity-100'
-                }`}
-                style={{ color: headerInkRgb }}
+                className={isPastTrack ? HEADER_LINK_ACTIVE : HEADER_LINK}
               >
-                05 · Websites
+                Websites
               </button>
             </nav>
 
-            {/* Zone 3: Single Primary Escape Hatch / Action */}
             <div className="shrink-0">
               {isPastTrack ? (
-                <button
-                  type="button"
-                  data-testid="websites-header-cta"
-                  onClick={() => scrollToSection(briefSectionRef)}
-                  className="font-typewriter inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-[11px] font-bold tracking-[0.03em] transition-opacity hover:opacity-85"
-                  style={{
-                    backgroundColor: '#ff7a1a',
-                    color: '#1f1b16',
-                  }}
-                >
+                <button type="button" data-testid="websites-header-cta" onClick={() => scrollToSection(briefSectionRef)} className={HEADER_CTA}>
                   <span>Start Brief</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               ) : (
-                <button
-                  type="button"
-                  data-testid="websites-skip-to-work"
-                  onClick={() => scrollToSection(featuredSectionRef)}
-                  className="font-typewriter inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-1.5 text-[11px] font-bold tracking-[0.03em] transition-opacity hover:opacity-75"
-                  style={{
-                    borderColor: headerBorderColor,
-                    color: headerInkRgb,
-                  }}
-                >
+                <button type="button" data-testid="websites-skip-to-work" onClick={() => scrollToSection(featuredSectionRef)} className={HEADER_GHOST}>
                   <span>Skip to Sites</span>
                   <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -677,8 +628,8 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left transition-opacity duration-300"
             style={{
-              opacity: isPastTrack ? 0 : 0.45,
-              backgroundColor: headerInkRgb,
+              opacity: isPastTrack ? 0 : 0.9,
+              backgroundColor: '#ff7a1a',
               transform: `scaleX(${progress.toFixed(4)})`,
             }}
           />

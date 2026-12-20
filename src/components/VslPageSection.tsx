@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, ArrowUp, Check, ChevronDown } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 import {
   VSL_BUDGET_OPTIONS,
   VSL_CALL_SLOTS,
@@ -11,7 +11,8 @@ import {
   VslSprintStage,
 } from '../data/vslData';
 import { validateVslApplication } from '../utils/vslLogic';
-import { VslVideoTheater } from './VslVideoTheater';
+import { AboutSection } from './AboutSection';
+import { SiteFooter } from './SiteFooter';
 
 interface VslPageSectionProps {
   reducedMotion: boolean;
@@ -116,12 +117,22 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
     }
 
     setFormError(null);
-    const hash = Math.abs(
-      fullName.trim().length * 73 +
-        brand.trim().length * 41 +
-        notes.trim().length * 17
-    );
-    const refId = `VSL-26-${String((hash % 899) + 100)}`;
+    // No backend yet: open the visitor's email app with everything filled in,
+    // addressed to LFJ, so the request really reaches us.
+    const subject = `Strategy call request: ${brand.trim()}`;
+    const body = [
+      `Name: ${fullName.trim()}`,
+      `Email: ${email.trim()}`,
+      `Business: ${brand.trim()}`,
+      `Needs: ${scope}`,
+      `Package: ${budget}`,
+      `Best time to call: ${selectedSlot}`,
+      '',
+      notes.trim(),
+    ].join('\n');
+    const mailto = `mailto:dylan@lfjmarketing.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+    const refId = '';
     setConfirmedBrief({
       refId,
       fullName: fullName.trim(),
@@ -143,50 +154,8 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
       data-testid="vsl-page-section"
       className="relative z-10 border-t border-[#f6f1e8]/12 bg-[#15120f] text-[#f6f1e8]"
     >
-      {/* 1. PROPOSITION & DOMINANT VSL VIDEO THEATER */}
-      <section
-        aria-label="Private Studio Video Briefing"
-        className="mx-auto max-w-[1200px] px-5 pb-16 pt-14 md:px-8 md:pb-20 md:pt-16"
-      >
-        <div className="mx-auto max-w-[900px] text-center">
-          <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c]">
-            Private Studio Briefing · 04:18 · Art Direction &amp; Campaign Cinema
-          </p>
-          <h2 className="font-portfolio-display mt-3.5 text-[clamp(2rem,3.6vw,3.15rem)] leading-[1.07] font-medium tracking-[-0.035em] text-[#f6f1e8] [text-wrap:balance]">
-            Turn quiet brand concepts into unmistakable visual worlds in 28 days.
-          </h2>
-          <p className="font-portfolio-display mx-auto mt-3.5 max-w-[62ch] text-[15px] leading-relaxed text-[#b3aa9c] md:text-base">
-            Watch the four-minute studio walkthrough showing how we lock art
-            direction, 35mm campaign film, and editorial print plates in a
-            single cohesive sprint—without agency handoffs.
-          </p>
-        </div>
-
-        {/* Single Dominant Focal Anchor: Interactive 16:9 Cinema VSL */}
-        <div className="mt-7 md:mt-8">
-          <VslVideoTheater reducedMotion={reducedMotion} />
-        </div>
-
-        {/* Primary Conversion Action Directly Under Theater */}
-        <div className="mt-7 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
-          <button
-            type="button"
-            onClick={() => scrollToSection('vsl-apply')}
-            className="font-typewriter inline-flex min-h-[46px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg bg-[#ff7a1a] px-6 py-3 text-xs font-bold tracking-[0.04em] text-[#1f1b16] transition-colors hover:bg-[#e8620b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f6f1e8]"
-          >
-            <span>Book a 20-Minute Production Call</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => scrollToSection('vsl-system')}
-            className="font-typewriter min-h-[44px] cursor-pointer whitespace-nowrap px-2 py-2 text-xs font-bold tracking-[0.03em] text-[#b3aa9c] underline-offset-4 transition-colors hover:text-[#f6f1e8] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f6f1e8]"
-          >
-            Inspect the 28-day deliverables
-          </button>
-        </div>
-      </section>
+      {/* 1. ABOUT US (replaces the video briefing until there is a VSL) */}
+      <AboutSection onNavigate={scrollToSection} />
 
       {/* 2. MECHANISM — THE 28-DAY DIRECTION SYSTEM (Asymmetric Bento Grid) */}
       <section
@@ -197,16 +166,15 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
         <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c]">
-              The Mechanism · Fixed 4-Week Production Cadence
+              How it works
             </p>
             <h2 className="font-portfolio-display mt-3 text-[clamp(1.85rem,3.2vw,2.85rem)] leading-[1.08] font-medium tracking-[-0.03em] text-[#f6f1e8] [text-wrap:balance]">
-              One visual director from first monograph to final print grade.
+              Four steps, no mystery.
             </h2>
           </div>
           <p className="font-portfolio-display text-sm leading-relaxed text-[#b3aa9c] md:col-span-5 md:text-base">
-            Traditional agencies split strategy, directing, photography, and
-            color across four disconnected teams. We run one continuous studio
-            sprint so every frame belongs to the same world.
+            One shoot day is planned around the roadmap, so it fills weeks of
+            posts instead of a single video.
           </p>
         </div>
 
@@ -315,15 +283,16 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
 
       {/* 3. PROOF OF IMPACT — QUANTIFIED OUTCOMES & CASE STUDIES */}
       <section
-        aria-label="Measured client outcomes and case studies"
+        id="cases"
+        aria-label="Results and case studies"
         className="mx-auto max-w-[1200px] border-t border-[#f6f1e8]/12 px-5 py-20 md:px-8 md:py-24"
       >
         <div className="max-w-[680px]">
           <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c]">
-            Verified Outcomes · Film &amp; Fashion Commissions
+            Results
           </p>
           <h2 className="font-portfolio-display mt-3 text-[clamp(1.85rem,3.2vw,2.75rem)] leading-[1.08] font-medium tracking-[-0.03em] text-[#f6f1e8] [text-wrap:balance]">
-            Measured permanence across luxury houses and independent cinema.
+            Numbers a client cares about.
           </h2>
         </div>
 
@@ -340,9 +309,11 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
               <div className="font-portfolio-display mt-2 text-sm font-semibold text-[#f6f1e8]">
                 {metric.label}
               </div>
-              <div className="font-typewriter mt-1 text-[11px] text-[#b3aa9c]">
-                {metric.context}
-              </div>
+              {metric.context && (
+                <div className="font-typewriter mt-1 text-[11px] text-[#b3aa9c]">
+                  {metric.context}
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -373,19 +344,33 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
                   <div className="font-portfolio-display mt-2.5 text-base font-semibold text-[#f6f1e8]">
                     {proof.metric}
                   </div>
-                  <blockquote className="font-portfolio-display mt-3 text-sm leading-relaxed text-[#b3aa9c] md:text-[15px]">
-                    {proof.quote}
-                  </blockquote>
+                  <p className="font-portfolio-display mt-3 text-sm leading-relaxed text-[#b3aa9c] md:text-[15px]">
+                    {proof.body}
+                  </p>
                 </div>
 
-                <div className="mt-6 border-t border-[#f6f1e8]/10 pt-4">
-                  <div className="font-portfolio-display text-sm font-semibold text-[#f6f1e8]">
-                    {proof.author}
+                {proof.quote ? (
+                  <figure className="mt-6 border-t border-[#f6f1e8]/10 pt-4">
+                    <blockquote className="font-portfolio-display text-[15px] leading-relaxed text-[#f6f1e8]">
+                      {proof.quote}
+                    </blockquote>
+                    <figcaption className="font-typewriter mt-2 text-[11px] text-[#b3aa9c]">
+                      {proof.author}
+                      {proof.role ? ` · ${proof.role}` : ''}
+                    </figcaption>
+                  </figure>
+                ) : proof.link ? (
+                  <div className="mt-6 border-t border-[#f6f1e8]/10 pt-4">
+                    <a
+                      href={proof.link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-typewriter inline-flex min-h-[40px] items-center gap-1.5 text-xs font-bold text-[#ff7a1a] transition-colors hover:text-[#e8620b]"
+                    >
+                      {proof.link.label} <span aria-hidden="true">↗</span>
+                    </a>
                   </div>
-                  <div className="font-typewriter text-[11px] text-[#b3aa9c]">
-                    {proof.role}
-                  </div>
-                </div>
+                ) : null}
               </div>
             </article>
           ))}
@@ -394,16 +379,16 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
 
       {/* 4. COMMON QUESTIONS (Accessible Editorial Disclosures) */}
       <section
-        aria-label="Production briefing questions"
+        aria-label="Questions"
         className="mx-auto max-w-[1200px] border-t border-[#f6f1e8]/12 px-5 py-20 md:px-8 md:py-24"
       >
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c]">
-              Before We Speak
+              Questions
             </p>
             <h2 className="font-portfolio-display mt-3 text-2xl font-medium tracking-[-0.025em] text-[#f6f1e8] md:text-3xl">
-              Practical details on scope, travel, and capacity.
+              Good to know.
             </h2>
           </div>
 
@@ -443,7 +428,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
       {/* 5. CONVERSION — PRODUCTION BRIEFING APPLICATION */}
       <section
         id="vsl-apply"
-        aria-label="Book a 20-minute production call"
+        aria-label="Book a free strategy call"
         className="mx-auto max-w-[1200px] border-t border-[#f6f1e8]/12 px-5 py-20 md:px-8 md:py-28"
       >
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
@@ -451,15 +436,15 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
           <div className="space-y-7 lg:col-span-5">
             <div>
               <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c]">
-                Q2–Q3 2026 Availability · 2 Sprint Slots Open
+                Free strategy call · 30 minutes
               </p>
               <h2 className="font-portfolio-display mt-3 text-[clamp(1.9rem,3.3vw,2.85rem)] leading-[1.08] font-medium tracking-[-0.03em] text-[#f6f1e8] [text-wrap:balance]">
-                Reserve your 20-minute production call.
+                Let’s make something worth watching.
               </h2>
               <p className="font-portfolio-display mt-3 text-sm leading-relaxed text-[#b3aa9c] md:text-base">
-                Speak directly with Saachi—no sales reps. We review your launch
-                window, visual references, and confirm whether a 28-day sprint
-                fits your calendar.
+                Tell us where things are stuck. Thirty minutes, no pitch deck. You
+                talk to Legend or Dylan, and you leave with a plan whether we work
+                together or not.
               </p>
             </div>
 
@@ -468,30 +453,30 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
                 <span className="font-typewriter text-xs font-bold text-[#b3aa9c]">
                   01.
                 </span>
-                <span>10 minutes auditing your current visual identity &amp; launch date.</span>
+                <span>We look at your channel and your offer.</span>
               </li>
               <li className="font-portfolio-display flex gap-3 text-sm text-[#f6f1e8]">
                 <span className="font-typewriter text-xs font-bold text-[#b3aa9c]">
                   02.
                 </span>
-                <span>Format recommendation (35mm, 16mm, or Alexa 35) + crew footprint.</span>
+                <span>We find where the gap is.</span>
               </li>
               <li className="font-portfolio-display flex gap-3 text-sm text-[#f6f1e8]">
                 <span className="font-typewriter text-xs font-bold text-[#b3aa9c]">
                   03.
                 </span>
-                <span>Fixed budget range &amp; 28-day production calendar sent within 24 hours.</span>
+                <span>You leave with a plan, either way.</span>
               </li>
             </ol>
 
             {/* Interactive Preferred Window Selector */}
             <div className="space-y-2.5">
               <div className="font-typewriter text-[11px] font-bold tracking-[0.05em] text-[#f6f1e8]">
-                Select Preferred Call Window
+                Best time to call (Dutch time)
               </div>
               <div
                 role="radiogroup"
-                aria-label="Preferred briefing call window"
+                aria-label="Best time to call"
                 className="grid grid-cols-2 gap-2"
               >
                 {VSL_CALL_SLOTS.map((slot) => {
@@ -532,25 +517,40 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
                 </div>
                 <div>
                   <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c]">
-                    Briefing Reserved · Reference {confirmedBrief.refId}
+                    Almost done
                   </p>
                   <h3 className="font-portfolio-display mt-2 text-2xl font-semibold tracking-[-0.02em] text-[#f6f1e8]">
-                    Your production call request is confirmed.
+                    Hit send in your email app.
                   </h3>
                   <p className="font-portfolio-display mt-2 text-sm leading-relaxed text-[#b3aa9c]">
-                    Thank you, {confirmedBrief.fullName}. A calendar invite for{' '}
-                    <span className="font-semibold text-[#f6f1e8]">
-                      {confirmedBrief.slot}
-                    </span>{' '}
-                    and a pre-call visual dossier are being prepared for{' '}
-                    {confirmedBrief.email}.
+                    Thanks, {confirmedBrief.fullName}. Your email app opened with
+                    your details filled in. Send it and we’ll get back to you to
+                    plan the call. Didn’t open?{' '}
+                    <a
+                      href={`https://wa.me/31638336326?text=${encodeURIComponent(
+                        `Hi LFJ, I'd like a strategy call. ${confirmedBrief.brand} (${confirmedBrief.scope}).`
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-semibold text-[#ff7a1a] underline-offset-4 hover:underline"
+                    >
+                      Message us on WhatsApp
+                    </a>{' '}
+                    or email{' '}
+                    <a
+                      href="mailto:dylan@lfjmarketing.com"
+                      className="font-semibold text-[#f6f1e8] underline-offset-4 hover:underline"
+                    >
+                      dylan@lfjmarketing.com
+                    </a>
+                    .
                   </p>
                 </div>
 
                 <dl className="grid grid-cols-1 gap-3 border-y border-[#f6f1e8]/12 py-4 sm:grid-cols-2">
                   <div>
                     <dt className="font-typewriter text-[10px] font-bold text-[#b3aa9c]">
-                      Brand / Studio
+                      Business
                     </dt>
                     <dd className="font-portfolio-display mt-0.5 text-sm font-medium text-[#f6f1e8]">
                       {confirmedBrief.brand}
@@ -558,7 +558,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
                   </div>
                   <div>
                     <dt className="font-typewriter text-[10px] font-bold text-[#b3aa9c]">
-                      Selected Scope
+                      Needs
                     </dt>
                     <dd className="font-portfolio-display mt-0.5 text-sm font-medium text-[#f6f1e8]">
                       {confirmedBrief.scope}
@@ -566,7 +566,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
                   </div>
                   <div>
                     <dt className="font-typewriter text-[10px] font-bold text-[#b3aa9c]">
-                      Estimated Budget
+                      Package
                     </dt>
                     <dd className="font-typewriter mt-0.5 text-xs font-bold tabular-nums text-[#f6f1e8]">
                       {confirmedBrief.budget}
@@ -574,7 +574,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
                   </div>
                   <div>
                     <dt className="font-typewriter text-[10px] font-bold text-[#b3aa9c]">
-                      Call Window
+                      Best time
                     </dt>
                     <dd className="font-typewriter mt-0.5 text-xs font-bold tabular-nums text-[#f6f1e8]">
                       {confirmedBrief.slot}
@@ -587,7 +587,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
                   onClick={() => setConfirmedBrief(null)}
                   className="font-typewriter min-h-[42px] cursor-pointer rounded-lg border border-[#f6f1e8]/20 bg-[#2c2620] px-4 py-2 text-xs font-bold text-[#f6f1e8] transition-colors hover:bg-[#3a322a]"
                 >
-                  Submit Another Brief
+                  Edit request
                 </button>
               </div>
             ) : (
@@ -598,7 +598,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
                       htmlFor="vsl-full-name"
                       className="font-typewriter block text-[11px] font-bold text-[#f6f1e8]"
                     >
-                      Full Name
+                      Name
                     </label>
                     <input
                       id="vsl-full-name"
@@ -608,7 +608,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
                         setFullName(e.target.value);
                         if (formError) setFormError(null);
                       }}
-                      placeholder="Arundhati Varma"
+                      placeholder="Your name"
                       className="font-portfolio-display min-h-[44px] w-full rounded-lg border border-[#f6f1e8]/18 bg-[#15120f] px-3.5 py-2 text-sm text-[#f6f1e8] placeholder:text-[#8f8676] focus:border-[#f6f1e8] focus:outline-none"
                     />
                   </div>
@@ -618,7 +618,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
                       htmlFor="vsl-email"
                       className="font-typewriter block text-[11px] font-bold text-[#f6f1e8]"
                     >
-                      Work Email
+                      Email
                     </label>
                     <input
                       id="vsl-email"
@@ -628,7 +628,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
                         setEmail(e.target.value);
                         if (formError) setFormError(null);
                       }}
-                      placeholder="name@maison.com"
+                      placeholder="you@yourbusiness.com"
                       className="font-portfolio-display min-h-[44px] w-full rounded-lg border border-[#f6f1e8]/18 bg-[#15120f] px-3.5 py-2 text-sm text-[#f6f1e8] placeholder:text-[#8f8676] focus:border-[#f6f1e8] focus:outline-none"
                     />
                   </div>
@@ -640,7 +640,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
                       htmlFor="vsl-brand"
                       className="font-typewriter block text-[11px] font-bold text-[#f6f1e8]"
                     >
-                      Brand or Production House
+                      Business
                     </label>
                     <input
                       id="vsl-brand"
@@ -650,7 +650,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
                         setBrand(e.target.value);
                         if (formError) setFormError(null);
                       }}
-                      placeholder="Atelier Varma"
+                      placeholder="Your business name"
                       className="font-portfolio-display min-h-[44px] w-full rounded-lg border border-[#f6f1e8]/18 bg-[#15120f] px-3.5 py-2 text-sm text-[#f6f1e8] placeholder:text-[#8f8676] focus:border-[#f6f1e8] focus:outline-none"
                     />
                   </div>
@@ -660,7 +660,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
                       htmlFor="vsl-budget"
                       className="font-typewriter block text-[11px] font-bold text-[#f6f1e8]"
                     >
-                      Production Budget
+                      Package
                     </label>
                     <select
                       id="vsl-budget"
@@ -682,7 +682,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
                     htmlFor="vsl-scope"
                     className="font-typewriter block text-[11px] font-bold text-[#f6f1e8]"
                   >
-                    Commission Scope
+                    What do you need?
                   </label>
                   <select
                     id="vsl-scope"
@@ -703,7 +703,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
                     htmlFor="vsl-notes"
                     className="font-typewriter block text-[11px] font-bold text-[#f6f1e8]"
                   >
-                    Campaign Concept &amp; Target Launch Window
+                    Tell us a bit more
                   </label>
                   <textarea
                     id="vsl-notes"
@@ -713,7 +713,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
                       setNotes(e.target.value);
                       if (formError) setFormError(null);
                     }}
-                    placeholder="Share your collection or film overview, preferred cities, and desired launch month..."
+                    placeholder="What does your business do, and where are you stuck?"
                     className="font-portfolio-display w-full rounded-lg border border-[#f6f1e8]/18 bg-[#15120f] px-3.5 py-2.5 text-sm text-[#f6f1e8] placeholder:text-[#8f8676] focus:border-[#f6f1e8] focus:outline-none"
                   />
                 </div>
@@ -721,7 +721,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
                 {formError && (
                   <p
                     role="alert"
-                    className="font-typewriter rounded-lg border border-[#7f2b22]/30 bg-[#7f2b22]/10 px-3.5 py-2.5 text-xs font-bold text-[#7f2b22]"
+                    className="font-typewriter rounded-lg border border-[#e36b61]/40 bg-[#e36b61]/10 px-3.5 py-2.5 text-xs font-bold text-[#ff9a8a]"
                   >
                     {formError}
                   </p>
@@ -729,13 +729,13 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
 
                 <div className="flex flex-col items-start justify-between gap-3 border-t border-[#f6f1e8]/12 pt-4 sm:flex-row sm:items-center">
                   <span className="font-typewriter text-[11px] text-[#b3aa9c]">
-                    Slot: {selectedSlot}
+                    Best time: {selectedSlot}
                   </span>
                   <button
                     type="submit"
                     className="font-typewriter inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#ff7a1a] px-5 py-2.5 text-xs font-bold tracking-[0.04em] text-[#1f1b16] transition-colors hover:bg-[#e8620b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f6f1e8] sm:w-auto"
                   >
-                    <span>Confirm Briefing Call</span>
+                    <span>Send request</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>
@@ -745,42 +745,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
         </div>
       </section>
 
-      {/* 6. QUIET EDITORIAL FOOTER */}
-      <footer className="border-t border-[#211e1b]/14 bg-[#0e0b09] text-[#dfdbd2]">
-        <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-5 px-5 py-10 sm:flex-row sm:items-center md:px-8">
-          <div className="space-y-1">
-            <div className="font-portfolio-display text-base font-medium tracking-[-0.015em]">
-              LFJ Marketing
-            </div>
-            <div className="font-typewriter text-[11px] text-[#b6b1aa]">
-              Mumbai · London · studio@saachisadhwani.com
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-6">
-            <a
-              href="#motion-sequence"
-              className="font-typewriter text-[11px] font-bold text-[#cac6be] transition-colors hover:text-[#dfdbd2]"
-            >
-              Folder Sequence
-            </a>
-            <a
-              href="#vsl-briefing"
-              className="font-typewriter text-[11px] font-bold text-[#cac6be] transition-colors hover:text-[#dfdbd2]"
-            >
-              Studio Briefing
-            </a>
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="font-typewriter inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 text-[11px] font-bold text-[#dfdbd2] transition-opacity hover:opacity-75"
-            >
-              <span>Back to Portfolio</span>
-              <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 };

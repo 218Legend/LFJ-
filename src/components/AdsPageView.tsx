@@ -37,6 +37,7 @@ import solenImg from '../assets/images/website_solen_arch_1797789426548.jpg';
 import varmaImg from '../assets/images/website_atelier_varma_1797789430344.jpg';
 import komaImg from '../assets/images/website_koma_objects_1797789429812.jpg';
 import ondaImg from '../assets/images/website_onda_roast_1797792896467.jpg';
+import { BackBrand, HEADER_SHELL, HEADER_INNER, HEADER_LINK, HEADER_LINK_ACTIVE, HEADER_CTA, HEADER_GHOST, HEADER_ICON_BTN } from './HeaderBits';
 
 const ADS_CAMPAIGN_IMAGES: Record<AdsImageKey, string> = {
   apothecary: apothecaryImg,
@@ -270,62 +271,20 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
         data-testid="ads-scroll-container"
         className="h-full w-full overflow-x-clip overflow-y-auto bg-[#15120f]"
       >
-        {/* Clean 3-Zone Sticky Top Navigation Bar (56px, single-line controls) */}
-        <header className="sticky top-0 z-40 h-[56px] border-b border-[#f6f1e8]/10 bg-[#15120f]/90 backdrop-blur-md">
-          <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-8 px-5 md:px-8">
-            {/* Zone 1: Back to Folders */}
-            <button
-              type="button"
-              data-testid="ads-back-btn"
-              onClick={onClose}
-              className="font-typewriter inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap text-xs font-bold tracking-[0.03em] text-[#f6f1e8] transition-opacity hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f6f1e8]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Back to Folders</span>
-            </button>
+        {/* Shared LFJ header (same look as the home page) */}
+        <header className={HEADER_SHELL}>
+          <div className={HEADER_INNER}>
+            <BackBrand onClick={onClose} testId="ads-back-btn" />
 
-            {/* Zone 2: 4 Clean Single-Line Section Links */}
-            <nav
-              aria-label="Ads page sections"
-              className="hidden items-center gap-6 md:flex"
-            >
-              <button
-                type="button"
-                onClick={() => scrollToAnchor('ads-workbench')}
-                className="font-typewriter shrink-0 cursor-pointer whitespace-nowrap py-1 text-[11px] font-bold tracking-[0.03em] text-[#b3aa9c] transition-colors hover:text-[#f6f1e8] hover:underline hover:underline-offset-4"
-              >
-                Workbench
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToAnchor('ads-archive')}
-                className="font-typewriter shrink-0 cursor-pointer whitespace-nowrap py-1 text-[11px] font-bold tracking-[0.03em] text-[#b3aa9c] transition-colors hover:text-[#f6f1e8] hover:underline hover:underline-offset-4"
-              >
-                Campaigns
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToAnchor('ads-system')}
-                className="font-typewriter shrink-0 cursor-pointer whitespace-nowrap py-1 text-[11px] font-bold tracking-[0.03em] text-[#b3aa9c] transition-colors hover:text-[#f6f1e8] hover:underline hover:underline-offset-4"
-              >
-                14-Day System
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToAnchor('ads-faq')}
-                className="font-typewriter shrink-0 cursor-pointer whitespace-nowrap py-1 text-[11px] font-bold tracking-[0.03em] text-[#b3aa9c] transition-colors hover:text-[#f6f1e8] hover:underline hover:underline-offset-4"
-              >
-                Questions
-              </button>
+            <nav aria-label="Ads page sections" className="hidden items-center gap-7 md:flex">
+              <button type="button" onClick={() => scrollToAnchor('ads-workbench')} className={HEADER_LINK}>Workbench</button>
+              <button type="button" onClick={() => scrollToAnchor('ads-archive')} className={HEADER_LINK}>Campaigns</button>
+              <button type="button" onClick={() => scrollToAnchor('ads-system')} className={HEADER_LINK}>14-Day System</button>
+              <button type="button" onClick={() => scrollToAnchor('ads-faq')} className={HEADER_LINK}>Questions</button>
             </nav>
 
-            {/* Zone 3: Single Primary Action */}
             <div className="shrink-0">
-              <button
-                type="button"
-                onClick={() => scrollToAnchor('ads-brief')}
-                className="font-typewriter inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#ff7a1a] px-3.5 py-2 text-[11px] font-bold tracking-[0.03em] text-[#1f1b16] transition-colors hover:bg-[#e8620b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f6f1e8]"
-              >
+              <button type="button" onClick={() => scrollToAnchor('ads-brief')} className={HEADER_CTA}>
                 <span>Start Ad Sprint</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>

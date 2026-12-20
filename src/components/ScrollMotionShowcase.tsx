@@ -11,7 +11,7 @@ import {
   computeSplitTextState,
 } from '../utils/scrollChoreography';
 import { FOLDER_PLATES, FolderPlateAsset } from './FolderPlateAsset';
-import { OriginRectSnapshot } from './SocialMediaPageView';
+import type { OriginRectSnapshot } from './SocialMediaPageView';
 
 interface ScrollMotionShowcaseProps {
   reducedMotion: boolean;
@@ -28,10 +28,9 @@ export const ScrollMotionShowcase: React.FC<ScrollMotionShowcaseProps> = ({
 }) => {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [progress, setProgress] = useState(0);
-  const [viewport, setViewport] = useState(() => ({
-    width: typeof window !== 'undefined' ? window.innerWidth : 1440,
-    height: typeof window !== 'undefined' ? window.innerHeight : 900,
-  }));
+  // Fixed first value so the pre-rendered HTML and the first client render match;
+  // the effect below swaps in the real window size right after mount.
+  const [viewport, setViewport] = useState({ width: 1440, height: 900 });
 
   useEffect(() => {
     const updateViewport = () => {
@@ -140,7 +139,7 @@ export const ScrollMotionShowcase: React.FC<ScrollMotionShowcaseProps> = ({
         {/* Quiet top editorial header inside the motion stage */}
         <div className="pointer-events-none absolute inset-x-0 top-[84px] z-40 flex items-center justify-between px-5 md:top-[88px] md:px-[2.2%]">
           <span className="font-typewriter text-[10px] font-bold tracking-[0.04em] text-[#f6f1e8]/70 uppercase md:text-[clamp(10px,0.78vw,12px)]">
-            Motion Study · Placeholder Sequence
+            LFJ · Selected Work
           </span>
           <span className="font-typewriter text-[10px] font-bold tabular-nums tracking-[0.04em] text-[#f6f1e8]/70 md:text-[clamp(10px,0.78vw,12px)]">
             {activePhase.number} / {percentLabel}
@@ -159,16 +158,16 @@ export const ScrollMotionShowcase: React.FC<ScrollMotionShowcaseProps> = ({
               transform: `translate3d(${splitText.leftX.toFixed(1)}px, ${splitText.leftY.toFixed(1)}px, 0)`,
             }}
           >
-            Design In
+            Our
           </div>
 
           <div
             className="font-typewriter absolute max-w-[22ch] text-center text-[10px] leading-relaxed tracking-[0.04em] text-[#b3aa9c] uppercase md:text-[11px]"
             style={{ opacity: splitText.captionOpacity }}
           >
-            Scroll-scrubbed choreography
+            Selected projects
             <br />
-            Six placeholder plates
+            Social media, websites and ads. More coming soon.
           </div>
 
           <div
@@ -177,7 +176,7 @@ export const ScrollMotionShowcase: React.FC<ScrollMotionShowcaseProps> = ({
               transform: `translate3d(${splitText.rightX.toFixed(1)}px, ${splitText.rightY.toFixed(1)}px, 0)`,
             }}
           >
-            Motion
+            Work
           </div>
         </div>
 
@@ -289,14 +288,14 @@ export const ScrollMotionShowcase: React.FC<ScrollMotionShowcaseProps> = ({
           }}
         >
           <span className="font-typewriter text-[10px] font-bold tracking-[0.04em] uppercase md:text-xs">
-            End of Sequence · 06 Placeholder Plates Locked
+            End of folders · 3 live · 3 coming soon
           </span>
           <div className="flex items-center gap-4">
             <a
-              href="#vsl-briefing"
+              href="#about"
               className="font-typewriter inline-flex min-h-[40px] items-center gap-1.5 px-2 py-1.5 text-[11px] font-bold tracking-[0.02em] text-[#cac6be] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e6e1d8]"
             >
-              <span>Studio Briefing</span>
+              <span>About us</span>
               <span aria-hidden="true">↓</span>
             </a>
             <button

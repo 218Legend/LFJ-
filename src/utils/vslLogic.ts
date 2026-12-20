@@ -63,7 +63,7 @@ export function validateVslApplication(
   if (!input.fullName.trim()) {
     return {
       valid: false,
-      error: 'Please enter your full name.',
+      error: 'Please enter your name.',
       field: 'fullName',
     };
   }
@@ -73,7 +73,7 @@ export function validateVslApplication(
   if (!emailTrimmed || !emailPattern.test(emailTrimmed)) {
     return {
       valid: false,
-      error: 'Please enter a valid work email address.',
+      error: 'Please enter a valid email address.',
       field: 'email',
     };
   }
@@ -81,7 +81,7 @@ export function validateVslApplication(
   if (!input.brand.trim()) {
     return {
       valid: false,
-      error: 'Please enter your brand, label, or production house.',
+      error: 'Please enter your business name.',
       field: 'brand',
     };
   }
@@ -89,7 +89,7 @@ export function validateVslApplication(
   if (!input.slot.trim()) {
     return {
       valid: false,
-      error: 'Please choose a preferred briefing call window.',
+      error: 'Please choose a good time to call.',
       field: 'slot',
     };
   }
@@ -97,7 +97,7 @@ export function validateVslApplication(
   if (input.notes.trim().length < 15) {
     return {
       valid: false,
-      error: 'Share at least a brief sentence about your upcoming campaign or launch window.',
+      error: 'Tell us a little about what you need (one sentence is enough).',
       field: 'notes',
     };
   }
