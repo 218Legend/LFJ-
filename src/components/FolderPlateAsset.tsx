@@ -74,7 +74,7 @@ export const FOLDER_PLATES: FolderPlateSpec[] = [
     subtitle: 'Open Case View →',
     slipPrefix: 'const',
     slipHighlight: 'ads_03',
-    slipSuffix: '= grid.hop()',
+    slipSuffix: '= ads.scale()',
     frontBg: '#cfc9be',
     backBg: '#bab3a5',
     borderColor: 'rgba(18, 18, 16, 0.16)',
