@@ -11,13 +11,20 @@ import {
   computeSplitTextState,
 } from '../utils/scrollChoreography';
 import { FOLDER_PLATES, FolderPlateAsset } from './FolderPlateAsset';
+import { OriginRectSnapshot } from './SocialMediaPageView';
 
 interface ScrollMotionShowcaseProps {
   reducedMotion: boolean;
+  onOpenSocialMedia?: (originRect: OriginRectSnapshot) => void;
+  onOpenWebsites?: (originRect: OriginRectSnapshot) => void;
+  onOpenAds?: (originRect: OriginRectSnapshot) => void;
 }
 
 export const ScrollMotionShowcase: React.FC<ScrollMotionShowcaseProps> = ({
   reducedMotion,
+  onOpenSocialMedia,
+  onOpenWebsites,
+  onOpenAds,
 }) => {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [progress, setProgress] = useState(0);
@@ -205,7 +212,43 @@ export const ScrollMotionShowcase: React.FC<ScrollMotionShowcaseProps> = ({
                     transform: `translate3d(${t.x.toFixed(1)}px, ${t.y.toFixed(1)}px, ${t.z.toFixed(1)}px) rotateX(${t.rotateX.toFixed(2)}deg) rotateY(${t.rotateY.toFixed(2)}deg) rotateZ(${t.rotateZ.toFixed(2)}deg) scale(${t.scale.toFixed(3)})`,
                   }}
                 >
-                  <FolderPlateAsset plate={plate} peekProgress={peek} />
+                  {plate.interactive &&
+                  ((plate.id === 'card-01' && onOpenSocialMedia) ||
+                    (plate.id === 'card-02' && onOpenWebsites) ||
+                    (plate.id === 'card-03' && onOpenAds)) ? (
+                    <button
+                      type="button"
+                      data-testid={
+                        plate.id === 'card-01'
+                          ? 'open-social-media-folder'
+                          : plate.id === 'card-02'
+                            ? 'open-websites-folder'
+                            : 'open-ads-folder'
+                      }
+                      aria-label={`Open ${plate.label} expanded view`}
+                      onClick={(event) => {
+                        const rect = event.currentTarget.getBoundingClientRect();
+                        const snapshot: OriginRectSnapshot = {
+                          top: rect.top,
+                          left: rect.left,
+                          width: rect.width,
+                          height: rect.height,
+                        };
+                        if (plate.id === 'card-01') {
+                          onOpenSocialMedia?.(snapshot);
+                        } else if (plate.id === 'card-02') {
+                          onOpenWebsites?.(snapshot);
+                        } else if (plate.id === 'card-03') {
+                          onOpenAds?.(snapshot);
+                        }
+                      }}
+                      className="block h-full w-full cursor-pointer rounded-[10px] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121210]"
+                    >
+                      <FolderPlateAsset plate={plate} peekProgress={peek} />
+                    </button>
+                  ) : (
+                    <FolderPlateAsset plate={plate} peekProgress={peek} />
+                  )}
                 </article>
               );
             })}

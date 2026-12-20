@@ -21,37 +21,39 @@ export interface FolderPlateSpec {
   embossHighlight: string;
   isDark: boolean;
   emblem: 'grid' | 'frame' | 'arch' | 'iris' | 'globe' | 'seal';
+  interactive?: boolean;
 }
 
 export const FOLDER_PLATES: FolderPlateSpec[] = [
   {
     id: 'card-01',
     index: '01',
-    label: 'Placeholder A',
-    subtitle: 'Editorial Block',
+    label: 'Social Media',
+    subtitle: 'Open Case View →',
     slipPrefix: 'const',
-    slipHighlight: 'plate_01',
-    slipSuffix: '= editorial.open()',
+    slipHighlight: 'social_01',
+    slipSuffix: '= feed.open()',
     frontBg: '#dfddd6',
     backBg: '#cbc8be',
     borderColor: 'rgba(18, 18, 16, 0.16)',
     stackTab1Bg: '#cfc9be',
     stackTab2Bg: '#bdb7aa',
     inkColor: '#191917',
-    mutedInkColor: 'rgba(18, 18, 16, 0.52)',
-    embossStroke: 'rgba(18, 18, 16, 0.22)',
+    mutedInkColor: 'rgba(18, 18, 16, 0.56)',
+    embossStroke: 'rgba(18, 18, 16, 0.24)',
     embossHighlight: 'rgba(255, 255, 255, 0.55)',
     isDark: false,
     emblem: 'grid',
+    interactive: true,
   },
   {
     id: 'card-02',
     index: '02',
-    label: 'Placeholder B',
-    subtitle: 'Monochrome Plate',
+    label: 'Websites',
+    subtitle: 'Open Case View →',
     slipPrefix: 'const',
-    slipHighlight: 'plate_02',
-    slipSuffix: '= darkroom.load()',
+    slipHighlight: 'web_02',
+    slipSuffix: '= site.build()',
     frontBg: '#1b1b19',
     backBg: '#10100e',
     borderColor: 'rgba(255, 255, 255, 0.14)',
@@ -63,26 +65,28 @@ export const FOLDER_PLATES: FolderPlateSpec[] = [
     embossHighlight: 'rgba(0, 0, 0, 0.65)',
     isDark: true,
     emblem: 'frame',
+    interactive: true,
   },
   {
     id: 'card-03',
     index: '03',
-    label: 'Placeholder C',
-    subtitle: 'Stone Layout',
+    label: 'Ads',
+    subtitle: 'Open Case View →',
     slipPrefix: 'const',
-    slipHighlight: 'plate_03',
-    slipSuffix: '= stone.compose()',
+    slipHighlight: 'ads_03',
+    slipSuffix: '= grid.hop()',
     frontBg: '#cfc9be',
     backBg: '#bab3a5',
     borderColor: 'rgba(18, 18, 16, 0.16)',
     stackTab1Bg: '#dfddd6',
     stackTab2Bg: '#a9a295',
     inkColor: '#181816',
-    mutedInkColor: 'rgba(18, 18, 16, 0.52)',
-    embossStroke: 'rgba(18, 18, 16, 0.22)',
-    embossHighlight: 'rgba(255, 255, 255, 0.45)',
+    mutedInkColor: 'rgba(18, 18, 16, 0.56)',
+    embossStroke: 'rgba(18, 18, 16, 0.24)',
+    embossHighlight: 'rgba(255, 255, 255, 0.48)',
     isDark: false,
     emblem: 'arch',
+    interactive: true,
   },
   {
     id: 'card-04',
@@ -241,7 +245,11 @@ export const FolderPlateAsset: React.FC<FolderPlateAssetProps> = ({
   return (
     <div
       data-peek={peekProgress.toFixed(2)}
-      className="group relative flex h-full w-full flex-col select-none"
+      className={`group relative flex h-full w-full flex-col select-none ${
+        plate.interactive
+          ? 'transition-transform duration-300 ease-out hover:-translate-y-1.5'
+          : ''
+      }`}
     >
       {/* Upper Recessed Folder Back Flap + Peeking Chamfered File Contents Slot */}
       <div

@@ -9,6 +9,7 @@
     --ink-muted: #4b4b47;
     --font-display: "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
     --font-typewriter: "Courier Prime", "Courier New", Courier, monospace;
+    --font-editorial-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   }
 
   html {
@@ -37,6 +38,10 @@
 
 .font-typewriter {
   font-family: var(--font-typewriter);
+}
+
+.font-editorial-serif {
+  font-family: var(--font-editorial-serif);
 }
 
 @media (prefers-reduced-motion: reduce) {

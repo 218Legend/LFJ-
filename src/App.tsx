@@ -3,10 +3,17 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 import React, { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence } from 'motion/react';
 import { PaperCanvas } from './components/PaperCanvas';
 import { PortfolioWordmark } from './components/PortfolioWordmark';
 import { EditorialDrawer } from './components/EditorialDrawer';
 import { ScrollMotionShowcase } from './components/ScrollMotionShowcase';
+import {
+  OriginRectSnapshot,
+  SocialMediaPageView,
+} from './components/SocialMediaPageView';
+import { WebsitesPageView } from './components/WebsitesPageView';
+import { AdsPageView } from './components/AdsPageView';
 import { VslPageSection } from './components/VslPageSection';
 import { ARTIST_PROFILE, DISCIPLINES, DisciplineId } from './data/portfolioData';
 import { OpticalShift, computeFocalPlaneShift } from './utils/optics';
@@ -15,6 +22,12 @@ const ZERO_SHIFT: OpticalShift = { shiftX: 0, shiftY: 0, tiltDeg: 0 };
 
 export default function App() {
   const [activeView, setActiveView] = useState<DisciplineId | 'artist' | null>(null);
+  const [socialOriginRect, setSocialOriginRect] = useState<OriginRectSnapshot | null>(null);
+  const [isSocialOpen, setIsSocialOpen] = useState(false);
+  const [websitesOriginRect, setWebsitesOriginRect] = useState<OriginRectSnapshot | null>(null);
+  const [isWebsitesOpen, setIsWebsitesOpen] = useState(false);
+  const [adsOriginRect, setAdsOriginRect] = useState<OriginRectSnapshot | null>(null);
+  const [isAdsOpen, setIsAdsOpen] = useState(false);
   const [opticalShift, setOpticalShift] = useState<OpticalShift>(ZERO_SHIFT);
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -53,6 +66,33 @@ export default function App() {
       el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
     }
   }, [reducedMotion]);
+
+  const handleOpenSocialMedia = useCallback((rect: OriginRectSnapshot) => {
+    setSocialOriginRect(rect);
+    setIsSocialOpen(true);
+  }, []);
+
+  const handleCloseSocialMedia = useCallback(() => {
+    setIsSocialOpen(false);
+  }, []);
+
+  const handleOpenWebsites = useCallback((rect: OriginRectSnapshot) => {
+    setWebsitesOriginRect(rect);
+    setIsWebsitesOpen(true);
+  }, []);
+
+  const handleCloseWebsites = useCallback(() => {
+    setIsWebsitesOpen(false);
+  }, []);
+
+  const handleOpenAds = useCallback((rect: OriginRectSnapshot) => {
+    setAdsOriginRect(rect);
+    setIsAdsOpen(true);
+  }, []);
+
+  const handleCloseAds = useCallback(() => {
+    setIsAdsOpen(false);
+  }, []);
 
   return (
     <div className="relative min-h-screen w-full overflow-x-clip bg-[#e8e8e4] text-[#121210]">
@@ -109,7 +149,12 @@ export default function App() {
       </main>
 
       {/* Section 2: Scroll-scrubbed 3D curved ribbon to 3x2 folder plates with end peek */}
-      <ScrollMotionShowcase reducedMotion={reducedMotion} />
+      <ScrollMotionShowcase
+        reducedMotion={reducedMotion}
+        onOpenSocialMedia={handleOpenSocialMedia}
+        onOpenWebsites={handleOpenWebsites}
+        onOpenAds={handleOpenAds}
+      />
 
       {/* Section 3: Editorial VSL (Video Sales Letter) Briefing & Production Booking Page */}
       <VslPageSection reducedMotion={reducedMotion} />
@@ -123,6 +168,39 @@ export default function App() {
         onSelectDiscipline={(id) => setActiveView(id)}
         onClose={() => setActiveView(null)}
       />
+
+      {/* Expanded Social Media Page morphed smoothly from Folder 01 */}
+      <AnimatePresence>
+        {isSocialOpen && (
+          <SocialMediaPageView
+            originRect={socialOriginRect}
+            reducedMotion={reducedMotion}
+            onClose={handleCloseSocialMedia}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Expanded Websites Page morphed smoothly from Folder 02 */}
+      <AnimatePresence>
+        {isWebsitesOpen && (
+          <WebsitesPageView
+            originRect={websitesOriginRect}
+            reducedMotion={reducedMotion}
+            onClose={handleCloseWebsites}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Expanded Ads Page morphed smoothly from Folder 03 */}
+      <AnimatePresence>
+        {isAdsOpen && (
+          <AdsPageView
+            originRect={adsOriginRect}
+            reducedMotion={reducedMotion}
+            onClose={handleCloseAds}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
