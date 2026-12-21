@@ -26,6 +26,8 @@ import soraHeroImg from '../assets/images/website_sora_form_1797792896335.jpg';
 import {
   WEBSITE_CATEGORIES,
   WEBSITE_PLATES,
+  REAL_WEBSITE_PLATES,
+  REAL_WEBSITE_CATEGORIES,
   type WebsiteCategory,
   type WebsiteHeroImageKey,
   type WebsitePlateSpec,
@@ -46,6 +48,14 @@ export const WEBSITE_HERO_IMAGES: Record<WebsiteHeroImageKey, string> = {
   cinder: cinderHeroImg,
   onda: ondaHeroImg,
   sora: soraHeroImg,
+  bouwmaxim: '/images/work/bouwmaxim-desktop.jpg',
+  longhorn: '/images/work/longhorn-desktop.jpg',
+};
+
+// Phone screenshots, shown when the live preview is switched to mobile.
+const WEBSITE_MOBILE_IMAGES: Partial<Record<WebsiteHeroImageKey, string>> = {
+  bouwmaxim: '/images/work/bouwmaxim-mobile.jpg',
+  longhorn: '/images/work/longhorn-mobile.jpg',
 };
 
 type DevicePreviewMode = 'desktop' | 'mobile';
@@ -54,41 +64,56 @@ type SpecimenTab = 'overview' | 'deliverables' | 'outcome';
 const SPRINT_PHASES = [
   {
     number: '01.',
-    window: 'Week 01',
-    title: 'Architecture & Wireframes',
+    window: 'Step 1',
+    title: 'Questions first',
     description:
-      'We distill the brief into a tight sitemap, responsive layout wireframes, and typographic hierarchy before writing a single line of animation.',
+      'We start with what your customers ask before they buy, and plan every page around those answers.',
     points: [
-      'Content & conversion hierarchy',
-      'Interactive desktop & mobile wireframes',
-      'Visual tone & photography direction',
+      'The questions customers ask, answered on the page',
+      'Sitemap and copy plan',
+      'Your own photos, sorted and picked',
     ],
   },
   {
     number: '02.',
-    window: 'Weeks 02–03',
-    title: 'Design System & Tactile Motion',
+    window: 'Step 2',
+    title: 'Copy and design',
     description:
-      'Every component, scroll transition, and interactive detail is designed and prototyped directly in the browser so timing feels physical.',
+      'We write the copy and design the pages mobile first, in your style. No templates.',
     points: [
-      'Bespoke responsive page spreads',
-      'Compositor-only 60fps scroll & hover craft',
-      'Accessible keyboard & reduced-motion states',
+      'Copy in English, Dutch or both',
+      'Designed for phones first',
+      'WhatsApp, call and booking buttons where they help',
     ],
   },
   {
     number: '03.',
-    window: 'Week 04',
-    title: 'Production Build & Launch',
+    window: 'Step 3',
+    title: 'Build and launch',
     description:
-      'Clean TypeScript frontend, sub-second image optimization, CMS handoff, and live launch QA across desktop and mobile viewports.',
+      'We build it fast and ready for Google, put it on your domain and check it on real phones.',
     points: [
-      'Production React / TypeScript codebase',
-      'Core Web Vitals & SEO meta optimization',
-      'Direct editor handoff & post-launch check',
+      'Fast build, hosted on Vercel',
+      'SEO basics done properly',
+      'Live on your own domain',
     ],
   },
 ];
+
+// Options for the "type of business" field in the website form.
+const BRIEF_SECTORS: { id: Exclude<WebsiteCategory, 'all'>; label: string }[] = [
+  { id: 'architecture', label: 'Construction or renovation' },
+  { id: 'hospitality', label: 'Restaurant or bar' },
+  { id: 'fashion', label: 'Barber, salon or beauty' },
+  { id: 'ecommerce', label: 'Shop or e-commerce' },
+  { id: 'editorial', label: 'Something else' },
+];
+
+// The forms open the visitor's email app with everything filled in (there is no backend).
+const LFJ_EMAIL = 'dylan@lfjmarketing.com';
+function openEmailDraft(subject: string, body: string) {
+  window.location.href = `mailto:${LFJ_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 interface LiveWebsiteSpecimenProps {
   plate: WebsitePlateSpec;
@@ -111,6 +136,7 @@ const LiveWebsiteSpecimen: React.FC<LiveWebsiteSpecimenProps> = ({
 }) => {
   const heroSrc = plate.heroImageKey ? WEBSITE_HERO_IMAGES[plate.heroImageKey] : null;
   const isMobileFrame = deviceMode === 'mobile';
+  const mobileSrc = isMobileFrame && plate.heroImageKey ? WEBSITE_MOBILE_IMAGES[plate.heroImageKey] : undefined;
 
   return (
     <div
@@ -147,12 +173,15 @@ const LiveWebsiteSpecimen: React.FC<LiveWebsiteSpecimenProps> = ({
               style={{ backgroundColor: plate.ink }}
             />
           </div>
-          <span
-            className="font-typewriter truncate px-2 text-[10px] tracking-[0.03em]"
+          <a
+            href={`https://${plate.domain}`}
+            target="_blank"
+            rel="noreferrer"
+            className="font-typewriter truncate px-2 text-[10px] tracking-[0.03em] underline-offset-4 hover:underline"
             style={{ color: plate.mutedInk }}
           >
-            https://{plate.domain}
-          </span>
+            https://{plate.domain} ↗
+          </a>
           <span
             className="font-typewriter text-[10px] font-bold tabular-nums"
             style={{ color: plate.mutedInk }}
@@ -208,7 +237,7 @@ const LiveWebsiteSpecimen: React.FC<LiveWebsiteSpecimenProps> = ({
               {/* Full-Bleed Visual Spread */}
               <div
                 className={`relative overflow-hidden rounded-[8px] border ${
-                  isMobileFrame ? 'aspect-[4/3]' : 'aspect-[16/9]'
+                  mobileSrc ? 'aspect-[9/16]' : isMobileFrame ? 'aspect-[4/3]' : 'aspect-[16/9]'
                 }`}
                 style={{
                   backgroundColor: plate.surfaceBg,
@@ -217,10 +246,10 @@ const LiveWebsiteSpecimen: React.FC<LiveWebsiteSpecimenProps> = ({
               >
                 {heroSrc ? (
                   <img
-                    src={heroSrc}
+                    src={mobileSrc ?? heroSrc}
                     alt={`${plate.title} — ${plate.tagline}`}
                     referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-top"
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col justify-between p-5">
@@ -545,7 +574,7 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
   onClose,
 }) => {
   const featuredPlates = useMemo(
-    () => WEBSITE_PLATES.filter((plate) => plate.featured),
+    () => REAL_WEBSITE_PLATES.filter((plate) => plate.featured),
     []
   );
   const [selectedFeaturedId, setSelectedFeaturedId] = useState<string>(
@@ -577,8 +606,8 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
   const filteredArchivePlates = useMemo(
     () =>
       archiveCategory === 'all'
-        ? WEBSITE_PLATES
-        : WEBSITE_PLATES.filter((plate) => plate.category === archiveCategory),
+        ? REAL_WEBSITE_PLATES
+        : REAL_WEBSITE_PLATES.filter((plate) => plate.category === archiveCategory),
     [archiveCategory]
   );
 
@@ -587,7 +616,7 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
     const cleanEmail = briefEmail.trim();
     const cleanNotes = briefNotes.trim();
     if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
-      setBriefError('Please enter a valid work email so we can send your sprint plan.');
+      setBriefError('Please enter a valid email so we can reply.');
       return;
     }
     if (cleanNotes.length < 10) {
@@ -595,6 +624,11 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
       return;
     }
     setBriefError(null);
+    const sectorLabel = BRIEF_SECTORS.find((c) => c.id === briefSector)?.label ?? briefSector;
+    openEmailDraft(
+      'Website project',
+      `Hi LFJ,\n\n${cleanNotes}\n\nType of business: ${sectorLabel}\nReply to: ${cleanEmail}\n`
+    );
     setBriefSent(true);
   };
 
@@ -615,16 +649,16 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
               <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#cac6be] uppercase">
-                Actual Product · Live Shipped Specimens
+                Real client work · Live now
               </p>
               <h2 className="font-portfolio-display mt-3 text-[clamp(2rem,3.8vw,3.35rem)] leading-[1.05] font-medium tracking-[-0.035em] text-[#dfdbd2] [text-wrap:balance]">
                 Built to be used, not just admired in motion.
               </h2>
             </div>
             <p className="font-portfolio-display text-sm leading-relaxed text-[#b0aca5] md:col-span-5 md:text-base">
-              The intro sequence is the showreel. Below is the actual product:
-              inspect real responsive website builds across desktop and mobile
-              viewports, review deliverables, and explore the full 14-site archive.
+              The animation above is the showreel. Below are the sites we have
+              actually built: switch between desktop and phone, see what is in
+              them, and open them live.
             </p>
           </div>
 
@@ -761,46 +795,46 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
           <dl className="mt-14 grid grid-cols-2 gap-6 border-t border-white/12 pt-8 md:grid-cols-4">
             <div>
               <dt className="font-typewriter text-[10px] font-bold tracking-[0.06em] text-[#b0aca5] uppercase">
-                Average Delivery
+                Sites Live
               </dt>
               <dd className="font-portfolio-display mt-1 text-2xl font-medium tabular-nums tracking-[-0.03em] text-[#dfdbd2] sm:text-3xl">
-                4 Weeks
+                2
               </dd>
               <p className="font-portfolio-display mt-1 text-xs text-[#8f8b84]">
-                From wireframe lock to live domain
+                Bouw Maxim and Longhorn, both on Vercel
               </p>
             </div>
             <div>
               <dt className="font-typewriter text-[10px] font-bold tracking-[0.06em] text-[#b0aca5] uppercase">
-                Median Load Speed
+                Google SEO Score
               </dt>
               <dd className="font-portfolio-display mt-1 text-2xl font-medium tabular-nums tracking-[-0.03em] text-[#dfdbd2] sm:text-3xl">
-                0.7s LCP
+                100 / 100
               </dd>
               <p className="font-portfolio-display mt-1 text-xs text-[#8f8b84]">
-                Measured across shipped desktop & mobile
+                Lighthouse test, both sites
               </p>
             </div>
             <div>
               <dt className="font-typewriter text-[10px] font-bold tracking-[0.06em] text-[#b0aca5] uppercase">
-                Production Builds
+                Load Time
               </dt>
               <dd className="font-portfolio-display mt-1 text-2xl font-medium tabular-nums tracking-[-0.03em] text-[#dfdbd2] sm:text-3xl">
-                14 Sites
+                1.2–2.3s
               </dd>
               <p className="font-portfolio-display mt-1 text-xs text-[#8f8b84]">
-                Architecture, fashion, hospitality & press
+                Largest paint, desktop test
               </p>
             </div>
             <div>
               <dt className="font-typewriter text-[10px] font-bold tracking-[0.06em] text-[#b0aca5] uppercase">
-                Client Retention
+                Real Photos
               </dt>
               <dd className="font-portfolio-display mt-1 text-2xl font-medium tabular-nums tracking-[-0.03em] text-[#dfdbd2] sm:text-3xl">
-                4.9 / 5
+                638
               </dd>
               <p className="font-portfolio-display mt-1 text-xs text-[#8f8b84]">
-                Direct studio collaboration, zero handoffs
+                On Bouw Maxim, all taken on site
               </p>
             </div>
           </dl>
@@ -821,10 +855,10 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-                Complete Archive · {filteredArchivePlates.length} of {WEBSITE_PLATES.length} Websites
+                Complete Archive · {filteredArchivePlates.length} of {REAL_WEBSITE_PLATES.length} Websites
               </p>
               <h2 className="font-portfolio-display mt-2.5 text-[clamp(1.85rem,3.4vw,3rem)] leading-[1.06] font-medium tracking-[-0.035em] text-[#f6f1e8] [text-wrap:balance]">
-                Every website in the sequence, ready to inspect.
+                Every site we've built, live right now.
               </h2>
             </div>
 
@@ -834,7 +868,7 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
               aria-label="Filter website archive by sector"
               className="flex max-w-full shrink-0 flex-wrap items-center gap-1 rounded-xl border border-[#f6f1e8]/12 bg-[#2c2620] p-1 lg:flex-nowrap"
             >
-              {WEBSITE_CATEGORIES.map((cat) => {
+              {REAL_WEBSITE_CATEGORIES.map((cat) => {
                 const isSelected = archiveCategory === cat.id;
                 return (
                   <button
@@ -988,10 +1022,10 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
           <div className="mt-24 border-t border-[#f6f1e8]/14 pt-16">
             <div className="max-w-[680px]">
               <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-                How We Ship · Fixed 4-Week Website Sprint
+                How we work
               </p>
               <h2 className="font-portfolio-display mt-2.5 text-[clamp(1.75rem,3vw,2.65rem)] leading-[1.08] font-medium tracking-[-0.03em] text-[#f6f1e8] [text-wrap:balance]">
-                One cohesive studio sprint from raw brief to live domain.
+                From first call to a live site.
               </h2>
             </div>
 
@@ -1038,14 +1072,14 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
           >
             <div className="lg:col-span-5">
               <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-                Start a Website Sprint
+                Start a website
               </p>
               <h2 className="font-portfolio-display mt-2.5 text-[clamp(1.8rem,3.2vw,2.8rem)] leading-[1.07] font-medium tracking-[-0.03em] text-[#f6f1e8] [text-wrap:balance]">
                 Ready to build a site people actually stay on?
               </h2>
               <p className="font-portfolio-display mt-3 text-sm leading-relaxed text-[#b3aa9c]">
-                Send a short outline of what you are launching. We reply within
-                one business day with a clear 4-week schedule and fixed scope.
+                Tell us in a few lines what you need. It opens your email app,
+                addressed to us, and we come back with a plan and a price.
               </p>
             </div>
 
@@ -1061,10 +1095,10 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
                     </span>
                     <div>
                       <p className="font-typewriter text-[10px] font-bold tracking-[0.06em] text-[#cac6be] uppercase">
-                        Sprint Brief Received
+                        Almost done
                       </p>
                       <h3 className="font-portfolio-display text-xl font-medium">
-                        We have your brief for {briefEmail}.
+                        Hit send in your email app.
                       </h3>
                     </div>
                   </div>
@@ -1076,7 +1110,7 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
                     onClick={() => setBriefSent(false)}
                     className="font-typewriter mt-5 cursor-pointer text-xs font-bold text-[#cac6be] underline underline-offset-4 hover:text-[#dfdbd2]"
                   >
-                    Edit brief details
+                    Edit and send again
                   </button>
                 </div>
               ) : (
@@ -1090,7 +1124,7 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
                         htmlFor="sprint-brief-email"
                         className="font-typewriter block text-[10px] font-bold tracking-[0.05em] text-[#b3aa9c] uppercase"
                       >
-                        Work Email
+                        Email
                       </label>
                       <input
                         id="sprint-brief-email"
@@ -1098,7 +1132,7 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
                         type="email"
                         value={briefEmail}
                         onChange={(e) => setBriefEmail(e.target.value)}
-                        placeholder="you@studio.com"
+                        placeholder="you@yourbusiness.nl"
                         className="font-portfolio-display mt-1.5 w-full rounded-xl border border-[#f6f1e8]/16 bg-[#26211c] px-3.5 py-2.5 text-sm text-[#f6f1e8] outline-none focus:border-[#f6f1e8]"
                       />
                     </div>
@@ -1108,7 +1142,7 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
                         htmlFor="sprint-brief-sector"
                         className="font-typewriter block text-[10px] font-bold tracking-[0.05em] text-[#b3aa9c] uppercase"
                       >
-                        Sector
+                        Type of business
                       </label>
                       <select
                         id="sprint-brief-sector"
@@ -1120,7 +1154,7 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
                         }
                         className="font-portfolio-display mt-1.5 w-full rounded-xl border border-[#f6f1e8]/16 bg-[#26211c] px-3.5 py-2.5 text-sm text-[#f6f1e8] outline-none focus:border-[#f6f1e8]"
                       >
-                        {WEBSITE_CATEGORIES.filter((c) => c.id !== 'all').map((cat) => (
+                        {BRIEF_SECTORS.map((cat) => (
                           <option key={cat.id} value={cat.id}>
                             {cat.label}
                           </option>
@@ -1134,7 +1168,7 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
                       htmlFor="sprint-brief-notes"
                       className="font-typewriter block text-[10px] font-bold tracking-[0.05em] text-[#b3aa9c] uppercase"
                     >
-                      Project Brief & Target Launch
+                      What do you need?
                     </label>
                     <textarea
                       id="sprint-brief-notes"
@@ -1142,7 +1176,7 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
                       rows={3}
                       value={briefNotes}
                       onChange={(e) => setBriefNotes(e.target.value)}
-                      placeholder="Tell us what you are building, desired launch window, and any references..."
+                      placeholder="What does your business do, and what should the new site help with?"
                       className="font-portfolio-display mt-1.5 w-full rounded-xl border border-[#f6f1e8]/16 bg-[#26211c] px-3.5 py-2.5 text-sm text-[#f6f1e8] outline-none focus:border-[#f6f1e8]"
                     />
                   </div>
@@ -1158,14 +1192,14 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                     <span className="font-typewriter text-[10px] text-[#a89f90]">
-                      Typical response within 24 hours · Fixed 4-week sprint
+                      Opens your email app · or WhatsApp +31 6 3833 6326
                     </span>
                     <button
                       type="submit"
                       data-testid="sprint-brief-submit"
                       className="font-typewriter inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl bg-[#ff7a1a] px-5 py-2.5 text-xs font-bold tracking-[0.03em] text-[#1f1b16] transition-colors hover:bg-[#e8620b]"
                     >
-                      <span>Send Website Brief</span>
+                      <span>Send to LFJ</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </div>
@@ -1188,7 +1222,7 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
             className="font-typewriter inline-flex min-h-[42px] cursor-pointer items-center gap-2 text-xs font-bold tracking-[0.03em] text-[#dfdbd2] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfdbd2]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Return to 06 Folders</span>
+            <span>Back to folders</span>
           </button>
 
           <button
@@ -1196,7 +1230,7 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
             onClick={onReplayIntro}
             className="font-typewriter inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 text-xs font-bold text-[#cac6be] transition-colors hover:text-[#dfdbd2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfdbd2]"
           >
-            <span>Replay Motion Sequence</span>
+            <span>Replay the animation</span>
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>

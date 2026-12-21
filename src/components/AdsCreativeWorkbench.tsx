@@ -43,16 +43,15 @@ export const AdsCreativeWorkbench: React.FC<AdsCreativeWorkbenchProps> = ({
         <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#cac6be] uppercase">
-              Creative Workbench · Live Ad Specimens
+              Real ads · Wilson's Barbershop
             </p>
             <h2 className="font-portfolio-display mt-3 text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.06] font-medium tracking-[-0.035em] text-[#dfdbd2] [text-wrap:balance]">
-              Inspect the exact ad creative, hook script, and measured lift.
+              The real ads, line by line.
             </h2>
           </div>
           <p className="font-portfolio-display text-sm leading-relaxed text-[#b0aca5] md:col-span-5 md:text-base">
-            Switch between 9:16 vertical video placements and 4:5 editorial feed
-            cards, read the 3-beat storyboard behind each winner, and verify the
-            before-and-after account metrics.
+            Pick an ad to see it on a phone, read how the copy is built, and
+            see what happened after.
           </p>
         </div>
 
@@ -117,7 +116,7 @@ export const AdsCreativeWorkbench: React.FC<AdsCreativeWorkbenchProps> = ({
                 onClick={() => onScopeSimilar(active)}
                 className="font-typewriter inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap text-xs font-bold text-[#dfdbd2] underline decoration-white/35 underline-offset-4 transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfdbd2]"
               >
-                <span>Scope Similar</span>
+                <span>Get ads like this</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
@@ -262,7 +261,7 @@ export const AdsCreativeWorkbench: React.FC<AdsCreativeWorkbenchProps> = ({
                         <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-[#d4cfc7]">
                           <img
                             src={imgSrc}
-                            alt={`${active.client} 4:5 editorial feed ad creative`}
+                            alt={`${active.client} feed ad`}
                             referrerPolicy="no-referrer"
                             className="h-full w-full object-cover"
                           />
@@ -354,10 +353,10 @@ export const AdsCreativeWorkbench: React.FC<AdsCreativeWorkbenchProps> = ({
                   <div className="flex flex-wrap items-end justify-between gap-3">
                     <div>
                       <p className="font-typewriter text-[10px] font-bold tracking-[0.06em] text-[#cac6be] uppercase">
-                        Account Performance · {active.window}
+                        What happened · {active.window}
                       </p>
                       <h3 className="font-portfolio-display mt-1.5 text-2xl font-medium tracking-[-0.025em] text-[#dfdbd2]">
-                        {active.client} — Before vs. After Sprint
+                        {active.client}: before vs. after
                       </h3>
                     </div>
                     <span className="font-typewriter text-xs tabular-nums text-[#b0aca5]">
@@ -371,8 +370,8 @@ export const AdsCreativeWorkbench: React.FC<AdsCreativeWorkbenchProps> = ({
                         <tr className="border-y border-white/12 font-typewriter text-[10px] tracking-[0.05em] text-[#b0aca5] uppercase">
                           <th className="py-3 pr-4 font-bold">Metric</th>
                           <th className="py-3 pr-4 font-bold">Before</th>
-                          <th className="py-3 pr-4 font-bold">After Sprint</th>
-                          <th className="py-3 text-right font-bold">Lift</th>
+                          <th className="py-3 pr-4 font-bold">After</th>
+                          <th className="py-3 text-right font-bold">Change</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-white/10 text-sm">
@@ -402,7 +401,7 @@ export const AdsCreativeWorkbench: React.FC<AdsCreativeWorkbenchProps> = ({
             {/* Quiet Footer Note Inside Stage */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3.5 text-xs text-[#8f8b84]">
               <span className="font-typewriter text-[10px]">
-                Verified client account data · {active.window}
+                Reach: Meta Ad Library · team news: Wilson's Barbershop
               </span>
               <span className="font-typewriter text-[10px] tabular-nums text-[#cac6be]">
                 {active.headlineMetric}

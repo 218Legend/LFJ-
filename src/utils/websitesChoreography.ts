@@ -20,7 +20,9 @@ export type WebsiteHeroImageKey =
   | 'kensho'
   | 'cinder'
   | 'onda'
-  | 'sora';
+  | 'sora'
+  | 'bouwmaxim'
+  | 'longhorn';
 
 export interface WebsitePlateSpec {
   id: string;
@@ -1091,3 +1093,83 @@ export function computeWebsiteCardTransform(
     isPulledOut: pulledOut,
   };
 }
+
+// The two sites LFJ has actually built. The reading sections (live preview, stats, archive)
+// use these; the intro animation keeps WEBSITE_PLATES above.
+// Speed and SEO numbers: Google Lighthouse desktop test, Dec 2026.
+export const REAL_WEBSITE_PLATES: WebsitePlateSpec[] = [
+  {
+    id: 'web-bouw-maxim',
+    index: '01',
+    title: 'Bouw Maxim',
+    posterMark: 'Bouw Maxim.',
+    posterSubtitle: 'BATHROOMS & RENOVATION',
+    posterTone: 'light',
+    domain: 'bouwmaxim.nl',
+    client: 'Bouw Maxim · Haarlem',
+    category: 'architecture',
+    categoryLabel: 'Construction',
+    year: '2026',
+    timeline: 'Live',
+    lcp: '2.3s LCP',
+    metric: '19 projects and 638 site photos, all on one site',
+    tagline: 'Exclusive bathroom renovations, from bare walls to the last tile.',
+    summary:
+      'A sales site for renovation company Bouw Maxim: 19 real projects with before and after photos, typical prices up front, a five-step plan with no surprises, and one tap to WhatsApp or call Maksym.',
+    deliverables: [
+      'Before/after archive: 19 projects, 638 photos',
+      'Prices and a 5-step process up front',
+      'WhatsApp and call buttons on every screen',
+      'Mobile-first build, SEO score 100/100',
+    ],
+    featured: true,
+    heroImageKey: 'bouwmaxim',
+    bg: '#1d1915',
+    surfaceBg: '#26211c',
+    accent: '#ff7a1a',
+    ink: '#f6f1e8',
+    mutedInk: '#b3aa9c',
+    border: '#3a332c',
+    layoutVariant: 'split',
+  },
+  {
+    id: 'web-longhorn',
+    index: '02',
+    title: 'Longhorn Bar & Grill',
+    posterMark: 'Longhorn.',
+    posterSubtitle: 'BAR & GRILL · UTRECHT',
+    posterTone: 'dark',
+    domain: 'longhorn-brown.vercel.app',
+    client: 'Longhorn Bar & Grill · Utrecht',
+    category: 'hospitality',
+    categoryLabel: 'Hospitality',
+    year: '2026',
+    timeline: 'Live',
+    lcp: '1.2s LCP',
+    metric: 'Menus, events, group bookings and table booking, in English and Dutch',
+    tagline: 'Ribs, cold beer and live music near Jaarbeurs.',
+    summary:
+      "A new site for a steak house and sports bar in Utrecht: the BBQ menu and cocktails, what's on every week, a business page for group and company events, and table booking, in English and Dutch.",
+    deliverables: [
+      'BBQ menu and cocktail pages',
+      "What's on: weekly deals and live music",
+      'Business page for group and company events',
+      'Table booking in English and Dutch',
+    ],
+    featured: true,
+    heroImageKey: 'longhorn',
+    bg: '#1d1915',
+    surfaceBg: '#26211c',
+    accent: '#ff7a1a',
+    ink: '#f6f1e8',
+    mutedInk: '#b3aa9c',
+    border: '#3a332c',
+    layoutVariant: 'hero',
+  },
+];
+
+export const REAL_WEBSITE_CATEGORIES: { id: WebsiteCategory; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'architecture', label: 'Construction' },
+  { id: 'hospitality', label: 'Hospitality' },
+];

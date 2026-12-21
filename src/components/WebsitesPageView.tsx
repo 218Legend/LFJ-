@@ -46,7 +46,7 @@ const DECK_HEADLINE_TOKENS: HeadlineToken[] = [
   { text: 'as' },
   { text: 'a pile of', highlight: true, lineBreakAfter: true },
   { text: 'ideas.', highlight: true },
-  { text: 'I' },
+  { text: 'We' },
   { text: 'pull' },
   { text: 'out', lineBreakAfter: true },
   { text: 'the one that', highlight: true, lineBreakAfter: true },
@@ -62,7 +62,7 @@ const ORBIT_HEADLINE_TOKENS: { text: string; accent?: boolean }[] = [
   { text: 'websites' },
   { text: 'take' },
   { text: 'months.' },
-  { text: 'Mine' },
+  { text: 'Ours' },
   { text: 'go' },
   { text: 'live' },
   { text: 'in' },
@@ -679,14 +679,14 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                     filter: heroHorizontalBlurFilter,
                   }}
                 >
-                  I build <span className="italic">websites</span>
+                  We build <span className="italic">websites</span>
                 </h1>
 
                 <p
                   className="font-portfolio-display -mt-3 mb-7 max-w-[34ch] text-[11px] leading-[1.45] text-[#b3aa9c] sm:-mt-4 sm:mb-9 sm:text-[13px]"
                   style={{ opacity: vis.hero.subtitleOpacity }}
                 >
-                  Independent visual director &amp; developer.
+                  A two-founder studio in Amsterdam.
                   <br />
                   Strategy, design and code, live in weeks.
                 </p>

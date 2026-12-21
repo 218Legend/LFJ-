@@ -29,24 +29,23 @@ import {
 } from '../utils/adsCampaignData';
 
 // Bespoke editorial campaign photography
-import heroStudioSetImg from '../assets/images/ads_hero_studio_set_1797797916292.jpg';
-import apothecaryImg from '../assets/images/ads_campaign_apothecary_1797797916941.jpg';
-import footwearImg from '../assets/images/ads_campaign_footwear_drop_1797797915443.jpg';
-import eyewearImg from '../assets/images/ads_campaign_eyewear_still_1797797918605.jpg';
-import solenImg from '../assets/images/website_solen_arch_1797789426548.jpg';
-import varmaImg from '../assets/images/website_atelier_varma_1797789430344.jpg';
-import komaImg from '../assets/images/website_koma_objects_1797789429812.jpg';
-import ondaImg from '../assets/images/website_onda_roast_1797792896467.jpg';
 import { BackBrand, HEADER_SHELL, HEADER_INNER, HEADER_LINK, HEADER_LINK_ACTIVE, HEADER_CTA, HEADER_GHOST, HEADER_ICON_BTN } from './HeaderBits';
 
+// Stills from LFJ's own Wilson's Barbershop footage.
+// The forms open the visitor's email app with everything filled in (there is no backend).
+const LFJ_EMAIL = 'dylan@lfjmarketing.com';
+function openEmailDraft(subject: string, body: string) {
+  window.location.href = `mailto:${LFJ_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 const ADS_CAMPAIGN_IMAGES: Record<AdsImageKey, string> = {
-  apothecary: apothecaryImg,
-  footwear: footwearImg,
-  eyewear: eyewearImg,
-  solen: solenImg,
-  varma: varmaImg,
-  koma: komaImg,
-  onda: ondaImg,
+  reel1: '/videos/reels/reel-01.jpg',
+  reel2: '/videos/reels/reel-02.jpg',
+  reel3: '/videos/reels/reel-03.jpg',
+  reel4: '/videos/reels/reel-04.jpg',
+  reel5: '/videos/reels/reel-05.jpg',
+  reel6: '/videos/reels/reel-06.jpg',
+  reel7: '/videos/reels/reel-07.jpg',
 };
 
 interface AdsPageViewProps {
@@ -114,7 +113,7 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
   );
 
   const [activeWorkbenchId, setActiveWorkbenchId] = useState<string>(
-    featuredCampaigns[0]?.id ?? 'ads-botanica'
+    featuredCampaigns[0]?.id ?? 'wilsons-chair-rent'
   );
   const [selectedChannel, setSelectedChannel] = useState<AdsChannelId>('all');
   const [expandedArchiveId, setExpandedArchiveId] = useState<string | null>(null);
@@ -185,7 +184,7 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
   const handleScopeSimilar = useCallback(
     (campaign: AdsCampaignCase) => {
       setNotes(
-        `Interested in a 14-day ad creative sprint similar to ${campaign.client} (${campaign.platformSpec}).`
+        `I'd like ads like the ones you ran for ${campaign.client}.`
       );
       setConfirmedBrief(null);
       setFormError(null);
@@ -209,6 +208,10 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
     }
 
     setFormError(null);
+    openEmailDraft(
+      `Ads check: ${brand.trim()}`,
+      `Hi LFJ,\n\nBusiness: ${brand.trim()}\nWhat we want to run: ${channelFocus}\nMonthly budget: ${monthlySpend}\n\n${notes.trim()}\n\nReply to: ${email.trim()}\n`
+    );
     setConfirmedBrief({
       referenceId: result.referenceId,
       brand: brand.trim(),
@@ -277,15 +280,15 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
             <BackBrand onClick={onClose} testId="ads-back-btn" />
 
             <nav aria-label="Ads page sections" className="hidden items-center gap-7 md:flex">
-              <button type="button" onClick={() => scrollToAnchor('ads-workbench')} className={HEADER_LINK}>Workbench</button>
-              <button type="button" onClick={() => scrollToAnchor('ads-archive')} className={HEADER_LINK}>Campaigns</button>
-              <button type="button" onClick={() => scrollToAnchor('ads-system')} className={HEADER_LINK}>14-Day System</button>
+              <button type="button" onClick={() => scrollToAnchor('ads-workbench')} className={HEADER_LINK}>Ads</button>
+              <button type="button" onClick={() => scrollToAnchor('ads-archive')} className={HEADER_LINK}>All ads</button>
+              <button type="button" onClick={() => scrollToAnchor('ads-system')} className={HEADER_LINK}>How it works</button>
               <button type="button" onClick={() => scrollToAnchor('ads-faq')} className={HEADER_LINK}>Questions</button>
             </nav>
 
             <div className="shrink-0">
               <button type="button" onClick={() => scrollToAnchor('ads-brief')} className={HEADER_CTA}>
-                <span>Start Ad Sprint</span>
+                <span>Book an ads check</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
@@ -304,17 +307,16 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
             <div className="flex flex-col justify-between lg:col-span-6">
               <div>
                 <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-                  File 03 · Paid Ads &amp; Performance Creative
+                  File 03 · Paid Ads
                 </p>
                 <h1 className="font-editorial-serif mt-4 text-[clamp(2.8rem,5.4vw,5rem)] leading-[0.95] font-normal tracking-[-0.025em] text-[#f6f1e8] [text-wrap:balance]">
-                  Paid ads built like editorial film —{' '}
-                  <span className="italic">measured by revenue.</span>
+                  Ads we film ourselves —{' '}
+                  <span className="italic">judged by results.</span>
                 </h1>
                 <p className="font-portfolio-display mt-6 max-w-[52ch] text-[15px] leading-relaxed text-[#b3aa9c] md:text-base">
-                  Most performance ads look like templates people scroll past in
-                  half a second. We script, shoot, and cut high-craft Meta,
-                  TikTok, and Shopping creative engineered to hold attention for
-                  three seconds and convert cold traffic at scale.
+                  We shoot the video in your business, write the hook and run it
+                  on Facebook, Instagram and Google. Small budgets, tested
+                  properly, explained in plain language.
                 </p>
               </div>
 
@@ -324,7 +326,7 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
                   onClick={() => scrollToAnchor('ads-brief')}
                   className="font-typewriter inline-flex min-h-[46px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg bg-[#ff7a1a] px-6 py-3 text-xs font-bold tracking-[0.04em] text-[#1f1b16] transition-colors hover:bg-[#e8620b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f6f1e8]"
                 >
-                  <span>Book a 15-Minute Creative Audit</span>
+                  <span>Book a free 15-minute ads check</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
 
@@ -333,7 +335,7 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
                   onClick={() => scrollToAnchor('ads-workbench')}
                   className="font-typewriter inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 whitespace-nowrap px-1 py-2 text-xs font-bold tracking-[0.03em] text-[#b3aa9c] underline-offset-4 transition-colors hover:text-[#f6f1e8] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f6f1e8]"
                 >
-                  <span>Inspect live ads</span>
+                  <span>See the real ads</span>
                   <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
@@ -343,19 +345,19 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
             <div className="lg:col-span-6">
               <div className="relative h-full min-h-[290px] overflow-hidden rounded-2xl border border-[#f6f1e8]/14 bg-[#efe8dc] sm:min-h-[380px]">
                 <img
-                  src={heroStudioSetImg}
-                  alt="Sunlit limestone studio commercial set with cinema camera capturing minimalist ceramic and linen product still"
+                  src="/images/lfj/behind-the-scenes.jpg"
+                  alt="LFJ filming at Wilson's Barbershop in Haarlem"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#f6f1e8]/94 via-[#f6f1e8]/68 via-55% to-transparent px-5 pb-5 pt-16 text-[#26211c] sm:px-6 sm:pb-6">
                   <div className="font-typewriter flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[10px] font-bold tracking-[0.06em] text-[#e6dacd] uppercase">
-                    <span>In-House Studio Production</span>
-                    <span className="whitespace-nowrap">9:16 · 4:5 · 16:9 Formats</span>
+                    <span>Shot on location</span>
+                    <span className="whitespace-nowrap">9:16 · 4:5 · 1:1</span>
                   </div>
                   <p className="font-portfolio-display mt-2 max-w-[44ch] text-sm leading-snug text-[#26211c]">
-                    One daylight shoot yields 15–20 testable paid creative
-                    variants ready to launch in 14 days.
+                    We film in your business, with your own team, so the ads
+                    look like you and not like a template.
                   </p>
                 </div>
               </div>
@@ -366,49 +368,46 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
           <dl className="mt-14 grid grid-cols-2 gap-6 border-y border-[#f6f1e8]/12 py-8 md:grid-cols-4">
             <div>
               <dt className="font-typewriter text-[10px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-                Monthly Spend Active
+                Ads run
               </dt>
               <dd className="font-portfolio-display mt-1.5 text-3xl font-medium tabular-nums tracking-[-0.03em] text-[#f6f1e8] sm:text-4xl">
-                ${summaryStats.totalMonthlySpendK}K+
+                8
               </dd>
               <p className="font-portfolio-display mt-1 text-xs text-[#a89f90]">
-                Across {summaryStats.campaignCount} active brand accounts
+                For Wilson's Barbershop, June–Sept 2026
               </p>
             </div>
-
             <div>
               <dt className="font-typewriter text-[10px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-                Median Blended ROAS
+                People reached
               </dt>
               <dd className="font-portfolio-display mt-1.5 text-3xl font-medium tabular-nums tracking-[-0.03em] text-[#f6f1e8] sm:text-4xl">
-                {summaryStats.medianRoas}
+                5,077
               </dd>
               <p className="font-portfolio-display mt-1 text-xs text-[#a89f90]">
-                Verified over 60–90 day attribution windows
+                Six of those ads · Meta's own EU data
               </p>
             </div>
-
             <div>
               <dt className="font-typewriter text-[10px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-                Avg. 3-Second Hold
+                New team members
               </dt>
               <dd className="font-portfolio-display mt-1.5 text-3xl font-medium tabular-nums tracking-[-0.03em] text-[#f6f1e8] sm:text-4xl">
-                43%
+                3
               </dd>
               <p className="font-portfolio-display mt-1 text-xs text-[#a89f90]">
-                Cold-audience Meta Reels &amp; TikTok Spark
+                A hairstylist and two barbers joined
               </p>
             </div>
-
             <div>
               <dt className="font-typewriter text-[10px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-                Sprint Turnaround
+                Starting budget
               </dt>
               <dd className="font-portfolio-display mt-1.5 text-3xl font-medium tabular-nums tracking-[-0.03em] text-[#f6f1e8] sm:text-4xl">
-                14 Days
+                €5 / day
               </dd>
               <p className="font-portfolio-display mt-1 text-xs text-[#a89f90]">
-                Kickoff brief to 15–20 live testable cuts
+                Wilson's first test
               </p>
             </div>
           </dl>
@@ -437,12 +436,34 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-                Campaign Archive · {filteredCampaigns.length} of{' '}
-                {ADS_CAMPAIGNS.length} Accounts
+                Meta Ad Library · {filteredCampaigns.length} of{' '}
+                {ADS_CAMPAIGNS.length} ads
               </p>
               <h2 className="font-portfolio-display mt-2.5 text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.06] font-medium tracking-[-0.035em] text-[#f6f1e8] [text-wrap:balance]">
-                Measured returns across luxury goods, design &amp; hospitality.
+                Every ad we ran for Wilson's, straight from Meta's public Ad Library.
               </h2>
+              <p className="font-portfolio-display mt-3 max-w-[62ch] text-sm leading-relaxed text-[#b3aa9c]">
+                Recruiting ads for a hairstylist and barbers, June and September
+                2026. Reach is Meta's own EU figure per ad. Pictures are stills
+                from our Wilson's footage.{' '}
+                <a
+                  href="https://www.facebook.com/ads/library/?active_status=all&amp;ad_type=all&amp;country=NL&amp;q=Wilson%27s%20Barbershop&amp;search_type=keyword_unordered"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[#ff9a4d] underline-offset-4 hover:underline"
+                >
+                  Check them yourself ↗
+                </a>
+              </p>
+              <figure className="mt-5 max-w-[430px] overflow-hidden rounded-xl border border-[#f6f1e8]/12 bg-white">
+                <img
+                  src="/images/work/wilsons-ad-library.jpg"
+                  alt="Wilson's Barbershop barber job ad as listed in Meta's Ad Library"
+                  loading="lazy"
+                  decoding="async"
+                  className="block w-full"
+                />
+              </figure>
             </div>
 
             {/* Interactive Channel Segmented Control */}
@@ -613,24 +634,118 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
         {/* ===================================================================== */}
         {/* SECTION 4: 14-DAY SYSTEM (TRANSLUCENT SOFT-TINTED MACOS WINDOWS)      */}
         {/* ===================================================================== */}
+        {/* Google Search ads: what we offer + a clearly labeled sample report.
+            Swap the sample for real screenshots when they are ready. */}
+        <section
+          id="ads-google"
+          aria-label="Google Search ads"
+          className="mx-auto max-w-[1240px] scroll-mt-[56px] border-t border-[#f6f1e8]/12 px-5 py-20 sm:px-8 md:py-24"
+        >
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5">
+              <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
+                Google Search Ads
+              </p>
+              <h2 className="font-portfolio-display mt-3 text-[clamp(1.85rem,3.2vw,2.85rem)] leading-[1.08] font-medium tracking-[-0.03em] text-[#f6f1e8] [text-wrap:balance]">
+                Be there when someone searches for you.
+              </h2>
+              <p className="font-portfolio-display mt-4 text-sm leading-relaxed text-[#b3aa9c] md:text-base">
+                Every day people near you search for things like “bathroom
+                renovation Haarlem” or “barber near me”. We set up Google Search
+                ads that answer that search and send people to a page that gets
+                them to call, WhatsApp or book.
+              </p>
+              <ul className="mt-6 space-y-2.5">
+                {[
+                  'Keyword research in Dutch and English',
+                  'Ad text written for the search, not for an algorithm',
+                  'A landing page built to turn clicks into calls',
+                  'Call, WhatsApp and form tracking',
+                  'A short weekly report in plain language',
+                ].map((item) => (
+                  <li key={item} className="font-portfolio-display flex items-start gap-2.5 text-sm text-[#f6f1e8]/90">
+                    <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff7a1a]" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <figure className="overflow-hidden rounded-2xl border border-[#f6f1e8]/12 bg-[#1d1915] lg:col-span-7">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f6f1e8]/10 px-5 py-3.5">
+                <span className="font-typewriter text-[10px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
+                  Weekly report · Google Search
+                </span>
+                <span className="font-typewriter rounded-full border border-[#ff7a1a]/50 bg-[#ff7a1a]/10 px-2.5 py-1 text-[10px] font-bold tracking-[0.06em] text-[#ff9a4d] uppercase">
+                  Sample · not client data
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-px bg-[#f6f1e8]/10 sm:grid-cols-4">
+                {[
+                  ['Impressions', '4,210'],
+                  ['Clicks', '186'],
+                  ['Calls + WhatsApp', '14'],
+                  ['Cost per lead', '€10.14'],
+                ].map(([label, value]) => (
+                  <div key={label} className="bg-[#1d1915] px-5 py-4">
+                    <p className="font-typewriter text-[10px] tracking-[0.05em] text-[#a89f90] uppercase">{label}</p>
+                    <p className="font-portfolio-display mt-1 text-2xl font-medium tabular-nums tracking-[-0.02em] text-[#f6f1e8]">
+                      {value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[420px] text-left">
+                  <thead>
+                    <tr className="font-typewriter border-b border-[#f6f1e8]/10 text-[10px] tracking-[0.05em] text-[#a89f90] uppercase">
+                      <th className="px-5 py-3 font-bold">Search term</th>
+                      <th className="px-3 py-3 text-right font-bold">Clicks</th>
+                      <th className="px-3 py-3 text-right font-bold">CTR</th>
+                      <th className="px-5 py-3 text-right font-bold">Leads</th>
+                    </tr>
+                  </thead>
+                  <tbody className="font-portfolio-display text-sm text-[#f6f1e8]/90">
+                    {[
+                      ['badkamer renovatie haarlem', '64', '6.1%', '6'],
+                      ['badkamer laten renoveren', '51', '4.8%', '4'],
+                      ['aannemer badkamer', '38', '3.9%', '3'],
+                      ['badkamer offerte', '33', '3.2%', '1'],
+                    ].map(([term, clicks, ctr, leads]) => (
+                      <tr key={term} className="border-b border-[#f6f1e8]/6 last:border-b-0">
+                        <td className="px-5 py-2.5">{term}</td>
+                        <td className="px-3 py-2.5 text-right tabular-nums">{clicks}</td>
+                        <td className="px-3 py-2.5 text-right tabular-nums">{ctr}</td>
+                        <td className="px-5 py-2.5 text-right tabular-nums">{leads}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <figcaption className="border-t border-[#f6f1e8]/10 px-5 py-3 text-xs text-[#a89f90]">
+                An example of the report you get every week. Illustrative numbers,
+                not results from a client.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
         <section
           id="ads-system"
-          aria-label="The 14-day paid creative system"
+          aria-label="How our ads work"
           className="mx-auto max-w-[1240px] scroll-mt-[56px] border-t border-[#f6f1e8]/12 px-5 py-20 sm:px-8 md:py-24"
         >
           <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
               <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-                The Mechanism · 14-Day Ad Creative Sprint
+                How it works
               </p>
               <h2 className="font-portfolio-display mt-3 text-[clamp(1.85rem,3.2vw,2.85rem)] leading-[1.08] font-medium tracking-[-0.03em] text-[#f6f1e8] [text-wrap:balance]">
-                One studio team from hook strategy to winning ad scale.
+                From first idea to the ad that works.
               </h2>
             </div>
             <p className="font-portfolio-display text-sm leading-relaxed text-[#b3aa9c] md:col-span-5 md:text-base">
-              No bloated agency retainers or endless deck cycles. Every sprint
-              delivers a complete modular batch of high-craft ads ready for live
-              account testing in two weeks.
+              No long decks. We find the angle, film it in your business, test
+              two versions, then put the budget behind the one that works.
             </p>
           </div>
 
@@ -730,7 +845,7 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
         {/* ===================================================================== */}
         <section
           id="ads-faq"
-          aria-label="Paid ads sprint questions"
+          aria-label="Ads questions"
           className="mx-auto max-w-[1240px] scroll-mt-[56px] border-t border-[#f6f1e8]/12 px-5 py-20 sm:px-8 md:py-24"
         >
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -739,7 +854,7 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
                 Before We Launch
               </p>
               <h2 className="font-portfolio-display mt-3 text-2xl font-medium tracking-[-0.025em] text-[#f6f1e8] md:text-3xl">
-                Straight answers on spend, usage rights, and turnaround.
+                Straight answers on budget, hiring and speed.
               </h2>
             </div>
 
@@ -782,29 +897,29 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
         <section
           id="ads-brief"
           data-testid="ads-brief-section"
-          aria-label="Start an ad creative sprint"
+          aria-label="Book an ads check"
           className="mx-auto max-w-[1240px] scroll-mt-[56px] border-t border-[#f6f1e8]/12 px-5 py-20 sm:px-8 md:py-28"
         >
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <div className="space-y-7 lg:col-span-5">
               <div>
                 <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-                  Q2–Q3 2026 Availability · 2 Sprint Slots Open
+                  Free · 15 minutes
                 </p>
                 <h2 className="font-portfolio-display mt-3 text-[clamp(1.9rem,3.3vw,2.85rem)] leading-[1.08] font-medium tracking-[-0.03em] text-[#f6f1e8] [text-wrap:balance]">
-                  Request your 15-minute creative audit.
+                  Book a free 15-minute ads check.
                 </h2>
                 <p className="font-portfolio-display mt-3 text-sm leading-relaxed text-[#b3aa9c] md:text-base">
-                  Share your brand and current ad channels. We review your top
-                  live ads before the call and bring three fresh hook concepts
-                  tailored to your product.
+                  Tell us about your business and what you need more of. We look
+                  at any ads you are running before the call and bring two ideas
+                  you can test.
                 </p>
               </div>
 
               {/* Monthly Ad Spend Selector */}
               <div className="space-y-2.5 border-t border-[#f6f1e8]/12 pt-5">
                 <div className="font-typewriter text-[11px] font-bold tracking-[0.05em] text-[#f6f1e8]">
-                  Current Monthly Ad Spend
+                  Monthly ad budget
                 </div>
                 <div
                   role="radiogroup"
@@ -846,16 +961,25 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
                   </div>
                   <div>
                     <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c]">
-                      Creative Audit Logged · Reference {confirmedBrief.referenceId}
+                      Almost done
                     </p>
                     <h3 className="font-portfolio-display mt-2 text-2xl font-semibold tracking-[-0.02em] text-[#f6f1e8]">
-                      Your ad sprint brief is in review.
+                      Hit send in your email app.
                     </h3>
                     <p className="font-portfolio-display mt-2 text-sm leading-relaxed text-[#b3aa9c]">
-                      We are reviewing {confirmedBrief.brand}’s active placements
-                      and sending three initial hook angles plus calendar times
-                      to <span className="font-semibold text-[#f6f1e8]">{confirmedBrief.email}</span>{' '}
-                      within 24 hours.
+                      Your email app opened with everything filled in. Send it and
+                      we reply to{' '}
+                      <span className="font-semibold text-[#f6f1e8]">{confirmedBrief.email}</span>.
+                      No email app?{' '}
+                      <a
+                        href="https://wa.me/31638336326"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[#ff9a4d] underline-offset-4 hover:underline"
+                      >
+                        WhatsApp us
+                      </a>
+                      .
                     </p>
                   </div>
 
@@ -894,7 +1018,7 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
                         htmlFor="ads-brand"
                         className="font-typewriter block text-[11px] font-bold text-[#f6f1e8]"
                       >
-                        Brand or Website
+                        Business or website
                       </label>
                       <input
                         id="ads-brand"
@@ -905,7 +1029,7 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
                           setBrand(e.target.value);
                           if (formError) setFormError(null);
                         }}
-                        placeholder="solaapothecary.com"
+                        placeholder="yourbusiness.nl"
                         className="font-portfolio-display min-h-[44px] w-full rounded-lg border border-[#f6f1e8]/18 bg-[#15120f] px-3.5 py-2 text-sm text-[#f6f1e8] placeholder:text-[#8f8676] focus:border-[#f6f1e8] focus:outline-none"
                       />
                     </div>
@@ -915,7 +1039,7 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
                         htmlFor="ads-email"
                         className="font-typewriter block text-[11px] font-bold text-[#f6f1e8]"
                       >
-                        Work Email
+                        Email
                       </label>
                       <input
                         id="ads-email"
@@ -926,7 +1050,7 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
                           setEmail(e.target.value);
                           if (formError) setFormError(null);
                         }}
-                        placeholder="founder@brand.com"
+                        placeholder="you@yourbusiness.nl"
                         className="font-portfolio-display min-h-[44px] w-full rounded-lg border border-[#f6f1e8]/18 bg-[#15120f] px-3.5 py-2 text-sm text-[#f6f1e8] placeholder:text-[#8f8676] focus:border-[#f6f1e8] focus:outline-none"
                       />
                     </div>
@@ -937,7 +1061,7 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
                       htmlFor="ads-channel-focus"
                       className="font-typewriter block text-[11px] font-bold text-[#f6f1e8]"
                     >
-                      Primary Channel Focus
+                      What do you want to run?
                     </label>
                     <select
                       id="ads-channel-focus"
@@ -958,7 +1082,7 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
                       htmlFor="ads-notes"
                       className="font-typewriter block text-[11px] font-bold text-[#f6f1e8]"
                     >
-                      Current Bottleneck or Upcoming Drop
+                      What do you need more of?
                     </label>
                     <textarea
                       id="ads-notes"
@@ -969,7 +1093,7 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
                         setNotes(e.target.value);
                         if (formError) setFormError(null);
                       }}
-                      placeholder="Tell us what is fatiguing in your ad account, your target CPA/ROAS, or your next product launch date..."
+                      placeholder="Customers, bookings or staff? Any ads running right now?"
                       className="font-portfolio-display w-full rounded-lg border border-[#f6f1e8]/18 bg-[#15120f] px-3.5 py-2.5 text-sm text-[#f6f1e8] placeholder:text-[#8f8676] focus:border-[#f6f1e8] focus:outline-none"
                     />
                   </div>
@@ -993,7 +1117,7 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
                       data-testid="ads-brief-submit"
                       className="font-typewriter inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#ff7a1a] px-5 py-2.5 text-xs font-bold tracking-[0.04em] text-[#1f1b16] transition-colors hover:bg-[#e8620b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f6f1e8] sm:w-auto"
                     >
-                      <span>Request Creative Audit</span>
+                      <span>Book my ads check</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </div>
@@ -1012,7 +1136,7 @@ export const AdsPageView: React.FC<AdsPageViewProps> = ({
               className="font-typewriter inline-flex min-h-[42px] cursor-pointer items-center gap-2 text-xs font-bold tracking-[0.03em] text-[#dfdbd2] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfdbd2]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Return to 06 Folders</span>
+              <span>Back to folders</span>
             </button>
 
             <button
