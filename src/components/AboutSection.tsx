@@ -60,7 +60,7 @@ export const AboutSection: React.FC<{ onNavigate: (id: string) => void }> = ({ o
           </button>
           <button
             type="button"
-            onClick={() => onNavigate('motion-sequence')}
+            onClick={() => onNavigate('content')}
             className="font-typewriter min-h-[44px] cursor-pointer whitespace-nowrap px-2 py-2 text-xs font-bold tracking-[0.03em] text-[#b3aa9c] underline-offset-4 transition-colors hover:text-[#f6f1e8] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f6f1e8]"
           >
             See our work

@@ -27,8 +27,11 @@ export const SiteFooter: React.FC = () => (
       </div>
 
       <nav aria-label="Footer" className="flex flex-wrap items-center gap-6 text-[13px] text-[#b3aa9c]">
-        <a href="/#motion-sequence" onClick={(e) => linkClick(e, '/#motion-sequence')} className="transition-colors hover:text-[#f6f1e8]">
-          Work
+        <a href="/#content" onClick={(e) => linkClick(e, '/#content')} className="transition-colors hover:text-[#f6f1e8]">
+          Content
+        </a>
+        <a href="/websites" onClick={(e) => linkClick(e, '/websites')} className="transition-colors hover:text-[#f6f1e8]">
+          Websites
         </a>
         <a href="/#about" onClick={(e) => linkClick(e, '/#about')} className="transition-colors hover:text-[#f6f1e8]">
           About us

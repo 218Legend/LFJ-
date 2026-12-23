@@ -1,4 +1,4 @@
-// Runs after `vite build`. Writes real HTML for "/" and "/pricing" so Google and link
+// Runs after `vite build`. Writes real HTML for "/", "/websites" and "/pricing" so Google and link
 // previews see the text, and visitors see the page before the JavaScript has loaded.
 // Also writes 404.html, robots.txt and sitemap.xml.
 //
@@ -38,6 +38,17 @@ function withHead(html, { title, description, url }) {
 const pages = [
   { route: '/', file: 'index.html', url: `${site}/` },
   {
+    route: '/websites',
+    file: 'websites.html',
+    url: `${site}/websites`,
+    // The Websites page loads on its own and only renders in the browser, so it gets its own
+    // title and description here but an empty body (React then renders it from scratch).
+    clientOnly: true,
+    title: 'Websites | LFJ Marketing',
+    description:
+      'Websites we design and build for local businesses, live in weeks. See the work and book a free strategy call.',
+  },
+  {
     route: '/pricing',
     file: 'pricing.html',
     url: `${site}/pricing`,
@@ -48,8 +59,8 @@ const pages = [
 ];
 
 for (const page of pages) {
-  const body = render(page.route);
-  if (!body.includes('<')) throw new Error(`Pre-render of ${page.route} came out empty`);
+  const body = page.clientOnly ? '' : render(page.route);
+  if (!page.clientOnly && !body.includes('<')) throw new Error(`Pre-render of ${page.route} came out empty`);
   const html = withHead(template, page).replace('<div id="root"></div>', `<div id="root">${body}</div>`);
   fs.writeFileSync(path.join(dist, page.file), html);
   console.log(`prerendered ${page.route} -> ${page.file} (${Math.round(html.length / 1024)} KB)`);

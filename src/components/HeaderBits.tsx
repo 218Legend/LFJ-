@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 
 /**
- * Shared header look, so every page (home, Social, Websites, Ads) has the same
+ * Shared header look, so every page (home, Websites, Pricing) has the same
  * header as lfjmarketing.com: dark glass bar, Space Grotesk, "LFJ. Marketing"
  * wordmark, muted links, orange pill for the main action.
  */
@@ -21,7 +21,7 @@ export const HEADER_GHOST =
 export const HEADER_ICON_BTN =
   'inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 text-[#f6f1e8] transition-colors duration-150 hover:border-white/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f6f1e8]';
 
-/** Back arrow + LFJ wordmark. Clicking it goes back to the folders. */
+/** Back arrow + LFJ wordmark. Clicking it goes back to the home page. */
 export const BackBrand: React.FC<{ onClick: () => void; testId?: string }> = ({
   onClick,
   testId,
@@ -30,7 +30,7 @@ export const BackBrand: React.FC<{ onClick: () => void; testId?: string }> = ({
     type="button"
     data-testid={testId}
     onClick={onClick}
-    aria-label="Back to folders"
+    aria-label="Back to home"
     className="group inline-flex shrink-0 cursor-pointer items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f6f1e8]"
   >
     <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-[#f6f1e8] transition-colors duration-150 group-hover:border-[#ff7a1a] group-hover:text-[#ff7a1a]">

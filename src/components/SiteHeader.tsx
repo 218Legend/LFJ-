@@ -9,9 +9,10 @@ import { linkClick, useRoute } from '../utils/router';
 
 type NavLink = { label: string; to: string };
 
-// Sections live on the home page ("/#id"); Pricing is its own page.
+// Sections live on the home page ("/#id"); Websites and Pricing are their own pages.
 const LINKS: NavLink[] = [
-  { label: 'Work', to: '/#motion-sequence' },
+  { label: 'Content', to: '/#content' },
+  { label: 'Websites', to: '/websites' },
   { label: 'Cases', to: '/#cases' },
   { label: 'Process', to: '/#vsl-system' },
   { label: 'Pricing', to: '/pricing' },
@@ -34,7 +35,7 @@ export const SiteHeader: React.FC = () => {
     linkClick(event, to);
   };
 
-  const isActive = (to: string) => to === '/pricing' && route === '/pricing';
+  const isActive = (to: string) => to === route;
 
   return (
     <header

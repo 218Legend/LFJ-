@@ -13,7 +13,7 @@ import {
   type WebsiteCategory,
   type WebsitePlateSpec,
 } from '../utils/websitesChoreography';
-import type { OriginRectSnapshot } from './SocialMediaPageView';
+import type { OriginRectSnapshot } from '../utils/originRect';
 import {
   WEBSITE_HERO_IMAGES,
   WebsiteLightboxModal,
