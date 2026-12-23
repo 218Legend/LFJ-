@@ -15,7 +15,7 @@ export const AboutSection: React.FC<{ onNavigate: (id: string) => void }> = ({ o
       <figure className="md:col-span-6">
         <div className="overflow-hidden rounded-[20px] border border-white/10 bg-[#1d1915] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)]">
           <img
-            src="/images/lfj/about.jpg"
+            src="/images/lfj/about.webp"
             alt="Legend and Dylan, the founders of LFJ Marketing, working together at a laptop"
             loading="lazy"
             decoding="async"

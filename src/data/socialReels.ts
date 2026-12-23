@@ -16,43 +16,43 @@ export interface SocialReel {
 export const SOCIAL_REELS: SocialReel[] = [
   {
     "video": "/videos/reels/reel-01.mp4",
-    "poster": "/videos/reels/reel-01.jpg",
+    "poster": "/videos/reels/reel-01.webp",
     "client": "Wilson's Barbershop",
     "views": "10.9K"
   },
   {
     "video": "/videos/reels/reel-02.mp4",
-    "poster": "/videos/reels/reel-02.jpg",
+    "poster": "/videos/reels/reel-02.webp",
     "client": "Wilson's Barbershop",
     "views": "5.3K"
   },
   {
     "video": "/videos/reels/reel-03.mp4",
-    "poster": "/videos/reels/reel-03.jpg",
+    "poster": "/videos/reels/reel-03.webp",
     "client": "Wilson's Barbershop",
     "views": "3.4K"
   },
   {
     "video": "/videos/reels/reel-04.mp4",
-    "poster": "/videos/reels/reel-04.jpg",
+    "poster": "/videos/reels/reel-04.webp",
     "client": "Wilson's Barbershop",
     "views": "3.4K"
   },
   {
     "video": "/videos/reels/reel-05.mp4",
-    "poster": "/videos/reels/reel-05.jpg",
+    "poster": "/videos/reels/reel-05.webp",
     "client": "Wilson's Barbershop",
     "views": "2.9K"
   },
   {
     "video": "/videos/reels/reel-06.mp4",
-    "poster": "/videos/reels/reel-06.jpg",
+    "poster": "/videos/reels/reel-06.webp",
     "client": "Wilson's Barbershop",
     "views": "2.9K"
   },
   {
     "video": "/videos/reels/reel-07.mp4",
-    "poster": "/videos/reels/reel-07.jpg",
+    "poster": "/videos/reels/reel-07.webp",
     "client": "Wilson's Barbershop",
     "views": "2.9K"
   }

@@ -162,6 +162,8 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
                   src={proof.stillImage}
                   alt={proof.stillAlt}
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </div>

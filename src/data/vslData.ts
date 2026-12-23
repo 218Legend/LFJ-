@@ -83,7 +83,7 @@ export const VSL_CHAPTERS: VslChapter[] = [
     captionLine:
       '“A six-person director-and-DP unit shooting 35mm film and still plates together delivers theatrical authority without agency bloat.”',
     sceneLabel: 'Chapter 03 · Atelier Drapery · Super 16mm / 35mm',
-    stillImage: '/images/lfj/behind-the-scenes.jpg', // LFJ asset from lfjmarketing.com
+    stillImage: '/images/lfj/behind-the-scenes.webp', // LFJ asset from lfjmarketing.com
     stillAlt: 'Sculptural wool garment framed under raw khadi drapery in skylight',
   },
   {
@@ -97,7 +97,7 @@ export const VSL_CHAPTERS: VslChapter[] = [
     captionLine:
       '“Four weeks from initial briefing to final 4K theatrical master, vertical social cuts, and 40 archival print plates—ready for launch.”',
     sceneLabel: 'Chapter 04 · Salt Meridian · 2.39:1 Final Grade',
-    stillImage: '/images/lfj/about.jpg', // LFJ asset from lfjmarketing.com
+    stillImage: '/images/lfj/about.webp', // LFJ asset from lfjmarketing.com
     stillAlt: 'Minimalist silhouette mirrored across coastal salt pans at first light',
   },
 ];
@@ -130,7 +130,7 @@ export const VSL_CASE_PROOFS: VslCaseProof[] = [
     body:
       'A bar and grill with ribs, cold beer and live music. The site opens on video of the bar on a busy night, with menus, the weekly line-up and group bookings that work well on a phone.',
     link: { label: 'See it live', href: 'https://longhorn-brown.vercel.app' },
-    stillImage: '/images/lfj/case-longhorn-site.jpg',
+    stillImage: '/images/lfj/case-longhorn-site.webp',
     stillAlt: 'The Longhorn Bar & Grill website we built',
   },
   {
@@ -143,7 +143,7 @@ export const VSL_CASE_PROOFS: VslCaseProof[] = [
     quote: '“These guys are really amazing, it’s always fun to work with them.”',
     author: 'Lloyd Wilson',
     role: "Wilson's Barbershop",
-    stillImage: '/images/lfj/behind-the-scenes.jpg',
+    stillImage: '/images/lfj/behind-the-scenes.webp',
     stillAlt: "Filming a reel inside Wilson's Barbershop",
   },
 ];

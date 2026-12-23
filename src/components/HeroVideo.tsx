@@ -64,7 +64,7 @@ export const HeroVideo: React.FC<{ reducedMotion: boolean }> = ({ reducedMotion 
         ref={ref}
         className="absolute inset-0 h-full w-full object-cover"
         style={{ objectPosition: '50% 40%', filter: 'saturate(0.9) contrast(1.06)' }}
-        poster="/videos/hero-poster.jpg"
+        poster="/videos/hero-poster.webp"
         muted
         loop
         playsInline
@@ -73,6 +73,8 @@ export const HeroVideo: React.FC<{ reducedMotion: boolean }> = ({ reducedMotion 
         tabIndex={-1}
         disablePictureInPicture
       >
+        {/* Phones and small windows get a lighter copy; the browser uses the first match. */}
+        <source src="/videos/hero-small.mp4" type="video/mp4" media={`${MOTION_OK} and (max-width: 900px)`} />
         <source src="/videos/hero.mp4" type="video/mp4" media={MOTION_OK} />
       </video>
       {/* Same dim as lfjmarketing.com: dark at the top for the header, dark at the

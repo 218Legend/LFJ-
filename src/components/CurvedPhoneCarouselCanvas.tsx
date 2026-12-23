@@ -314,7 +314,6 @@ export const CurvedPhoneCarouselCanvas: React.FC<CurvedPhoneCarouselCanvasProps>
       if (!card.poster) return null;
       const img = new Image();
       img.decoding = 'async';
-      img.src = card.poster;
       img.onload = () => {
         texturesRef.current = null; // rebuild with the poster
         if (lastStateRef.current) drawFrame(lastStateRef.current);
@@ -334,6 +333,43 @@ export const CurvedPhoneCarouselCanvas: React.FC<CurvedPhoneCarouselCanvasProps>
       v.src = card.video;
       return v;
     });
+    // Posters and reels wait until the visitor scrolls near the carousel, so they never
+    // compete with the hero video for bandwidth. Off screen, the reel is paused.
+    let isNear = false;
+    let postersRequested = false;
+    const loadPosters = () => {
+      if (postersRequested) return;
+      postersRequested = true;
+      posters.forEach((img, i) => {
+        if (img && cards[i].poster) img.src = cards[i].poster as string;
+      });
+    };
+    const playActive = () => {
+      const v = activeVideoIdx >= 0 ? videos[activeVideoIdx] : null;
+      if (!v || !isNear) return;
+      if (v.preload !== 'auto') v.preload = 'auto';
+      v.play().catch(() => {});
+    };
+    const nearObserver = new IntersectionObserver(
+      ([entry]) => {
+        isNear = entry.isIntersecting;
+        if (isNear) {
+          loadPosters();
+          playActive();
+        } else if (activeVideoIdx >= 0) videos[activeVideoIdx]?.pause();
+      },
+      { rootMargin: '150px 0px' }
+    );
+    if (canvasRef.current) nearObserver.observe(canvasRef.current);
+    const posterTimer = window.setTimeout(loadPosters, 4000);
+    // Once the hero video and the pictures are in, fetch the first reel ahead of time.
+    const warmUp = () => {
+      loadPosters();
+      const v = videos[Math.max(activeVideoIdx, 0)];
+      if (v && v.preload !== 'auto') v.preload = 'auto';
+    };
+    window.addEventListener('lfj:pictures-ready', warmUp);
+
     let activeVideoIdx = -1;
     let videoRaf = 0;
     let lastVideoPaint = 0;
@@ -342,11 +378,7 @@ export const CurvedPhoneCarouselCanvas: React.FC<CurvedPhoneCarouselCanvasProps>
       if (idx === activeVideoIdx) return;
       if (activeVideoIdx >= 0) videos[activeVideoIdx]?.pause();
       activeVideoIdx = videos[idx] ? idx : -1;
-      const v = activeVideoIdx >= 0 ? videos[activeVideoIdx] : null;
-      if (v) {
-        if (v.preload !== 'auto') v.preload = 'auto';
-        v.play().catch(() => {});
-      }
+      playActive();
     };
 
     // While the centred reel plays, repaint its card ~30 times a second.
@@ -552,6 +584,9 @@ export const CurvedPhoneCarouselCanvas: React.FC<CurvedPhoneCarouselCanvasProps>
       observer?.disconnect();
       renderTriggerRef.current = null;
       window.cancelAnimationFrame(videoRaf);
+      window.clearTimeout(posterTimer);
+      nearObserver.disconnect();
+      window.removeEventListener('lfj:pictures-ready', warmUp);
       videos.forEach((v) => {
         if (!v) return;
         v.pause();

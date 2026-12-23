@@ -10,6 +10,7 @@ import { HeroVideo } from './components/HeroVideo';
 import { PricingPage } from './components/PricingPage';
 import { navigate, scrollToHash, useRoute } from './utils/router';
 import { useScrollReveal } from './utils/useScrollReveal';
+import { useWarmImages } from './utils/useWarmImages';
 import { ContentShowcase } from './components/ContentShowcase';
 import { VslPageSection } from './components/VslPageSection';
 import { ARTIST_PROFILE } from './data/portfolioData';
@@ -37,6 +38,9 @@ export default function App() {
 
   // Soft fade-and-rise as home page sections scroll into view.
   useScrollReveal(route === '/');
+
+  // Fetch the pictures further down once the top video has loaded, so scrolling never catches them loading.
+  useWarmImages(route === '/');
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');

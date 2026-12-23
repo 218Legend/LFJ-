@@ -5,6 +5,68 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/services",
+      "destination": "/#content",
+      "permanent": false
+    },
+    {
+      "source": "/work",
+      "destination": "/#content",
+      "permanent": false
+    },
+    {
+      "source": "/cases",
+      "destination": "/#cases",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/#about",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "destination": "/#vsl-apply",
+      "permanent": false
+    },
+    {
+      "source": "/nl/diensten",
+      "destination": "/#content",
+      "permanent": false
+    },
+    {
+      "source": "/nl/werk",
+      "destination": "/#content",
+      "permanent": false
+    },
+    {
+      "source": "/nl/cases",
+      "destination": "/#cases",
+      "permanent": false
+    },
+    {
+      "source": "/nl/prijzen",
+      "destination": "/pricing",
+      "permanent": false
+    },
+    {
+      "source": "/nl/over-ons",
+      "destination": "/#about",
+      "permanent": false
+    },
+    {
+      "source": "/nl/contact",
+      "destination": "/#vsl-apply",
+      "permanent": false
+    },
+    {
+      "source": "/nl",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

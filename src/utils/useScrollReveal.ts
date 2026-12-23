@@ -12,8 +12,8 @@ import { useEffect } from 'react';
  * - Styles are inline and removed once the block has settled, so its own hover
  *   transitions keep working afterwards.
  */
-const DURATION_MS = 1100;
-const STAGGER_MS = 130;
+const DURATION_MS = 800;
+const STAGGER_MS = 80;
 const MAX_STAGGER_STEPS = 6;
 const RISE_PX = 48;
 const EASE = 'cubic-bezier(0.33, 1, 0.68, 1)';
@@ -74,7 +74,7 @@ export function useScrollReveal(enabled: boolean) {
           timers.push(window.setTimeout(() => clear(el), DURATION_MS + delay + 60));
         });
       },
-      { threshold: 0, rootMargin: '0px 0px -18% 0px' }
+      { threshold: 0, rootMargin: '0px 0px -6% 0px' }
     );
 
     pending.forEach((el) => observer.observe(el));

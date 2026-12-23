@@ -9,20 +9,20 @@ import {
   Smartphone,
   X,
 } from 'lucide-react';
-import solenHeroImg from '../assets/images/website_solen_arch_1797789426548.jpg';
-import varmaHeroImg from '../assets/images/website_atelier_varma_1797789430344.jpg';
-import bocadoHeroImg from '../assets/images/website_bocado_table_1797789428365.jpg';
-import monographHeroImg from '../assets/images/website_monograph_04_1797792923668.jpg';
-import komaHeroImg from '../assets/images/website_koma_objects_1797789429812.jpg';
-import madridHeroImg from '../assets/images/website_casa_madrid_1797792894027.jpg';
-import mikaHeroImg from '../assets/images/website_mika_silk_1797792895415.jpg';
-import haldenHeroImg from '../assets/images/website_halden_living_1797792892629.jpg';
-import velaHeroImg from '../assets/images/website_vela_press_1797792923191.jpg';
-import noriHeroImg from '../assets/images/website_nori_bistro_1797792896508.jpg';
-import kenshoHeroImg from '../assets/images/website_kensho_wear_1797792923521.jpg';
-import cinderHeroImg from '../assets/images/website_cinder_journal_1797792923900.jpg';
-import ondaHeroImg from '../assets/images/website_onda_roast_1797792896467.jpg';
-import soraHeroImg from '../assets/images/website_sora_form_1797792896335.jpg';
+import solenHeroImg from '../assets/images/website_solen_arch_1797789426548.webp';
+import varmaHeroImg from '../assets/images/website_atelier_varma_1797789430344.webp';
+import bocadoHeroImg from '../assets/images/website_bocado_table_1797789428365.webp';
+import monographHeroImg from '../assets/images/website_monograph_04_1797792923668.webp';
+import komaHeroImg from '../assets/images/website_koma_objects_1797789429812.webp';
+import madridHeroImg from '../assets/images/website_casa_madrid_1797792894027.webp';
+import mikaHeroImg from '../assets/images/website_mika_silk_1797792895415.webp';
+import haldenHeroImg from '../assets/images/website_halden_living_1797792892629.webp';
+import velaHeroImg from '../assets/images/website_vela_press_1797792923191.webp';
+import noriHeroImg from '../assets/images/website_nori_bistro_1797792896508.webp';
+import kenshoHeroImg from '../assets/images/website_kensho_wear_1797792923521.webp';
+import cinderHeroImg from '../assets/images/website_cinder_journal_1797792923900.webp';
+import ondaHeroImg from '../assets/images/website_onda_roast_1797792896467.webp';
+import soraHeroImg from '../assets/images/website_sora_form_1797792896335.webp';
 import {
   WEBSITE_CATEGORIES,
   WEBSITE_PLATES,
@@ -48,20 +48,20 @@ export const WEBSITE_HERO_IMAGES: Record<WebsiteHeroImageKey, string> = {
   cinder: cinderHeroImg,
   onda: ondaHeroImg,
   sora: soraHeroImg,
-  bouwmaxim: '/images/work/bouwmaxim-desktop.jpg',
-  longhorn: '/images/work/longhorn-desktop.jpg',
+  bouwmaxim: '/images/work/bouwmaxim-desktop.webp',
+  longhorn: '/images/work/longhorn-desktop.webp',
 };
 
 // Phone screenshots, shown when the live preview is switched to mobile.
 const WEBSITE_MOBILE_IMAGES: Partial<Record<WebsiteHeroImageKey, string>> = {
-  bouwmaxim: '/images/work/bouwmaxim-mobile.jpg',
-  longhorn: '/images/work/longhorn-mobile.jpg',
+  bouwmaxim: '/images/work/bouwmaxim-mobile.webp',
+  longhorn: '/images/work/longhorn-mobile.webp',
 };
 
 type DevicePreviewMode = 'desktop' | 'mobile';
 type SpecimenTab = 'overview' | 'deliverables' | 'outcome';
 
-const SPRINT_PHASES = [
+export const SPRINT_PHASES = [
   {
     number: '01.',
     window: 'Step 1',

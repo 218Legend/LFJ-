@@ -150,11 +150,11 @@ export const HowWeWork: React.FC<{ reducedMotion: boolean }> = ({ reducedMotion 
             <span className="hw-underline">
               3 hours
               <Mark box="0 0 600 40" d="M6 22C140 6 380 8 594 14C430 16 250 22 120 32" width={13} white />
-            </span>
+            </span>{' '}
             <br />
-            of filming.
+            of filming.{' '}
             <br />
-            A month
+            A month{' '}
             <br />
             of content.
           </h2>
