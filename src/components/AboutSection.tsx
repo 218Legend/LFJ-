@@ -11,7 +11,7 @@ export const AboutSection: React.FC<{ onNavigate: (id: string) => void }> = ({ o
     aria-label="About us"
     className="mx-auto max-w-[1200px] px-5 pb-20 pt-16 md:px-8 md:pb-24 md:pt-24"
   >
-    <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-14">
+    <div data-reveal-children className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-14">
       <figure className="md:col-span-6">
         <div className="overflow-hidden rounded-[20px] border border-white/10 bg-[#1d1915] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)]">
           <img
@@ -40,8 +40,8 @@ export const AboutSection: React.FC<{ onNavigate: (id: string) => void }> = ({ o
         <div className="font-portfolio-display mt-6 max-w-[46ch] space-y-4 text-[15px] leading-relaxed text-[#b3aa9c] md:text-base">
           <p>
             LFJ Marketing is deliberately small, founded by Legend and Dylan. You work
-            directly with the people who write the scripts, shoot the videos, build the
-            sites and run the ads, not with layers of account managers.
+            directly with the people who write the scripts, shoot the videos and build the
+            sites, not with layers of account managers.
           </p>
           <p>
             That means fewer clients, faster turnarounds, and work that sounds like you

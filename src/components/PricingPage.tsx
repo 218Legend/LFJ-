@@ -98,18 +98,18 @@ export const PricingPage: React.FC = () => {
           ))}
         </div>
 
-        {/* Websites & ads + add-ons */}
+        {/* Websites + add-ons */}
         <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-12">
           <article className="flex flex-col justify-between rounded-[20px] border border-white/10 bg-[#1b1713] p-7 md:col-span-5">
             <div>
               <h2 className="font-typewriter text-[12px] font-bold tracking-[0.06em] uppercase">
-                Websites &amp; ads
+                Websites
               </h2>
               <p className="font-portfolio-display mt-4 text-[22px] leading-snug font-medium tracking-[-0.02em]">
                 Priced per project.
               </p>
               <p className="font-portfolio-display mt-2 text-[15px] leading-relaxed text-[#b3aa9c]">
-                A new website or an ad campaign depends on what you need. We scope it with
+                The price of a new website depends on what you need. We scope it with
                 you on a free strategy call.
               </p>
             </div>

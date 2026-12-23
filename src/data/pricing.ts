@@ -59,8 +59,8 @@ export const PRICING_FAQ: { q: string; a: string }[] = [
     a: 'Starter for a first consistent presence, Growth for a steady flow of leads, Studio + AI if you want video, AI visibility and automation together. Not sure? The strategy call is free.',
   },
   {
-    q: 'What about a website or ads?',
-    a: 'Websites and ad campaigns are priced per project, depending on what you need. We scope it with you on the free strategy call.',
+    q: 'What about a website?',
+    a: 'Websites are priced per project, depending on what you need. We scope it with you on the free strategy call.',
   },
   {
     q: 'How many revisions are included?',

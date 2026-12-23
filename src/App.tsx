@@ -9,6 +9,7 @@ import { SiteHeader } from './components/SiteHeader';
 import { HeroVideo } from './components/HeroVideo';
 import { PricingPage } from './components/PricingPage';
 import { navigate, scrollToHash, useRoute } from './utils/router';
+import { useScrollReveal } from './utils/useScrollReveal';
 import { ContentShowcase } from './components/ContentShowcase';
 import { VslPageSection } from './components/VslPageSection';
 import { ARTIST_PROFILE } from './data/portfolioData';
@@ -33,6 +34,9 @@ export default function App() {
   const route = useRoute();
   const [opticalShift, setOpticalShift] = useState<OpticalShift>(ZERO_SHIFT);
   const [reducedMotion, setReducedMotion] = useState(false);
+
+  // Soft fade-and-rise as home page sections scroll into view.
+  useScrollReveal(route === '/');
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -14,7 +14,7 @@ const LINKS: NavLink[] = [
   { label: 'Content', to: '/#content' },
   { label: 'Websites', to: '/websites' },
   { label: 'Cases', to: '/#cases' },
-  { label: 'Process', to: '/#vsl-system' },
+  { label: 'How we work', to: '/#how-we-work' },
   { label: 'Pricing', to: '/pricing' },
 ];
 
@@ -41,7 +41,7 @@ export const SiteHeader: React.FC = () => {
     <header
       className={`font-lfj fixed inset-x-0 top-0 z-[45] border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
         scrolled || menuOpen || route !== '/'
-          ? 'border-white/10 bg-[rgba(21,18,15,0.72)] backdrop-blur-[14px]'
+          ? 'border-white/10 bg-[rgba(21,18,15,0.93)] backdrop-blur-[14px]'
           : 'border-transparent bg-transparent'
       }`}
     >

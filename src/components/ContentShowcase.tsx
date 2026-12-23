@@ -312,7 +312,7 @@ export const ContentShowcase: React.FC<ContentShowcaseProps> = ({ reducedMotion 
       {/* Old links to "/#motion-sequence" still land here */}
       <span id="motion-sequence" className="absolute top-0" aria-hidden="true" />
 
-      <div className="mx-auto max-w-[780px] px-5 text-center md:px-8">
+      <div data-reveal className="mx-auto max-w-[780px] px-5 text-center md:px-8">
         <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
           Content creation
         </p>
@@ -327,6 +327,7 @@ export const ContentShowcase: React.FC<ContentShowcaseProps> = ({ reducedMotion 
       {/* Curved phone carousel */}
       <div
         ref={carouselStageRef}
+        data-reveal
         role="region"
         aria-roledescription="carousel"
         aria-label="Client reels, use left and right arrow keys to browse"
@@ -373,7 +374,7 @@ export const ContentShowcase: React.FC<ContentShowcaseProps> = ({ reducedMotion 
         </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-center gap-3">
+      <div data-reveal className="mt-4 flex items-center justify-center gap-3">
         <button
           type="button"
           onClick={() => stepCarouselByCard(1)}
@@ -397,7 +398,7 @@ export const ContentShowcase: React.FC<ContentShowcaseProps> = ({ reducedMotion 
 
       {/* Plain grid of the same reels */}
       <div className="mx-auto mt-24 max-w-[1200px] px-5 md:mt-32 md:px-8">
-        <div className="flex flex-col gap-3 border-t border-[#f6f1e8]/12 pt-10 md:flex-row md:items-end md:justify-between">
+        <div data-reveal className="flex flex-col gap-3 border-t border-[#f6f1e8]/12 pt-10 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
               Examples
@@ -411,7 +412,7 @@ export const ContentShowcase: React.FC<ContentShowcaseProps> = ({ reducedMotion 
           </p>
         </div>
 
-        <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
+        <ul data-reveal-children className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
           {SOCIAL_REELS.map((reel, i) => (
             <li
               key={reel.video}

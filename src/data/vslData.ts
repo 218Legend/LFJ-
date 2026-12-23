@@ -13,16 +13,6 @@ export interface VslChapter {
   stillAlt: string;
 }
 
-export interface VslSprintStage {
-  number: string;
-  days: string;
-  title: string;
-  summary: string;
-  deliverables: string[];
-  surface: 'paper' | 'charcoal' | 'stone' | 'clay';
-  colSpanClass: string;
-}
-
 export interface VslOutcomeMetric {
   value: string;
   label: string;
@@ -116,50 +106,6 @@ export const VSL_CHAPTERS: VslChapter[] = [
 // LFJ Marketing content (taken from LFJ's own copy on lfjmarketing.com)
 // ---------------------------------------------------------------------------
 
-/** "How it works": the four steps. */
-export const VSL_SPRINT_STAGES: VslSprintStage[] = [
-  {
-    number: '01.',
-    days: 'Free · 30 min',
-    title: 'Strategy call',
-    summary:
-      'Thirty minutes. We look at your channel, your offer and where the gap is. Free, and you leave with a plan either way.',
-    deliverables: ['Your channel and offer', 'Where the gap is', 'A plan, either way'],
-    surface: 'paper',
-    colSpanClass: 'lg:col-span-7',
-  },
-  {
-    number: '02.',
-    days: '90 days ahead',
-    title: 'Content roadmap',
-    summary:
-      'We map your pillars, formats and hooks into a 90-day roadmap, so every shoot day has a reason to exist.',
-    deliverables: ['Content pillars', 'Formats and hooks', '90-day roadmap'],
-    surface: 'charcoal',
-    colSpanClass: 'lg:col-span-5',
-  },
-  {
-    number: '03.',
-    days: 'Within 72 hours',
-    title: 'Shoot & edit',
-    summary:
-      'One shoot day a month feeds weeks of content. Edited, captioned and delivered within 72 hours.',
-    deliverables: ['One shoot day a month', 'Edit and captions', 'Delivered within 72 hours'],
-    surface: 'stone',
-    colSpanClass: 'lg:col-span-5',
-  },
-  {
-    number: '04.',
-    days: 'Every month',
-    title: 'Publish & refine',
-    summary:
-      'We publish, watch retention, and feed what worked straight back into next month’s scripts.',
-    deliverables: ['Publishing', 'Retention tracking', 'Learnings into next month'],
-    surface: 'clay',
-    colSpanClass: 'lg:col-span-7',
-  },
-];
-
 /** "Results": numbers from LFJ's own site. */
 export const VSL_OUTCOME_METRICS: VslOutcomeMetric[] = [
   {
@@ -170,11 +116,6 @@ export const VSL_OUTCOME_METRICS: VslOutcomeMetric[] = [
   {
     value: '9.9x',
     label: 'Return on retainer for our top-performing account',
-    context: '',
-  },
-  {
-    value: '24h',
-    label: 'From shoot day to published, edited and captioned',
     context: '',
   },
 ];
@@ -245,7 +186,6 @@ export const VSL_CALL_SLOTS = [
 export const VSL_SCOPE_OPTIONS = [
   'Short-form video & social',
   'A website',
-  'Ads',
   'Not sure yet',
 ];
 

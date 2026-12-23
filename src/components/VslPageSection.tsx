@@ -7,61 +7,14 @@ import {
   VSL_FAQ_ITEMS,
   VSL_OUTCOME_METRICS,
   VSL_SCOPE_OPTIONS,
-  VSL_SPRINT_STAGES,
-  VslSprintStage,
 } from '../data/vslData';
 import { validateVslApplication } from '../utils/vslLogic';
 import { AboutSection } from './AboutSection';
+import { HowWeWork } from './HowWeWork';
 import { SiteFooter } from './SiteFooter';
 
 interface VslPageSectionProps {
   reducedMotion: boolean;
-}
-
-function getStageSurfaceClasses(surface: VslSprintStage['surface']): {
-  window: string;
-  titlebar: string;
-  muted: string;
-  divider: string;
-} {
-  switch (surface) {
-    case 'charcoal':
-      // Dull muted slate-indigo frosted glass (inspired by dusty blue iMac & dark macOS glass)
-      return {
-        window:
-          'border-white/10 bg-[#26211c]/90 text-[#f6f1e8] ring-1 ring-white/5 shadow-[0_24px_50px_-18px_rgba(0,0,0,0.6)]',
-        titlebar: 'border-white/12 bg-[#606a7c]/40',
-        muted: 'text-[#b3aa9c]',
-        divider: 'border-white/14',
-      };
-    case 'stone':
-      // Dull muted dusty blush-rose frosted glass (inspired by soft dusty pink iMac)
-      return {
-        window:
-          'border-white/10 bg-[#2a2220]/90 text-[#f6f1e8] ring-1 ring-white/5 shadow-[0_24px_50px_-18px_rgba(0,0,0,0.6)]',
-        titlebar: 'border-white/10 bg-white/[0.04]',
-        muted: 'text-[#b3aa9c]',
-        divider: 'border-white/10',
-      };
-    case 'clay':
-      // Dull muted sea-mist silver frosted glass (inspired by soft silver/aqua-mist anodized finish)
-      return {
-        window:
-          'border-white/10 bg-[#1f2524]/90 text-[#f6f1e8] ring-1 ring-white/5 shadow-[0_24px_50px_-18px_rgba(0,0,0,0.6)]',
-        titlebar: 'border-white/10 bg-white/[0.04]',
-        muted: 'text-[#b3aa9c]',
-        divider: 'border-white/10',
-      };
-    default:
-      // Dull muted sage-citron frosted glass (inspired by soft muted olive-yellow iMac)
-      return {
-        window:
-          'border-white/10 bg-[#24241c]/90 text-[#f6f1e8] ring-1 ring-white/5 shadow-[0_24px_50px_-18px_rgba(0,0,0,0.6)]',
-        titlebar: 'border-white/10 bg-white/[0.04]',
-        muted: 'text-[#b3aa9c]',
-        divider: 'border-white/10',
-      };
-  }
 }
 
 export const VslPageSection: React.FC<VslPageSectionProps> = ({
@@ -157,129 +110,8 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
       {/* 1. ABOUT US (replaces the video briefing until there is a VSL) */}
       <AboutSection onNavigate={scrollToSection} />
 
-      {/* 2. MECHANISM — THE 28-DAY DIRECTION SYSTEM (Asymmetric Bento Grid) */}
-      <section
-        id="vsl-system"
-        aria-label="The 28-day direction system"
-        className="mx-auto max-w-[1200px] border-t border-[#f6f1e8]/12 px-5 py-20 md:px-8 md:py-24"
-      >
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-7">
-            <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c]">
-              How it works
-            </p>
-            <h2 className="font-portfolio-display mt-3 text-[clamp(1.85rem,3.2vw,2.85rem)] leading-[1.08] font-medium tracking-[-0.03em] text-[#f6f1e8] [text-wrap:balance]">
-              Four steps, no mystery.
-            </h2>
-          </div>
-          <p className="font-portfolio-display text-sm leading-relaxed text-[#b3aa9c] md:col-span-5 md:text-base">
-            One shoot day is planned around the roadmap, so it fills weeks of
-            posts instead of a single video.
-          </p>
-        </div>
-
-        {/* Translucent macOS-style Frosted Window Grid over Soft Atmospheric Backdrop */}
-        <div className="relative mt-12">
-          {/* Subtle dull diffused ambient wash + hairline grid so window transparency reads softly */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-3 -inset-y-4 overflow-hidden rounded-3xl sm:-inset-x-6 sm:-inset-y-6"
-          >
-            <div
-              className="absolute inset-0 opacity-[0.26]"
-              style={{
-                backgroundImage:
-                  'linear-gradient(to right, rgba(18,18,16,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(18,18,16,0.08) 1px, transparent 1px)',
-                backgroundSize: '42px 42px',
-              }}
-            />
-            <div
-              className="absolute -left-12 -top-10 h-72 w-72 rounded-full blur-3xl"
-              style={{ backgroundColor: 'rgba(198, 202, 160, 0.42)' }}
-            />
-            <div
-              className="absolute -right-8 top-6 h-80 w-80 rounded-full blur-3xl"
-              style={{ backgroundColor: 'rgba(146, 158, 178, 0.36)' }}
-            />
-            <div
-              className="absolute -bottom-10 left-[14%] h-72 w-72 rounded-full blur-3xl"
-              style={{ backgroundColor: 'rgba(210, 182, 182, 0.42)' }}
-            />
-            <div
-              className="absolute -bottom-8 right-[18%] h-72 w-80 rounded-full blur-3xl"
-              style={{ backgroundColor: 'rgba(176, 198, 196, 0.38)' }}
-            />
-          </div>
-
-          <div
-            data-testid="vsl-macos-window-grid"
-            className="relative z-10 grid grid-cols-1 gap-5 lg:grid-cols-12"
-          >
-            {VSL_SPRINT_STAGES.map((stage) => {
-              const tone = getStageSurfaceClasses(stage.surface);
-              return (
-                <article
-                  key={stage.number}
-                  data-testid={`vsl-macos-window-${stage.number.replace('.', '')}`}
-                  className={`flex flex-col overflow-hidden rounded-[20px] border backdrop-blur-xl backdrop-saturate-125 transition-transform duration-300 hover:-translate-y-0.5 ${tone.window} ${stage.colSpanClass}`}
-                >
-                  {/* macOS Translucent Window Titlebar with Softened Traffic-Light Controls */}
-                  <div
-                    className={`flex items-center justify-between gap-4 border-b px-4 py-3 sm:px-5 ${tone.titlebar}`}
-                  >
-                    <div
-                      aria-hidden="true"
-                      className="flex items-center gap-[7px]"
-                    >
-                      <span className="h-[11px] w-[11px] rounded-full bg-[#e36b61] ring-1 ring-inset ring-black/15 shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]" />
-                      <span className="h-[11px] w-[11px] rounded-full bg-[#e5ba50] ring-1 ring-inset ring-black/15 shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]" />
-                      <span className="h-[11px] w-[11px] rounded-full bg-[#62b967] ring-1 ring-inset ring-black/15 shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]" />
-                    </div>
-
-                    <div
-                      className={`font-typewriter flex items-center gap-2 text-[11px] font-bold tabular-nums ${tone.muted}`}
-                    >
-                      <span>{stage.number}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{stage.days}</span>
-                    </div>
-                  </div>
-
-                  {/* Window Content Body */}
-                  <div className="flex flex-1 flex-col justify-between p-6 md:p-7">
-                    <div>
-                      <h3 className="font-portfolio-display text-xl font-semibold tracking-[-0.02em] md:text-2xl">
-                        {stage.title}
-                      </h3>
-                      <p
-                        className={`font-portfolio-display mt-3 max-w-[54ch] text-sm leading-relaxed md:text-[15px] ${tone.muted}`}
-                      >
-                        {stage.summary}
-                      </p>
-                    </div>
-
-                    <ul
-                      className={`mt-7 space-y-2 border-t pt-4 ${tone.divider}`}
-                    >
-                      {stage.deliverables.map((item) => (
-                        <li
-                          key={item}
-                          className="font-typewriter flex items-baseline gap-2.5 text-xs"
-                        >
-                          <span aria-hidden="true" className={tone.muted}>
-                            —
-                          </span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* 2. HOW WE WORK (week 1 to week 4, follow one idea) */}
+      <HowWeWork reducedMotion={reducedMotion} />
 
       {/* 3. PROOF OF IMPACT — QUANTIFIED OUTCOMES & CASE STUDIES */}
       <section
@@ -287,7 +119,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
         aria-label="Results and case studies"
         className="mx-auto max-w-[1200px] border-t border-[#f6f1e8]/12 px-5 py-20 md:px-8 md:py-24"
       >
-        <div className="max-w-[680px]">
+        <div data-reveal className="max-w-[680px]">
           <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c]">
             Results
           </p>
@@ -297,7 +129,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
         </div>
 
         {/* Quantitative Metrics Strip (Tabular Numerals + Context) */}
-        <div className="mt-10 grid grid-cols-1 divide-y divide-[#f6f1e8]/12 border-y border-[#f6f1e8]/12 md:grid-cols-3 md:divide-x md:divide-y-0">
+        <div data-reveal-children className="mt-10 grid grid-cols-1 divide-y divide-[#f6f1e8]/12 border-y border-[#f6f1e8]/12 md:grid-cols-2 md:divide-x md:divide-y-0">
           {VSL_OUTCOME_METRICS.map((metric) => (
             <div
               key={metric.label}
@@ -319,7 +151,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
         </div>
 
         {/* Attributable Case Study Cards */}
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div data-reveal-children className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {VSL_CASE_PROOFS.map((proof) => (
             <article
               key={proof.id}
@@ -383,7 +215,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
         className="mx-auto max-w-[1200px] border-t border-[#f6f1e8]/12 px-5 py-20 md:px-8 md:py-24"
       >
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+          <div data-reveal className="lg:col-span-4">
             <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c]">
               Questions
             </p>
@@ -392,7 +224,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
             </h2>
           </div>
 
-          <div className="divide-y divide-[#f6f1e8]/14 border-y border-[#f6f1e8]/14 lg:col-span-8">
+          <div data-reveal-children className="divide-y divide-[#f6f1e8]/14 border-y border-[#f6f1e8]/14 lg:col-span-8">
             {VSL_FAQ_ITEMS.map((item) => {
               const isOpen = openFaqId === item.id;
               return (
@@ -433,7 +265,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
       >
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Call Expectations & Interactive Time-Slot Picker */}
-          <div className="space-y-7 lg:col-span-5">
+          <div data-reveal className="space-y-7 lg:col-span-5">
             <div>
               <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c]">
                 Free strategy call · 30 minutes
@@ -506,7 +338,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
           </div>
 
           {/* Right Column: Validated Production Call Application Card */}
-          <div className="rounded-xl border border-[#f6f1e8]/16 bg-[#1d1915] p-6 md:p-8 lg:col-span-7">
+          <div data-reveal className="rounded-xl border border-[#f6f1e8]/16 bg-[#1d1915] p-6 md:p-8 lg:col-span-7">
             {confirmedBrief ? (
               <div
                 data-testid="vsl-booking-confirmation"

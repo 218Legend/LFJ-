@@ -54,7 +54,7 @@ const pages = [
     url: `${site}/pricing`,
     title: 'Pricing | LFJ Marketing',
     description:
-      'Content packages from €1,200 a month: scripts, filming, editing and posting. Websites and ads are priced per project. Book a free strategy call.',
+      'Content packages from €1,200 a month: scripts, filming, editing and posting. Websites are priced per project. Book a free strategy call.',
   },
 ];
 
