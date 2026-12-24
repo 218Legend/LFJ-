@@ -6,6 +6,7 @@ import {
   computeNearestSnapTarget,
   computeRibbonSliceGeometry,
   stepDampedCarousel,
+  stepSpringCarousel,
   wrapTrackPosition,
   type CurvedCarouselConfig,
 } from './phonePassThrough';
@@ -145,4 +146,18 @@ test('bezel slot intensity peaks when a card crosses that specific bezel', () =>
   const glow = computeBezelSlotIntensity([-129, 20, 420], 258, 72);
   assert.equal(glow.left, 1);
   assert.equal(glow.right, 0);
+});
+
+test('stepSpringCarousel starts softly, never overshoots and settles exactly on the target', () => {
+  let x = 0;
+  let v = 0;
+  const seen: number[] = [];
+  for (let i = 0; i < 180; i++) {
+    ({ current: x, velocity: v } = stepSpringCarousel(x, 266, v, 1 / 60));
+    seen.push(x);
+  }
+  assert.ok(seen[0] < seen[1] - seen[0], 'first step is smaller than the second');
+  assert.ok(seen.every((value, i) => value <= 266 && (i === 0 || value >= seen[i - 1])));
+  assert.equal(x, 266);
+  assert.equal(v, 0);
 });

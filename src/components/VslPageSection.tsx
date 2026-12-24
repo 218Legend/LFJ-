@@ -120,10 +120,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
         className="mx-auto max-w-[1200px] border-t border-[#f6f1e8]/12 px-5 py-20 md:px-8 md:py-24"
       >
         <div data-reveal className="max-w-[680px]">
-          <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c]">
-            Results
-          </p>
-          <h2 className="font-portfolio-display mt-3 text-[clamp(1.85rem,3.2vw,2.75rem)] leading-[1.08] font-medium tracking-[-0.03em] text-[#f6f1e8] [text-wrap:balance]">
+          <h2 className="font-portfolio-display text-[clamp(1.85rem,3.2vw,2.75rem)] leading-[1.08] font-medium tracking-[-0.03em] text-[#f6f1e8] [text-wrap:balance]">
             Numbers a client cares about.
           </h2>
         </div>
@@ -218,10 +215,7 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
       >
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div data-reveal className="lg:col-span-4">
-            <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c]">
-              Questions
-            </p>
-            <h2 className="font-portfolio-display mt-3 text-2xl font-medium tracking-[-0.025em] text-[#f6f1e8] md:text-3xl">
+            <h2 className="font-portfolio-display text-2xl font-medium tracking-[-0.025em] text-[#f6f1e8] md:text-3xl">
               Good to know.
             </h2>
           </div>
@@ -269,14 +263,11 @@ export const VslPageSection: React.FC<VslPageSectionProps> = ({
           {/* Left Column: Call Expectations & Interactive Time-Slot Picker */}
           <div data-reveal className="space-y-7 lg:col-span-5">
             <div>
-              <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c]">
-                Free strategy call · 30 minutes
-              </p>
-              <h2 className="font-portfolio-display mt-3 text-[clamp(1.9rem,3.3vw,2.85rem)] leading-[1.08] font-medium tracking-[-0.03em] text-[#f6f1e8] [text-wrap:balance]">
+              <h2 className="font-portfolio-display text-[clamp(1.9rem,3.3vw,2.85rem)] leading-[1.08] font-medium tracking-[-0.03em] text-[#f6f1e8] [text-wrap:balance]">
                 Let’s make something worth watching.
               </h2>
               <p className="font-portfolio-display mt-3 text-sm leading-relaxed text-[#b3aa9c] md:text-base">
-                Tell us where things are stuck. Thirty minutes, no pitch deck. You
+                Tell us where things are stuck. Thirty minutes, free, no pitch deck. You
                 talk to Legend or Dylan, and you leave with a plan whether we work
                 together or not.
               </p>

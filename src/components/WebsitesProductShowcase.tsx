@@ -9,6 +9,8 @@ import {
   Smartphone,
   X,
 } from 'lucide-react';
+import { COMPANY } from '../data/legal';
+import { linkClick } from '../utils/router';
 import solenHeroImg from '../assets/images/website_solen_arch_1797789426548.webp';
 import varmaHeroImg from '../assets/images/website_atelier_varma_1797789430344.webp';
 import bocadoHeroImg from '../assets/images/website_bocado_table_1797789428365.webp';
@@ -648,10 +650,7 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
           {/* Section Editorial Header */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
-              <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#cac6be] uppercase">
-                Real client work · Live now
-              </p>
-              <h2 className="font-portfolio-display mt-3 text-[clamp(2rem,3.8vw,3.35rem)] leading-[1.05] font-medium tracking-[-0.035em] text-[#dfdbd2] [text-wrap:balance]">
+              <h2 className="font-portfolio-display text-[clamp(2rem,3.8vw,3.35rem)] leading-[1.05] font-medium tracking-[-0.035em] text-[#dfdbd2] [text-wrap:balance]">
                 Built to be used, not just admired in motion.
               </h2>
             </div>
@@ -854,10 +853,7 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
         <div className="mx-auto max-w-[1280px]">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-                Complete Archive · {filteredArchivePlates.length} of {REAL_WEBSITE_PLATES.length} Websites
-              </p>
-              <h2 className="font-portfolio-display mt-2.5 text-[clamp(1.85rem,3.4vw,3rem)] leading-[1.06] font-medium tracking-[-0.035em] text-[#f6f1e8] [text-wrap:balance]">
+              <h2 className="font-portfolio-display text-[clamp(1.85rem,3.4vw,3rem)] leading-[1.06] font-medium tracking-[-0.035em] text-[#f6f1e8] [text-wrap:balance]">
                 Every site we've built, live right now.
               </h2>
             </div>
@@ -1021,10 +1017,7 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
           {/* ======================================================================= */}
           <div className="mt-24 border-t border-[#f6f1e8]/14 pt-16">
             <div className="max-w-[680px]">
-              <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-                How we work
-              </p>
-              <h2 className="font-portfolio-display mt-2.5 text-[clamp(1.75rem,3vw,2.65rem)] leading-[1.08] font-medium tracking-[-0.03em] text-[#f6f1e8] [text-wrap:balance]">
+              <h2 className="font-portfolio-display text-[clamp(1.75rem,3vw,2.65rem)] leading-[1.08] font-medium tracking-[-0.03em] text-[#f6f1e8] [text-wrap:balance]">
                 From first call to a live site.
               </h2>
             </div>
@@ -1071,10 +1064,7 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
             className="mt-24 grid grid-cols-1 gap-10 border-t border-[#f6f1e8]/14 pt-16 lg:grid-cols-12"
           >
             <div className="lg:col-span-5">
-              <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-                Start a website
-              </p>
-              <h2 className="font-portfolio-display mt-2.5 text-[clamp(1.8rem,3.2vw,2.8rem)] leading-[1.07] font-medium tracking-[-0.03em] text-[#f6f1e8] [text-wrap:balance]">
+              <h2 className="font-portfolio-display text-[clamp(1.8rem,3.2vw,2.8rem)] leading-[1.07] font-medium tracking-[-0.03em] text-[#f6f1e8] [text-wrap:balance]">
                 Ready to build a site people actually stay on?
               </h2>
               <p className="font-portfolio-display mt-3 text-sm leading-relaxed text-[#b3aa9c]">
@@ -1222,7 +1212,7 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
             className="font-typewriter inline-flex min-h-[42px] cursor-pointer items-center gap-2 text-xs font-bold tracking-[0.03em] text-[#dfdbd2] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfdbd2]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Back to folders</span>
+            <span>Back to home</span>
           </button>
 
           <button
@@ -1233,6 +1223,11 @@ export const WebsitesProductShowcase: React.FC<WebsitesProductShowcaseProps> = (
             <span>Replay the animation</span>
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
+        </div>
+        <div className="font-lfj mx-auto flex max-w-[1280px] flex-wrap gap-x-5 gap-y-2 px-5 pb-8 text-[13px] text-[#b3aa9c] sm:px-8">
+          <span>LFJ Marketing · KVK {COMPANY.kvk}</span>
+          <a href="/terms" onClick={(e) => linkClick(e, '/terms')} className="hover:text-[#f6f1e8]">Terms</a>
+          <a href="/privacy" onClick={(e) => linkClick(e, '/privacy')} className="hover:text-[#f6f1e8]">Privacy</a>
         </div>
       </footer>
     </div>

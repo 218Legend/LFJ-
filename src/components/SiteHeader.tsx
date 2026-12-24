@@ -45,7 +45,7 @@ export const SiteHeader: React.FC = () => {
           : 'border-transparent bg-transparent'
       }`}
     >
-      <div className="mx-auto flex h-[72px] w-[min(1180px,calc(100%-40px))] items-center justify-between gap-6">
+      <div className="mx-auto flex h-[72px] w-[min(1180px,calc(100%-40px))] items-center justify-between gap-3 sm:gap-6">
         <a
           href="/"
           onClick={(e) => {
@@ -61,7 +61,7 @@ export const SiteHeader: React.FC = () => {
           className="whitespace-nowrap text-[18px] font-bold tracking-[-0.02em] text-[#f6f1e8] no-underline"
         >
           LFJ<span className="text-[#ff7a1a]">.</span>
-          <span className="ml-1.5 font-normal text-[#b3aa9c]">Marketing</span>
+          <span className="ml-1.5 font-normal text-[#b3aa9c] max-[374px]:hidden">Marketing</span>
         </a>
 
         <nav aria-label="Main" className="hidden gap-[30px] lg:flex">
@@ -72,7 +72,7 @@ export const SiteHeader: React.FC = () => {
               onClick={(e) => go(e, link.to)}
               aria-current={isActive(link.to) ? 'page' : undefined}
               className={`text-[15px] no-underline transition-colors duration-150 hover:text-[#f6f1e8] ${
-                isActive(link.to) ? 'text-[#f6f1e8]' : 'text-[#b3aa9c]'
+                isActive(link.to) || (route === '/' && !scrolled) ? 'text-[#f6f1e8]' : 'text-[#b3aa9c]'
               }`}
             >
               {link.label}
@@ -80,7 +80,7 @@ export const SiteHeader: React.FC = () => {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <a
             href="/#vsl-apply"
             onClick={(e) => go(e, '/#vsl-apply')}
@@ -90,21 +90,11 @@ export const SiteHeader: React.FC = () => {
           </a>
           <button
             type="button"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
-            className="flex h-10 w-10 flex-col items-center justify-center gap-[6px] lg:hidden"
+            className="min-h-10 rounded-full border border-[#f6f1e8]/45 px-4 text-[14px] font-semibold text-[#f6f1e8] transition-colors duration-150 hover:border-[#f6f1e8] lg:hidden"
           >
-            <span
-              className={`block h-[1.5px] w-5 bg-[#f6f1e8] transition-transform duration-200 ${
-                menuOpen ? 'translate-y-[3.75px] rotate-45' : ''
-              }`}
-            />
-            <span
-              className={`block h-[1.5px] w-5 bg-[#f6f1e8] transition-transform duration-200 ${
-                menuOpen ? '-translate-y-[3.75px] -rotate-45' : ''
-              }`}
-            />
+            {menuOpen ? 'Close' : 'Menu'}
           </button>
         </div>
       </div>

@@ -30,10 +30,7 @@ export const PricingPage: React.FC = () => {
       <main className="mx-auto w-[min(1180px,calc(100%-40px))] pb-24 pt-[136px] md:pt-[160px]">
         {/* Intro */}
         <div className="max-w-[720px]">
-          <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-            Packages
-          </p>
-          <h1 className="font-portfolio-display mt-3 text-[clamp(2.4rem,5vw,4rem)] leading-[1.02] font-medium tracking-[-0.04em]">
+          <h1 className="font-portfolio-display text-[clamp(2.4rem,5vw,4rem)] leading-[1.02] font-medium tracking-[-0.04em]">
             Straight{' '}
             <span className="font-editorial-serif font-normal italic tracking-[-0.01em]">pricing</span>.
           </h1>
@@ -54,7 +51,7 @@ export const PricingPage: React.FC = () => {
               }`}
             >
               <div className="flex items-center justify-between gap-3">
-                <h2 className="font-typewriter text-[12px] font-bold tracking-[0.06em] text-[#f6f1e8] uppercase">
+                <h2 className="font-portfolio-display text-xl font-medium tracking-[-0.02em] text-[#f6f1e8]">
                   {pkg.name}
                 </h2>
                 {pkg.popular && (
@@ -102,7 +99,7 @@ export const PricingPage: React.FC = () => {
         <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-12">
           <article className="flex flex-col justify-between rounded-[20px] border border-white/10 bg-[#1b1713] p-7 md:col-span-5">
             <div>
-              <h2 className="font-typewriter text-[12px] font-bold tracking-[0.06em] uppercase">
+              <h2 className="font-portfolio-display text-xl font-medium tracking-[-0.02em] text-[#f6f1e8]">
                 Websites
               </h2>
               <p className="font-portfolio-display mt-4 text-[22px] leading-snug font-medium tracking-[-0.02em]">
@@ -124,7 +121,7 @@ export const PricingPage: React.FC = () => {
           </article>
 
           <article className="rounded-[20px] border border-white/10 bg-[#1b1713] p-7 md:col-span-7">
-            <h2 className="font-typewriter text-[12px] font-bold tracking-[0.06em] uppercase">
+            <h2 className="font-portfolio-display text-xl font-medium tracking-[-0.02em] text-[#f6f1e8]">
               Add-ons
             </h2>
             <p className="font-portfolio-display mt-2 text-[15px] text-[#b3aa9c]">On top of any package.</p>
@@ -142,10 +139,7 @@ export const PricingPage: React.FC = () => {
         {/* FAQ */}
         <section aria-label="Questions" className="mt-24 grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-              Questions
-            </p>
-            <h2 className="font-portfolio-display mt-3 text-2xl font-medium tracking-[-0.025em] md:text-3xl">
+            <h2 className="font-portfolio-display text-2xl font-medium tracking-[-0.025em] md:text-3xl">
               Good to know.
             </h2>
           </div>

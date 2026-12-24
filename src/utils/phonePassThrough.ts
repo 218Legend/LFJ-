@@ -114,6 +114,28 @@ export function stepDampedCarousel(
 }
 
 /**
+ * One step of a critically damped spring: speeds up and slows down softly and never overshoots.
+ * `smoothTime` is roughly how long (in seconds) it takes to catch up with the target.
+ */
+export function stepSpringCarousel(
+  current: number,
+  target: number,
+  velocity: number,
+  dtSec: number,
+  smoothTime = 0.2
+): InertiaStepResult {
+  const dt = clamp(dtSec, 0.001, 0.05);
+  const omega = 2 / Math.max(0.01, smoothTime);
+  const decay = Math.exp(-omega * dt);
+  const delta = current - target;
+  const temp = (velocity + omega * delta) * dt;
+  const next = target + (delta + temp) * decay;
+  const nextVelocity = (velocity - omega * temp) * decay;
+  if (Math.abs(next - target) < 0.05 && Math.abs(nextVelocity) < 1) return { current: target, velocity: 0 };
+  return { current: next, velocity: nextVelocity };
+}
+
+/**
  * Computes the nearest card-aligned target offset so a released swipe gently settles
  * with a card aligned dead-center inside the smartphone focal frame.
  */

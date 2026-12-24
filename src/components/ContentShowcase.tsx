@@ -3,9 +3,8 @@ import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import {
   computeBezelSlotIntensity,
   computeNearestSnapTarget,
-  stepDampedCarousel,
+  stepSpringCarousel,
   wrapTrackPosition,
-  type CurvedCarouselConfig,
 } from '../utils/phonePassThrough';
 import {
   CurvedPhoneCarouselCanvas,
@@ -55,7 +54,7 @@ export const ContentShowcase: React.FC<ContentShowcaseProps> = ({ reducedMotion 
 
   const currentOffsetRef = useRef(0);
   const targetOffsetRef = useRef(0);
-  const smoothedVelocityRef = useRef(0);
+  const velocityRef = useRef(0);
   const isDraggingRef = useRef(false);
   const needsRenderRef = useRef(true);
   const snapTimeoutRef = useRef<number | null>(null);
@@ -73,18 +72,12 @@ export const ContentShowcase: React.FC<ContentShowcaseProps> = ({ reducedMotion 
 
   const getCarouselLayout = useCallback(() => {
     const isCompact = typeof window !== 'undefined' && window.innerWidth < 640;
-    const config: CurvedCarouselConfig = {
-      phoneWidth: isCompact ? 222 : 258,
-      bezelZone: isCompact ? 28 : 38,
-      arcRadius: isCompact ? 580 : 820,
-      centerPeakZ: 24,
-      perspective: 1200,
-      ribbonHalfSpan: isCompact ? 210 : 460,
-    };
+    const phoneWidth = isCompact ? 222 : 258;
+    const bezelZone = isCompact ? 28 : 38;
     const cardSpacing = isCompact ? 224 : 266;
     const cardWidth = isCompact ? 198 : 230;
     const cardHeight = isCompact ? 394 : 454;
-    return { isCompact, config, cardSpacing, cardWidth, cardHeight };
+    return { phoneWidth, bezelZone, cardSpacing, cardWidth, cardHeight };
   }, []);
 
   const scheduleGentleSnap = useCallback(
@@ -122,16 +115,28 @@ export const ContentShowcase: React.FC<ContentShowcaseProps> = ({ reducedMotion 
     []
   );
 
-  // Arrow keys only while the carousel itself has focus (never hijacks page keys).
-  const handleStageKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'ArrowRight') {
+  // Left / right arrows move the reels whenever the phone is on screen, no click needed.
+  // On a Mac, fn + left / right arrives as Home / End, which would jump to the top or bottom
+  // of the page, so those count as left / right here too. Up and down always scroll the page.
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const back = event.key === 'ArrowLeft' || event.key === 'Home';
+      const forward = event.key === 'ArrowRight' || event.key === 'End';
+      if (!back && !forward) return;
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+      const rect = carouselStageRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      // "On screen" = the middle of the phone is comfortably inside the window.
+      const middle = rect.top + rect.height / 2;
+      if (middle < window.innerHeight * 0.1 || middle > window.innerHeight * 0.9) return;
       event.preventDefault();
-      stepCarouselByCard(-1);
-    } else if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      stepCarouselByCard(1);
-    }
-  };
+      stepCarouselByCard(back ? 1 : -1);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [stepCarouselByCard]);
 
   // Sideways trackpad swipes move the carousel; vertical scroll always scrolls the page.
   useEffect(() => {
@@ -222,7 +227,7 @@ export const ContentShowcase: React.FC<ContentShowcaseProps> = ({ reducedMotion 
       const { cardSpacing } = getCarouselLayout();
       targetOffsetRef.current = computeNearestSnapTarget(targetOffsetRef.current, cardSpacing);
       currentOffsetRef.current = targetOffsetRef.current;
-      smoothedVelocityRef.current = 0;
+      velocityRef.current = 0;
       needsRenderRef.current = true;
     };
     window.addEventListener('resize', handleResize);
@@ -242,31 +247,27 @@ export const ContentShowcase: React.FC<ContentShowcaseProps> = ({ reducedMotion 
         return;
       }
 
-      const deltaToTarget = targetOffsetRef.current - currentOffsetRef.current;
       const isMoving =
-        Math.abs(deltaToTarget) > 0.03 ||
-        Math.abs(smoothedVelocityRef.current) > 1.2 ||
+        Math.abs(targetOffsetRef.current - currentOffsetRef.current) > 0.05 ||
+        Math.abs(velocityRef.current) > 1 ||
         isDraggingRef.current;
 
       if (isMoving || needsRenderRef.current) {
-        const damping = isDraggingRef.current ? 16.5 : 6.8;
-        const inertia = reducedMotionRef.current
+        // Follows the finger closely while dragging, glides in and out softly otherwise.
+        const next = reducedMotionRef.current
           ? { current: targetOffsetRef.current, velocity: 0 }
-          : stepDampedCarousel(currentOffsetRef.current, targetOffsetRef.current, dt, damping);
+          : stepSpringCarousel(
+              currentOffsetRef.current,
+              targetOffsetRef.current,
+              velocityRef.current,
+              dt,
+              isDraggingRef.current ? 0.05 : 0.2
+            );
+        currentOffsetRef.current = next.current;
+        velocityRef.current = next.velocity;
 
-        currentOffsetRef.current = inertia.current;
-
-        const isAccelerating = Math.abs(inertia.velocity) > Math.abs(smoothedVelocityRef.current);
-        const velLambda = isAccelerating ? 18.0 : 9.0;
-        const velAlpha = 1 - Math.exp(-velLambda * dt);
-        smoothedVelocityRef.current += (inertia.velocity - smoothedVelocityRef.current) * velAlpha;
-        if (Math.abs(inertia.velocity) < 0.5 && Math.abs(smoothedVelocityRef.current) < 1.5) {
-          smoothedVelocityRef.current = 0;
-        }
-
-        const { config, cardSpacing, cardWidth, cardHeight } = getCarouselLayout();
+        const { phoneWidth, bezelZone, cardSpacing, cardWidth, cardHeight } = getCarouselLayout();
         const trackWidth = STREAM_CARDS.length * cardSpacing;
-        const activeVelocity = reducedMotionRef.current ? 0 : smoothedVelocityRef.current;
 
         const positions: number[] = [];
         for (let i = 0; i < STREAM_CARDS.length; i++) {
@@ -275,14 +276,12 @@ export const ContentShowcase: React.FC<ContentShowcaseProps> = ({ reducedMotion 
 
         canvasRenderRef.current?.({
           offset: currentOffsetRef.current,
-          velocity: activeVelocity,
           cardSpacing,
           cardWidth,
           cardHeight,
-          config,
         });
 
-        const slotGlow = computeBezelSlotIntensity(positions, config.phoneWidth, config.bezelZone);
+        const slotGlow = computeBezelSlotIntensity(positions, phoneWidth, bezelZone);
         if (leftSlotGlowRef.current) {
           leftSlotGlowRef.current.style.opacity = String((0.12 + slotGlow.left * 0.88).toFixed(3));
         }
@@ -307,16 +306,13 @@ export const ContentShowcase: React.FC<ContentShowcaseProps> = ({ reducedMotion 
     <section
       id="content"
       aria-label="Content creation"
-      className="relative z-10 scroll-mt-[72px] bg-[#15120f] pt-20 pb-24 text-[#f6f1e8] md:pt-28 md:pb-32"
+      className="relative z-10 bg-[#15120f] pt-20 pb-24 text-[#f6f1e8] md:pt-28 md:pb-32"
     >
       {/* Old links to "/#motion-sequence" still land here */}
       <span id="motion-sequence" className="absolute top-0" aria-hidden="true" />
 
       <div data-reveal className="mx-auto max-w-[780px] px-5 text-center md:px-8">
-        <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-          Content creation
-        </p>
-        <h2 className="font-portfolio-display mt-2 text-[clamp(1.85rem,3.4vw,2.85rem)] leading-[1.06] font-medium tracking-[-0.035em] text-[#f6f1e8] [text-wrap:balance]">
+        <h2 className="font-portfolio-display text-[clamp(1.85rem,3.4vw,2.85rem)] leading-[1.06] font-medium tracking-[-0.035em] text-[#f6f1e8] [text-wrap:balance]">
           Content that stops the scroll.
         </h2>
         <p className="font-portfolio-display mx-auto mt-3 max-w-[56ch] text-sm leading-relaxed text-[#b3aa9c] md:text-[15px]">
@@ -332,7 +328,6 @@ export const ContentShowcase: React.FC<ContentShowcaseProps> = ({ reducedMotion 
         aria-roledescription="carousel"
         aria-label="Client reels, use left and right arrow keys to browse"
         tabIndex={0}
-        onKeyDown={handleStageKeyDown}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={finishPointerDrag}
@@ -400,10 +395,7 @@ export const ContentShowcase: React.FC<ContentShowcaseProps> = ({ reducedMotion 
       <div className="mx-auto mt-24 max-w-[1200px] px-5 md:mt-32 md:px-8">
         <div data-reveal className="flex flex-col gap-3 border-t border-[#f6f1e8]/12 pt-10 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-              Examples
-            </p>
-            <h3 className="font-portfolio-display mt-2 text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.1] font-medium tracking-[-0.03em] text-[#f6f1e8]">
+            <h3 className="font-portfolio-display text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.1] font-medium tracking-[-0.03em] text-[#f6f1e8]">
               Watch the reels.
             </h3>
           </div>

@@ -101,3 +101,21 @@
   from { transform: translate3d(0, 0, 0) scale(0.95); }
   to   { transform: translate3d(10vw, -12vh, 0) scale(1.1); }
 }
+
+/* Printing /terms or /privacy (also used to make the terms PDF): black text on white. */
+@media print {
+  @page { size: A4; margin: 18mm 18mm 20mm; }
+  header, footer, .no-print, .lfj-glow { display: none !important; }
+  body, #root > div { background: #fff !important; }
+  body > * [aria-hidden='true'].fixed { display: none !important; }
+  .legal-page, .legal-page * { color: #111 !important; }
+  .legal-page main { width: 100%; padding: 0; }
+  .legal-page h1 { font-size: 24pt; }
+  .legal-page h2 { font-size: 13pt; break-after: avoid; }
+  .legal-page section { margin-top: 12pt; }
+  .legal-page ol { margin-top: 6pt; }
+  .legal-page ol > li { margin-block: 0 4pt !important; }
+  .legal-page li, .legal-page p, .legal-page dl { font-size: 11pt; line-height: 1.45; }
+  .legal-page li { break-inside: avoid; }
+  .legal-page dl { background: none; border-color: #bbb; padding: 10pt 14pt; margin-top: 14pt; }
+}

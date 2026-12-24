@@ -29,10 +29,7 @@ export const AboutSection: React.FC<{ onNavigate: (id: string) => void }> = ({ o
       </figure>
 
       <div className="md:col-span-6">
-        <p className="font-typewriter text-[11px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase">
-          About us
-        </p>
-        <h2 className="font-portfolio-display mt-3 text-[clamp(2.1rem,3.8vw,3.3rem)] leading-[1.05] font-medium tracking-[-0.035em] text-[#f6f1e8]">
+        <h2 className="font-portfolio-display text-[clamp(2.1rem,3.8vw,3.3rem)] leading-[1.05] font-medium tracking-[-0.035em] text-[#f6f1e8]">
           A small studio that{' '}
           <span className="font-editorial-serif font-normal italic tracking-[-0.01em]">ships</span>.
         </h2>

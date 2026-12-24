@@ -16,10 +16,10 @@ const site = (
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8').replaceAll('__SITE_URL__', site);
 const {
   render, renderWebsitesStatic,
-  PRICING_ADDONS, PRICING_FAQ, PRICING_INTRO, PRICING_PACKAGES, VSL_CASE_PROOFS, VSL_FAQ_ITEMS, REAL_WEBSITE_PLATES,
+  COMPANY, PRICING_ADDONS, PRICING_FAQ, PRICING_INTRO, PRICING_PACKAGES, VSL_CASE_PROOFS, VSL_FAQ_ITEMS, REAL_WEBSITE_PLATES,
 } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
 
-const EMAIL = 'dylan@lfjmarketing.com';
+const EMAIL = COMPANY.email;
 const INSTAGRAM = 'https://www.instagram.com/lfj.marketing/';
 const homeFaq = VSL_FAQ_ITEMS.map((f) => ({ q: f.question, a: f.answer }));
 
@@ -33,6 +33,9 @@ const business = {
   logo: `${site}/images/lfj/logo-512.png`,
   image: `${site}/og-image.jpg`,
   email: EMAIL,
+  telephone: COMPANY.phoneHref.replace('tel:', ''),
+  identifier: { '@type': 'PropertyValue', propertyID: 'KVK', value: COMPANY.kvk },
+  ...(COMPANY.vat ? { vatID: COMPANY.vat } : {}),
   description: 'Two-founder studio in Amsterdam making short-form video and websites for businesses in the Netherlands.',
   address: { '@type': 'PostalAddress', addressLocality: 'Amsterdam', addressCountry: 'NL' },
   areaServed: { '@type': 'Country', name: 'Netherlands' },
@@ -104,6 +107,22 @@ const pages = [
     description:
       'Content packages from €1,200 a month: scripts, filming, editing and posting. Websites are priced per project. Book a free strategy call.',
   },
+  {
+    route: '/terms',
+    file: 'terms.html',
+    url: `${site}/terms`,
+    title: 'Terms of service | LFJ Marketing',
+    description: 'The terms LFJ Marketing works by: quotes, payment, revisions, cancelling and who owns the work.',
+    data: [],
+  },
+  {
+    route: '/privacy',
+    file: 'privacy.html',
+    url: `${site}/privacy`,
+    title: 'Privacy | LFJ Marketing',
+    description: 'What LFJ Marketing does with your personal data, how long we keep it and what your rights are.',
+    data: [],
+  },
 ];
 
 for (const page of pages) {
@@ -152,6 +171,7 @@ fs.writeFileSync(
 
 - Website: ${site}/
 - Email: ${EMAIL}
+- KVK (Dutch business register): ${COMPANY.kvk}
 - Instagram: ${INSTAGRAM}
 - How to start: a free 30-minute strategy call
 
@@ -160,6 +180,8 @@ fs.writeFileSync(
 - [Home](${site}/): video work, how a month works, results and questions
 - [Websites](${site}/websites): websites we've built and how we build them
 - [Pricing](${site}/pricing): monthly video packages, websites and add-ons
+- [Terms of service](${site}/terms)
+- [Privacy](${site}/privacy)
 
 ## Services
 

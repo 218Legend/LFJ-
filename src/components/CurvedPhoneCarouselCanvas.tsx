@@ -1,9 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import {
-  computeRibbonSliceGeometry,
-  wrapTrackPosition,
-  type CurvedCarouselConfig,
-} from '../utils/phonePassThrough';
+import { wrapTrackPosition } from '../utils/phonePassThrough';
 
 export interface CarouselCardSpec {
   id: string;
@@ -25,11 +21,9 @@ export interface CarouselCardSpec {
 
 export interface CurvedCanvasRenderState {
   offset: number;
-  velocity: number;
   cardSpacing: number;
   cardWidth: number;
   cardHeight: number;
-  config: CurvedCarouselConfig;
 }
 
 interface CurvedPhoneCarouselCanvasProps {
@@ -37,8 +31,9 @@ interface CurvedPhoneCarouselCanvasProps {
   renderTriggerRef: React.MutableRefObject<((state: CurvedCanvasRenderState) => void) | null>;
 }
 
-const SLICE_COUNT = 72;
 const TEXTURE_SCALE = 2;
+/** Side cards sit slightly closer to the phone, so the gaps stay even as they shrink. */
+const SIDE_PULL = 0.93;
 
 function traceRoundedRect(
   ctx: CanvasRenderingContext2D,
@@ -471,7 +466,7 @@ export const CurvedPhoneCarouselCanvas: React.FC<CurvedPhoneCarouselCanvasProps>
           );
           return { idx, centerTrackX, absDist: Math.abs(centerTrackX) };
         })
-        .filter((item) => item.absDist < state.config.arcRadius * 1.38)
+        .filter((item) => item.absDist * SIDE_PULL - halfCardW < cssW / 2)
         .sort((a, b) => b.absDist - a.absDist);
 
       if (!fromVideo && sortedIndices.length) {
@@ -479,88 +474,38 @@ export const CurvedPhoneCarouselCanvas: React.FC<CurvedPhoneCarouselCanvasProps>
         setActiveVideo(front.absDist < state.cardSpacing * 0.5 ? front.idx : -1);
       }
 
+      // Each card is drawn whole, as one flat picture, so edges stay clean while it moves.
+      // Away from the phone a card gets a little smaller and darker.
       for (const item of sortedIndices) {
         const tex = textures[item.idx];
         if (!tex) continue;
-        const isMedia = Boolean(cards[item.idx].poster || cards[item.idx].video);
+        const steps = item.absDist / state.cardSpacing;
+        const near = smooth(clamp01(steps));
+        const beyond = Math.max(0, steps - 1);
+        const scale = Math.max(0.6, 1 - 0.1 * near - 0.06 * beyond);
+        const w = state.cardWidth * scale;
+        const h = state.cardHeight * scale;
+        const x = stageCenterX + item.centerTrackX * SIDE_PULL - w / 2;
+        const y = stageCenterY - h / 2;
+
+        ctx.globalAlpha = 1;
+        ctx.drawImage(tex, x, y, w, h);
+
+        // Side-card label ("Client · views"), fading out as the card enters the phone.
         const labelTex = labelTextures[item.idx];
         const labelAlpha = 1 - inPhoneOf(item.absDist);
-
-        const srcSliceW = tex.width / SLICE_COUNT;
-        const cardSliceTrackStep = state.cardWidth / SLICE_COUNT;
-
-        // Evaluate continuous 3D convex cylinder + hourglass/almond warp + bezel squeeze per slice
-        for (let s = 0; s < SLICE_COUNT; s++) {
-          const leftTrackX = item.centerTrackX - halfCardW + s * cardSliceTrackStep;
-          const rightTrackX = leftTrackX + cardSliceTrackStep;
-          const midTrackX = (leftTrackX + rightTrackX) * 0.5;
-
-          const leftGeom = computeRibbonSliceGeometry(leftTrackX, state.config, state.velocity);
-          const rightGeom = computeRibbonSliceGeometry(rightTrackX, state.config, state.velocity);
-          const midGeom = computeRibbonSliceGeometry(midTrackX, state.config, state.velocity);
-
-          if (midGeom.opacity <= 0.01) continue;
-
-          const dxLeft = stageCenterX + leftGeom.screenX;
-          const dxRight = stageCenterX + rightGeom.screenX;
-          const drawW = dxRight - dxLeft;
-          if (drawW <= 0.25) continue;
-
-          const drawH = state.cardHeight * midGeom.heightScale;
-          const drawY = stageCenterY - drawH / 2;
-
-          // Slight sub-pixel overlap (+0.75px) prevents hairline seams between curved slices.
-          // Slices are drawn fully opaque (overlapping semi-transparent slices caused
-          // visible vertical stripes); fading + depth shading is applied afterwards
-          // as one pixel-snapped, non-overlapping dark layer.
-          const overlapW = drawW + 0.75;
-
+        if (labelTex && labelAlpha > 0.01) {
+          ctx.globalAlpha = labelAlpha;
+          ctx.drawImage(labelTex, x, y, w, h);
           ctx.globalAlpha = 1;
-          ctx.drawImage(
-            tex,
-            s * srcSliceW,
-            0,
-            srcSliceW,
-            tex.height,
-            dxLeft,
-            drawY,
-            overlapW,
-            drawH
-          );
+        }
 
-          // Side-card label ("Client · views"), fading out as the card enters the phone.
-          // Pixel-snapped and non-overlapping, so the semi-transparent layer has no stripes.
-          if (labelTex && labelAlpha > 0.01) {
-            const lx0 = Math.round(dxLeft * dpr) / dpr;
-            const lx1 = Math.round(dxRight * dpr) / dpr;
-            if (lx1 > lx0) {
-              ctx.globalAlpha = labelAlpha;
-              ctx.drawImage(labelTex, s * srcSliceW, 0, srcSliceW, labelTex.height, lx0, drawY, lx1 - lx0, drawH);
-              ctx.globalAlpha = 1;
-            }
-          }
-
-          // Fade (off-centre cards) + cylindrical depth shading, as one dark overlay.
-          const overlayA = 1 - midGeom.opacity * (1 - Math.max(0, midGeom.shadeAlpha));
-          if (overlayA > 0.01) {
-            const sliceCenterX = ((s + 0.5) / SLICE_COUNT) * state.cardWidth;
-            const cornerR = isMedia ? MEDIA_RADIUS : 20;
-            const edgeDist = Math.min(sliceCenterX, state.cardWidth - sliceCenterX);
-            let cornerInsetPx = 0;
-            if (edgeDist < cornerR) {
-              const t = 1 - edgeDist / cornerR;
-              cornerInsetPx = cornerR * (1 - Math.sqrt(Math.max(0, 1 - t * t))) * midGeom.heightScale;
-            }
-            const shadeH = Math.max(0, drawH - cornerInsetPx * 2);
-            if (shadeH > 1) {
-              const x0 = Math.round(dxLeft * dpr) / dpr;
-              const x1 = Math.round(dxRight * dpr) / dpr;
-              if (x1 > x0) {
-                ctx.fillStyle = `rgba(17, 14, 11, ${Math.min(1, overlayA).toFixed(3)})`;
-                ctx.fillRect(x0, drawY + cornerInsetPx, x1 - x0, shadeH);
-              }
-            }
-          }
+        const dim = Math.min(0.75, 0.24 * near + 0.16 * beyond);
+        if (dim > 0.005) {
+          const isMedia = Boolean(cards[item.idx].poster || cards[item.idx].video);
+          traceRoundedRect(ctx, x, y, w, h, (isMedia ? MEDIA_RADIUS : 20) * scale);
+          ctx.fillStyle = `rgba(17, 14, 11, ${dim.toFixed(3)})`;
+          ctx.fill();
         }
       }
 

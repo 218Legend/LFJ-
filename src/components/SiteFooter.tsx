@@ -1,8 +1,9 @@
 import React from 'react';
 import { ArrowUp } from 'lucide-react';
+import { COMPANY } from '../data/legal';
 import { linkClick } from '../utils/router';
 
-/** Shared footer for the home page and the Pricing page. */
+/** Shared footer for every page except Websites, which has its own. */
 export const SiteFooter: React.FC = () => (
   <footer className="font-lfj relative z-10 border-t border-white/10 bg-[#0e0b09] text-[#f6f1e8]">
     <div className="mx-auto flex w-[min(1180px,calc(100%-40px))] flex-col items-start justify-between gap-6 py-10 sm:flex-row sm:items-center">
@@ -24,9 +25,13 @@ export const SiteFooter: React.FC = () => (
             Instagram
           </a>
         </div>
+        <p className="text-[13px] text-[#b3aa9c]">
+          KVK {COMPANY.kvk}
+          {COMPANY.vat && ` · VAT ${COMPANY.vat}`}
+        </p>
       </div>
 
-      <nav aria-label="Footer" className="flex flex-wrap items-center gap-6 text-[13px] text-[#b3aa9c]">
+      <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] text-[#b3aa9c]">
         <a href="/#content" onClick={(e) => linkClick(e, '/#content')} className="transition-colors hover:text-[#f6f1e8]">
           Content
         </a>
@@ -38,6 +43,12 @@ export const SiteFooter: React.FC = () => (
         </a>
         <a href="/pricing" onClick={(e) => linkClick(e, '/pricing')} className="transition-colors hover:text-[#f6f1e8]">
           Pricing
+        </a>
+        <a href="/terms" onClick={(e) => linkClick(e, '/terms')} className="transition-colors hover:text-[#f6f1e8]">
+          Terms
+        </a>
+        <a href="/privacy" onClick={(e) => linkClick(e, '/privacy')} className="transition-colors hover:text-[#f6f1e8]">
+          Privacy
         </a>
         <button
           type="button"

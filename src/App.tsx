@@ -3,17 +3,18 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 import React, { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import { PaperCanvas } from './components/PaperCanvas';
 import { PortfolioWordmark } from './components/PortfolioWordmark';
 import { SiteHeader } from './components/SiteHeader';
 import { HeroVideo } from './components/HeroVideo';
 import { PricingPage } from './components/PricingPage';
-import { navigate, scrollToHash, useRoute } from './utils/router';
+import { LegalPage } from './components/LegalPage';
+import { linkClick, navigate, scrollToHash, useRoute } from './utils/router';
 import { useScrollReveal } from './utils/useScrollReveal';
 import { useWarmImages } from './utils/useWarmImages';
 import { ContentShowcase } from './components/ContentShowcase';
 import { VslPageSection } from './components/VslPageSection';
-import { ARTIST_PROFILE } from './data/portfolioData';
 import { OpticalShift, computeFocalPlaneShift } from './utils/optics';
 
 // The Websites page is heavy, so it loads as a separate file: the home page stays light,
@@ -23,12 +24,12 @@ const WebsitesPageView = lazy(() => loadWebsites().then((m) => ({ default: m.Web
 
 const ZERO_SHIFT: OpticalShift = { shiftX: 0, shiftY: 0, tiltDeg: 0 };
 
-// Hero bottom links: Content (section below), Websites (own page), Pricing (own page).
-type HeroLinkKey = 'content' | 'websites' | 'pricing';
-const HERO_LINKS: { key: HeroLinkKey; label: string; align: string }[] = [
-  { key: 'content', label: 'Content', align: 'text-left md:left-[1.8%]' },
-  { key: 'websites', label: 'Websites', align: 'text-center md:left-1/2 md:-translate-x-1/2' },
-  { key: 'pricing', label: 'Pricing', align: 'text-right md:right-[1.9%]' },
+// The three buttons at the bottom of the first screen: Content (further down this page),
+// Websites and Pricing (their own pages).
+const HERO_LINKS = [
+  { to: '/#content', label: 'Content', note: 'Short videos we film and post' },
+  { to: '/websites', label: 'Websites', note: 'Sites we design and build' },
+  { to: '/pricing', label: 'Pricing', note: 'From €1,200 a month' },
 ];
 
 export default function App() {
@@ -93,11 +94,6 @@ export default function App() {
     if (route === '/' && window.location.hash) scrollToHash(window.location.hash, false);
   }, [route]);
 
-  const openHeroLink = (key: HeroLinkKey) => {
-    if (key === 'content') scrollToHash('#content', !reducedMotion);
-    else navigate(key === 'websites' ? '/websites' : '/pricing');
-  };
-
   // Websites is its own page. The page itself is unchanged; its back arrow returns home.
   if (route === '/websites') {
     return (
@@ -119,6 +115,16 @@ export default function App() {
     );
   }
 
+  if (route === '/terms' || route === '/privacy') {
+    return (
+      <div className="relative min-h-screen w-full overflow-x-clip bg-[#15120f] text-[#f6f1e8]">
+        <PaperCanvas variant="base" />
+        <SiteHeader />
+        <LegalPage kind={route === '/terms' ? 'terms' : 'privacy'} />
+      </div>
+    );
+  }
+
   return (
     <div className="relative min-h-screen w-full overflow-x-clip bg-[#15120f] text-[#f6f1e8]">
       {/* Uncoated warm paper base texture across the entire scroll experience */}
@@ -130,44 +136,40 @@ export default function App() {
       <main
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="relative z-10 h-screen w-full overflow-hidden"
+        className="relative z-10 h-[100svh] min-h-[560px] w-full overflow-hidden"
       >
         <h1 className="sr-only">LFJ Marketing: short-form video content and websites</h1>
 
-        {/* LFJ hero video (same as lfjmarketing.com) behind the portfolio title */}
+        {/* LFJ hero video behind the name */}
         <HeroVideo reducedMotion={reducedMotion} />
 
-
-        {/* Single responsive wordmark locked to the 60.1% baseline on desktop */}
-        <div className="absolute left-[11%] top-[33%] w-[78vw] sm:left-[24%] sm:w-[62vw] md:left-[52%] md:top-[calc(60.1%-14.8vw)] md:w-[40vw]">
+        <div className="absolute left-[5%] top-[84px] w-[84vw] sm:left-[20%] sm:top-[96px] sm:w-[60vw] lg:left-[55.5%] lg:top-[32%] lg:w-[40vw]">
           <PortfolioWordmark opticalShift={opticalShift} />
         </div>
 
-        {/* Right-middle artist credit aligned flush with the "portf" baseline */}
-        <button
-          type="button"
-          onClick={() => scrollToHash('#about', !reducedMotion)}
-          aria-label="About LFJ Marketing"
-          className="font-typewriter absolute right-5 top-[63%] cursor-pointer px-1 py-2 text-[11px] font-bold tracking-[0.03em] text-[#f6f1e8] uppercase transition-opacity duration-150 hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f6f1e8] md:right-[2.2%] md:top-[60.1%] md:-translate-y-1/2 md:px-0 md:text-[clamp(10px,0.84vw,14px)]"
-        >
-          {ARTIST_PROFILE.name}
-        </button>
-
-        {/* Bottom 4-column discipline navigation baseline */}
         <nav
           aria-label="What we do"
-          className="absolute inset-x-0 bottom-6 grid grid-cols-3 gap-x-4 px-5 md:bottom-[6.5%] md:block md:h-6 md:px-0"
+          className="font-lfj absolute inset-x-0 bottom-5 mx-auto grid w-[min(1180px,calc(100%-32px))] gap-2 sm:bottom-8 sm:grid-cols-3 sm:gap-3"
         >
-          {HERO_LINKS.map((link) => (
-            <button
-              key={link.key}
-              type="button"
-              onClick={() => openHeroLink(link.key)}
-              className={`font-typewriter min-h-[44px] cursor-pointer text-xs font-bold tracking-[0.01em] text-[#f6f1e8] transition-opacity duration-150 hover:opacity-65 hover:underline hover:decoration-[#f6f1e8]/45 hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f6f1e8] md:absolute md:top-1/2 md:min-h-0 md:-translate-y-1/2 md:whitespace-nowrap md:py-2 md:text-[clamp(10px,0.84vw,14px)] ${link.align}`}
-            >
-              {link.label}
-            </button>
-          ))}
+          {HERO_LINKS.map(({ to, label, note }) => {
+            const Arrow = to.includes('#') ? ArrowDown : ArrowRight;
+            return (
+              <a
+                key={to}
+                href={to}
+                onClick={(e) => linkClick(e, to)}
+                className="group flex min-h-[60px] items-center justify-between gap-4 rounded-2xl border border-[#f6f1e8]/30 bg-[rgba(21,18,15,0.72)] px-5 py-2.5 text-[#f6f1e8] no-underline backdrop-blur-[10px] transition-colors duration-150 hover:border-[#ff7a1a] hover:bg-[rgba(21,18,15,0.9)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f6f1e8] sm:min-h-[76px]"
+              >
+                <span className="min-w-0">
+                  <span className="block text-[18px] leading-tight font-semibold">{label}</span>
+                  <span className="mt-0.5 block text-[14px] leading-snug text-[#cfc7ba]">{note}</span>
+                </span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#ff7a1a] text-[#1f1b16]">
+                  <Arrow className="h-[18px] w-[18px]" aria-hidden="true" />
+                </span>
+              </a>
+            );
+          })}
         </nav>
       </main>
 

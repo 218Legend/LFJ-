@@ -250,6 +250,9 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
     const scroller = scrollContainerRef.current;
     if (!scroller) return;
 
+    // This page scrolls inside its own box, so give that box the keyboard (arrow keys, space).
+    scroller.focus({ preventScroll: true });
+
     const updateViewport = () => {
       setViewport({ width: window.innerWidth, height: window.innerHeight });
     };
@@ -522,9 +525,6 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
   const activeCategoryLabel =
     WEBSITE_CATEGORIES.find((c) => c.id === selectedCategory)?.label ?? 'All';
 
-  const displayedShippedCount =
-    selectedCategory === 'all' ? vis.decksShippedCount : categoryCounts[selectedCategory];
-
   return (
     <motion.div
       role="dialog"
@@ -575,7 +575,8 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
       <div
         ref={scrollContainerRef}
         data-testid="websites-scroll-container"
-        className="h-full w-full overflow-x-clip overflow-y-auto"
+        tabIndex={-1}
+        className="h-full w-full overflow-x-clip overflow-y-auto outline-none"
         style={{ backgroundColor: stageBgRgb }}
       >
         {/* Shared LFJ header (same look as the home page) */}
@@ -810,16 +811,7 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                 style={{ opacity: vis.decksOpacity }}
               >
                 <div className="absolute left-5 top-5 max-w-[300px] sm:left-8 sm:top-8 sm:max-w-[360px] md:left-12 md:top-10 md:max-w-[400px]">
-                  <div className="font-typewriter flex items-center gap-3 text-[10px] font-bold tracking-[0.06em] text-[#b3aa9c] uppercase sm:text-[11px]">
-                    <span>INDEX · 02</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="tabular-nums text-[#f6f1e8]">
-                      Projects shipped{' '}
-                      {String(displayedShippedCount).padStart(3, '0')}
-                    </span>
-                  </div>
-
-                  <h2 className="font-editorial-serif mt-4 text-[clamp(1.9rem,3.4vw,3.3rem)] leading-[1.04] font-normal tracking-[-0.02em] text-[#f6f1e8]">
+                  <h2 className="font-editorial-serif text-[clamp(1.9rem,3.4vw,3.3rem)] leading-[1.04] font-normal tracking-[-0.02em] text-[#f6f1e8]">
                     {DECK_HEADLINE_TOKENS.map((token, i) => {
                       const threshold = i / DECK_HEADLINE_TOKENS.length;
                       const lit = reducedMotion
@@ -1020,33 +1012,6 @@ export const WebsitesPageView: React.FC<WebsitesPageViewProps> = ({
                       })}
                     </h2>
                   </div>
-
-                  <dl className="mb-3 grid grid-cols-3 gap-4 border-t border-white/10 pt-3 md:mb-0 md:flex md:flex-col md:gap-5 md:border-t-0 md:pt-0 md:text-right">
-                    <div>
-                      <dd className="font-portfolio-display text-xl font-medium tabular-nums tracking-[-0.03em] text-[#1d1915] sm:text-3xl">
-                        4<span className="ml-0.5 text-sm font-normal text-[#564e45]">wks</span>
-                      </dd>
-                      <dt className="font-typewriter mt-0.5 text-[9px] font-bold tracking-[0.06em] text-[#564e45] uppercase">
-                        Avg. Launch
-                      </dt>
-                    </div>
-                    <div>
-                      <dd className="font-portfolio-display text-xl font-medium tabular-nums tracking-[-0.03em] text-[#1d1915] sm:text-3xl">
-                        14<span className="text-sm font-normal text-[#564e45]">+</span>
-                      </dd>
-                      <dt className="font-typewriter mt-0.5 text-[9px] font-bold tracking-[0.06em] text-[#564e45] uppercase">
-                        Sites Shipped
-                      </dt>
-                    </div>
-                    <div>
-                      <dd className="font-portfolio-display text-xl font-medium tabular-nums tracking-[-0.03em] text-[#1d1915] sm:text-3xl">
-                        4.9<span className="text-sm font-normal text-[#564e45]">/5</span>
-                      </dd>
-                      <dt className="font-typewriter mt-0.5 text-[9px] font-bold tracking-[0.06em] text-[#564e45] uppercase">
-                        Client Rating
-                      </dt>
-                    </div>
-                  </dl>
                 </div>
 
                 {/* Natural Bridge Prompt Inviting Visitors Into the Actual Product Below */}

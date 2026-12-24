@@ -65,6 +65,21 @@
       "source": "/nl",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/algemene-voorwaarden",
+      "destination": "/terms",
+      "permanent": false
+    },
+    {
+      "source": "/terms-of-service",
+      "destination": "/terms",
+      "permanent": false
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": false
     }
   ],
   "headers": [

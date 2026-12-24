@@ -1,12 +1,13 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 
 /**
- * Tiny client-side router for the pages: "/" (home), "/websites" and "/pricing".
+ * Tiny client-side router for the pages: "/" (home), "/websites", "/pricing", "/terms" and "/privacy".
  * navigate('/pricing') or navigate('/#about') changes the page without a reload.
  */
 const EVENT = 'lfj:navigate';
 
-export type Route = '/' | '/websites' | '/pricing';
+const PAGES = ['/websites', '/pricing', '/terms', '/privacy'] as const;
+export type Route = '/' | (typeof PAGES)[number];
 
 // Set only by the build-time prerender (scripts/prerender.mjs), where there is no window.
 let serverRoute: Route = '/';
@@ -16,8 +17,7 @@ export function setServerRoute(route: Route) {
 
 function currentRoute(): Route {
   const path = window.location.pathname.replace(/\/+$/, '');
-  if (path === '/pricing' || path === '/websites') return path;
-  return '/';
+  return PAGES.find((page) => page === path) ?? '/';
 }
 
 export function navigate(to: string) {
